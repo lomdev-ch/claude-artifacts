@@ -1,0 +1,990 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Schalen &amp; Salze Trainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: lab-notebook study app — sticky tab rail, single column of cards, PSE as the visual anchor */
+:root{
+  --bg:#f1f4f7; --surface:#ffffff; --surface2:#e8edf2; --ink:#14202b; --muted:#566573; --line:#d4dce4;
+  --accent:#2152c4; --accent-ink:#ffffff; --accent-soft:#e3eafb;
+  --sodium:#a86f00; --sodium-bg:#fff3d1;
+  --metal:#d3e2f3; --metal-ink:#1b3c61; --nonmetal:#fde1aa; --nonmetal-ink:#664200;
+  --metalloid:#dfe8c2; --metalloid-ink:#45521b; --noble:#e6dcf7; --noble-ink:#4a2e80; --tm:#e2e7ed; --tm-ink:#3a4a5c;
+  --ok:#17804a; --ok-bg:#daf2e3; --bad:#bf352d; --bad-bg:#fbe0dc;
+  --sK:#7a4ccf; --sL:#2152c4; --sM:#c08000; --sN:#17804a; --sO:#bf352d; --sP:#566573;
+  --f-display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141a; --surface:#161f28; --surface2:#1e2934; --ink:#e5ecf2; --muted:#93a2b0; --line:#2b3845;
+  --accent:#7ea3ff; --accent-ink:#0e141a; --accent-soft:#1d2b4a;
+  --sodium:#f2bb4a; --sodium-bg:#2e2611;
+  --metal:#1f3550; --metal-ink:#cfe1f7; --nonmetal:#4a3810; --nonmetal-ink:#ffdf9e;
+  --metalloid:#36401b; --metalloid-ink:#dfeab5; --noble:#35285a; --noble-ink:#e2d6ff; --tm:#26313c; --tm-ink:#c5d0db;
+  --ok:#5fd08f; --ok-bg:#163423; --bad:#ff8a80; --bad-bg:#3d1b18;
+  --sK:#b294ff; --sL:#7ea3ff; --sM:#f2bb4a; --sN:#5fd08f; --sO:#ff8a80; --sP:#93a2b0;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e141a; --surface:#161f28; --surface2:#1e2934; --ink:#e5ecf2; --muted:#93a2b0; --line:#2b3845;
+  --accent:#7ea3ff; --accent-ink:#0e141a; --accent-soft:#1d2b4a;
+  --sodium:#f2bb4a; --sodium-bg:#2e2611;
+  --metal:#1f3550; --metal-ink:#cfe1f7; --nonmetal:#4a3810; --nonmetal-ink:#ffdf9e;
+  --metalloid:#36401b; --metalloid-ink:#dfeab5; --noble:#35285a; --noble-ink:#e2d6ff; --tm:#26313c; --tm-ink:#c5d0db;
+  --ok:#5fd08f; --ok-bg:#163423; --bad:#ff8a80; --bad-bg:#3d1b18;
+  --sK:#b294ff; --sL:#7ea3ff; --sM:#f2bb4a; --sN:#5fd08f; --sO:#ff8a80; --sP:#93a2b0;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+header.top{padding-block:28px 14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(32px,6.5vw,50px);line-height:1.02;margin:.15em 0 .25em;letter-spacing:-.015em;text-wrap:balance}
+h1 .sub{color:var(--accent)}
+.lead{color:var(--muted);max-width:60ch;margin:0}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:0 0 auto;padding:12px 12px 10px;font-weight:600;font-size:15px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+section.view{display:grid;gap:18px;padding-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+h2{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,4.5vw,28px);line-height:1.15;margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
+h3{font-size:17px;margin:18px 0 8px;line-height:1.3}
+h3:first-child{margin-top:0}
+p{margin:0 0 10px;max-width:68ch}
+.lz{display:inline-block;font-family:var(--f-mono);font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:2px 6px;margin-bottom:8px}
+.mono,.f{font-family:var(--f-mono)}
+.f{font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.merke{background:var(--sodium-bg);border-radius:8px;padding:12px 14px;margin:12px 0}
+.merke b:first-child{color:var(--sodium);font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.grid2>*{min-width:0}
+ul.clean{margin:0 0 10px;padding-left:20px}
+ul.clean li{margin:3px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.f{white-space:nowrap}
+.btn{font:inherit;font-weight:600;font-size:15px;border-radius:8px;padding:9px 14px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,.opt:focus-visible,.cell:focus-visible,.chip:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input[type=text],input[type=number]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);min-width:0}
+input[type=range]{accent-color:var(--accent);width:100%}
+label.fld{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details[open] summary{margin-bottom:8px}
+.steps{font-family:var(--f-mono);font-size:14px;background:var(--surface2);border-radius:8px;padding:12px 14px;display:grid;gap:4px;overflow-x:auto}
+.result{font-family:var(--f-mono);font-size:clamp(20px,5vw,26px);font-weight:600}
+sub,sup{font-size:.7em;line-height:0}
+
+/* checklist */
+.check{display:grid;gap:2px}
+.check label{display:grid;grid-template-columns:auto 52px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--ok)}
+.check .code{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.check a{font-size:13px;color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+.check label.done span.t{color:var(--muted);text-decoration:line-through}
+.bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+
+/* quiz */
+.quiz{display:grid;gap:12px}
+.qtopic{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.qtext{font-size:18px;font-weight:600;line-height:1.4}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer;line-height:1.4}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ink)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.feedback{border-radius:8px;padding:10px 14px;font-size:15px}
+.feedback.ok{background:var(--ok-bg)}
+.feedback.bad{background:var(--bad-bg)}
+.feedback b{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.score div{background:var(--surface2);border-radius:8px;padding:8px 10px;font-size:13px}
+.score b{display:block;font-family:var(--f-mono);font-size:17px;font-variant-numeric:tabular-nums}
+
+/* PSE */
+.pse-wrap{overflow-x:auto;padding-bottom:4px}
+.pse{display:grid;gap:3px;font-variant-numeric:tabular-nums}
+.pse.all{min-width:700px}
+.pse .hd{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-align:center;align-self:end;padding-bottom:2px}
+.pse .pl{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.cell{font:inherit;border:1px solid transparent;border-radius:6px;padding:3px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-height:52px;line-height:1.1;min-width:0}
+.cell .z{font-size:9.5px;opacity:.8}
+.cell .sy{font-weight:700;font-size:clamp(14px,3.8vw,19px)}
+.cell .ms{font-size:9px;opacity:.75}
+.c-m{background:var(--metal);color:var(--metal-ink)}
+.c-n{background:var(--nonmetal);color:var(--nonmetal-ink)}
+.c-h{background:var(--metalloid);color:var(--metalloid-ink)}
+.c-e{background:var(--noble);color:var(--noble-ink)}
+.c-t{background:var(--tm);color:var(--tm-ink)}
+.c-x{background:transparent;border:1px dashed var(--line);color:var(--muted);cursor:default;font-size:9px}
+.cell.sel{outline:2.5px solid var(--ink);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:16px;align-items:start}
+@media (max-width:560px){.detail{grid-template-columns:1fr}.cell .ms{display:none}}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:600}
+.bigsym{font-family:var(--f-display);font-weight:800;font-size:44px;line-height:1}
+svg text{font-family:var(--f-mono)}
+.bohr{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+
+/* animations */
+#brittle .layer{transition:transform .9s cubic-bezier(.3,.7,.3,1)}
+#rep{opacity:0;transition:opacity .4s}
+#flame .eg{transition:transform .7s ease-in-out}
+#photon{opacity:0}
+#photon.go{animation:fly 1.4s ease-out forwards}
+@keyframes fly{0%{opacity:1;transform:translateX(0)}80%{opacity:1}100%{opacity:0;transform:translateX(130px)}}
+@media (prefers-reduced-motion:reduce){#brittle .layer,#flame .eg,.bar i{transition:none}#photon.go{animation-duration:.01s}}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.flamebtns{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">BM Chemie · Prüfung 3 · Lernziele 1–4</div>
+  <h1>Schalen <span class="sub">&amp;</span> Salze</h1>
+  <p class="lead">Theorie, Beispiele, Periodensystem und Übungen mit Lösungen zu allen Lernzielen. Metalle (Punkt 5), Molekül-Ionen und das Lösen von Salzen kommen nicht.</p>
+</header>
+
+<nav class="tabs" aria-label="Kapitel">
+  <a href="#start">Übersicht</a>
+  <a href="#basics">1 Basics</a>
+  <a href="#stoechio">2 Stöchio</a>
+  <a href="#schalen">3 Schalen</a>
+  <a href="#salze">4 Salze</a>
+  <a href="#pse">PSE</a>
+  <a href="#training">Training</a>
+</nav>
+
+<!-- ===================== START ===================== -->
+<section class="view" data-view="start">
+  <div class="card">
+    <h2>Lernziel-Checkliste</h2>
+    <p class="muted small">Hake ab, was du sicher kannst. Der Stand bleibt in diesem Browser gespeichert.</p>
+    <div class="bar"><i id="ckbar"></i></div>
+    <div class="small muted" id="cktxt"></div>
+    <div class="check" id="checklist"></div>
+  </div>
+  <div class="card">
+    <h2>So lernst du effizient</h2>
+    <ul class="clean">
+      <li><b>Kapitel 1–4 durchlesen.</b> Jede Karte zeigt oben das Lernziel. Die gelben „Merke“-Boxen sind das Prüfungswissen in Kurzform.</li>
+      <li><b>Mini-Trainer im Kapitel nutzen</b>, sobald ein Thema sitzt. Jede Aufgabe ist neu generiert und hat eine Lösung mit Begründung.</li>
+      <li><b>Zum Schluss: Training</b> (gemischte Prüfungsfragen). Was du falsch hast, im Kapitel nachlesen.</li>
+      <li><b>Hilfsmittel PSE:</b> Element antippen → Schalenmodell, Valenzelektronen und Ionenladung.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== BASICS ===================== -->
+<section class="view" data-view="basics" hidden>
+  <div class="card">
+    <span class="lz">LZ 1a</span>
+    <h2>Grundbegriffe</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr></thead>
+      <tbody>
+        <tr><td><b>Atom</b></td><td>Kleinster Baustein eines Elements. Elektrisch neutral: gleich viele Protonen wie Elektronen.</td><td>ein Na-Atom (11 p⁺, 11 e⁻)</td></tr>
+        <tr><td><b>Element</b></td><td>Stoff aus Atomen mit <i>gleicher Protonenzahl</i> (Ordnungszahl). Atom = Teilchen, Element = Stoffart.</td><td>Natrium, Sauerstoff (O<sub>2</sub>)</td></tr>
+        <tr><td><b>Verbindung</b></td><td>Reinstoff aus mind. zwei verschiedenen Elementen in festem Verhältnis.</td><td>H<sub>2</sub>O, NaCl, CO<sub>2</sub></td></tr>
+        <tr><td><b>Molekül</b></td><td>Abgeschlossener Verband aus Nichtmetall-Atomen (Elektronenpaarbindung).</td><td>H<sub>2</sub>O, O<sub>2</sub>, CH<sub>4</sub></td></tr>
+        <tr><td><b>Ion</b></td><td>Geladenes Teilchen mit Elektronenüberschuss oder -mangel. <b>Kation</b> = positiv, <b>Anion</b> = negativ.</td><td>Na⁺, Ca²⁺, Cl⁻, O²⁻</td></tr>
+        <tr><td><b>Salz</b></td><td>Ionenverbindung aus Kationen (Metall) und Anionen (Nichtmetall) im Ionengitter.</td><td>NaCl, MgO, Al<sub>2</sub>O<sub>3</sub></td></tr>
+      </tbody>
+    </table></div>
+    <div class="merke"><b>Merke: kleinstes Teilchen</b>
+      Es gibt drei Sorten „kleinste Teilchen“: <b>Moleküle, Atome oder Ionen</b>. So erkennst du sie an der Formel:
+      <ul class="clean" style="margin-top:6px">
+        <li>nur Nichtmetalle → <b>Moleküle</b> (H<sub>2</sub>O, O<sub>2</sub>, CO<sub>2</sub>)</li>
+        <li>Metall + Nichtmetall → <b>Ionen</b> (NaCl: Na⁺ und Cl⁻)</li>
+        <li>nur Metall → <b>Atome</b> (Fe, Cu); Edelgase → <b>Atome</b> (He, Ar)</li>
+      </ul>
+    </div>
+    <h3>Atombau in 20 Sekunden</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Teilchen</th><th>Masse</th><th>Ladung</th><th>Ort</th></tr></thead>
+      <tbody>
+        <tr><td>Proton p⁺</td><td>1 u</td><td>+1</td><td>Kern</td></tr>
+        <tr><td>Neutron n</td><td>1 u</td><td>0</td><td>Kern</td></tr>
+        <tr><td>Elektron e⁻</td><td>≈ 0 u</td><td>−1</td><td>Hülle (Schalen)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:8px">Ordnungszahl = Anzahl p⁺ (= Anzahl e⁻ im neutralen Atom). Massenzahl = p⁺ + n. Beispiel <span class="f">Ca²⁺</span>: 20 p⁺, 18 e⁻ (zwei abgegeben).</p>
+  </div>
+
+  <div class="card">
+    <span class="lz">LZ 1b</span>
+    <h2>Coulomb’sches Gesetz</h2>
+    <p class="result" style="margin:6px 0 10px">F = k · |Q<sub>1</sub> · Q<sub>2</sub>| / r²</p>
+    <div class="grid2">
+      <ul class="clean">
+        <li>Gleiche Ladungen <b>stossen sich ab</b> (p⁺–p⁺, e⁻–e⁻, Kation–Kation).</li>
+        <li>Entgegengesetzte Ladungen <b>ziehen sich an</b> (Kern–Elektron, Kation–Anion).</li>
+        <li>Je grösser die Ladungen, desto grösser die Kraft.</li>
+        <li>Je grösser der Abstand r, desto kleiner die Kraft – <b>im Quadrat</b>: doppelter Abstand → ¼ der Kraft, halber Abstand → 4-fache Kraft.</li>
+      </ul>
+      <div>
+        <div class="row" style="align-items:end">
+          <label class="fld">Ladung 1<select id="cq1"></select></label>
+          <label class="fld">Ladung 2<select id="cq2"></select></label>
+          <label class="fld" style="flex:1 1 140px">Abstand r = <span id="crv">1</span><input type="range" id="cr" min="0.5" max="3" step="0.5" value="1"></label>
+        </div>
+        <svg id="coulsvg" viewBox="0 0 300 90" style="width:100%;height:auto;margin-top:10px" role="img" aria-label="Zwei Ladungen mit Kraftpfeilen"></svg>
+        <div id="cout" class="small"></div>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:8px">Warum wichtig? Coulomb erklärt Ionisierungsenergien (Kap. 3), die Ionenbindung und den hohen Schmelzpunkt von Salzen (Kap. 4).</p>
+  </div>
+
+  <div class="card">
+    <h2>Mini-Trainer: Begriffe &amp; Coulomb</h2>
+    <div class="quiz" data-quiz="Begriffe,Coulomb"></div>
+  </div>
+</section>
+
+<!-- ===================== STÖCHIO ===================== -->
+<section class="view" data-view="stoechio" hidden>
+  <div class="card">
+    <span class="lz">LZ 2a</span>
+    <h2>Teilchen, Mol und Masse</h2>
+    <div class="tbl"><table>
+      <tbody>
+        <tr><td><b>1 mol</b></td><td class="f">6.022·10²³ Teilchen</td><td>wie „1 Dutzend“ = 12, nur riesig</td></tr>
+        <tr><td><b>1 u</b></td><td class="f">1.66·10⁻²⁴ g</td><td>Masse für einzelne Teilchen</td></tr>
+        <tr><td><b>Molare Masse M</b></td><td class="f">M in g/mol = Masse in u</td><td>H<sub>2</sub>O: 18 u → 18 g/mol</td></tr>
+        <tr><td><b>Stoffmenge</b></td><td class="f">n = m / M</td><td>m = n · M</td></tr>
+        <tr><td><b>Teilchenzahl</b></td><td class="f">N = n · 6.022·10²³</td><td></td></tr>
+        <tr><td><b>Gasvolumen</b></td><td class="f">V = n · 22.4 L/mol</td><td>bei 0 °C und 1013 mbar</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Molare Masse ausrechnen</h3>
+    <div class="row">
+      <input type="text" id="mmin" value="Al2O3" aria-label="Formel" style="flex:1 1 160px" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="mmout" class="steps" style="margin-top:10px"></div>
+    <p class="small muted" style="margin-top:6px">Gross-/Kleinschreibung beachten, Klammern gehen auch: Ca(OH)2.</p>
+  </div>
+
+  <div class="card">
+    <span class="lz">LZ 2b</span>
+    <h2>Edukte und Produkte berechnen</h2>
+    <div class="merke"><b>Rechenweg in 4 Schritten</b>
+      1. Reaktionsgleichung aufstellen und ausgleichen<br>
+      2. Gegebene Masse → Stoffmenge: n = m / M (bei Gas: n = V / 22.4 L/mol)<br>
+      3. Verhältnis der Koeffizienten aus der Gleichung anwenden<br>
+      4. Stoffmenge → gesuchte Grösse: m = n · M bzw. V = n · 22.4 L/mol. Check: Einheit und Grössenordnung?
+    </div>
+    <h3>Beispiel: 10 g Kupfer reagieren mit Schwefel zu Cu<sub>2</sub>S. Wie viel Schwefel braucht es?</h3>
+    <div class="steps">
+      <div>1. 2 Cu + S → Cu<sub>2</sub>S</div>
+      <div>2. n(Cu) = 10 g / 63.55 g/mol = 0.157 mol</div>
+      <div>3. Cu : S = 2 : 1 → n(S) = 0.157 / 2 = 0.0787 mol</div>
+      <div>4. m(S) = 0.0787 mol · 32.06 g/mol = <b>2.52 g</b></div>
+    </div>
+    <h3>Beispiel mit Gas: Wie viele Liter CO<sub>2</sub> entstehen aus 300 g Kohlenstoff?</h3>
+    <div class="steps">
+      <div>1. C + O<sub>2</sub> → CO<sub>2</sub></div>
+      <div>2. n(C) = 300 g / 12.01 g/mol = 24.98 mol</div>
+      <div>3. 1 : 1 → n(CO<sub>2</sub>) = 24.98 mol</div>
+      <div>4. V = 24.98 mol · 22.4 L/mol = <b>559.5 L</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Aufgaben-Generator</h2>
+    <p class="small muted">Rechne auf Papier, gib dein Resultat ein (Toleranz ±3 %). Wissenschaftliche Schreibweise: 1.2e23 oder 1.2*10^23.</p>
+    <div id="stq" class="qtext" style="margin:8px 0 12px"></div>
+    <div class="row">
+      <input type="text" id="stin" inputmode="decimal" placeholder="Dein Resultat" aria-label="Dein Resultat" style="flex:1 1 140px" autocomplete="off">
+      <span id="stunit" class="f"></span>
+      <button class="btn" id="stcheck">Prüfen</button>
+      <button class="btn ghost" id="stshow">Lösung</button>
+      <button class="btn ghost" id="stnew">Neue Aufgabe</button>
+    </div>
+    <div id="stfb" style="margin-top:10px"></div>
+    <div id="stsol" class="steps" style="margin-top:10px" hidden></div>
+  </div>
+</section>
+
+<!-- ===================== SCHALEN ===================== -->
+<section class="view" data-view="schalen" hidden>
+  <div class="card">
+    <span class="lz">LZ 3a</span>
+    <h2>Ionisierungsenergien interpretieren</h2>
+    <p>Ionisierungsenergie (IE) = Energie, die man braucht, um einem Atom ein Elektron zu entreissen. Am Beispiel Schwefel (16 Elektronen):</p>
+    <div class="row" style="margin-bottom:6px"><button class="chip" id="ielin" aria-pressed="true">linear</button><button class="chip" id="ielog" aria-pressed="false">logarithmisch</button></div>
+    <div style="overflow-x:auto"><svg id="iechart" viewBox="0 0 360 230" style="width:100%;min-width:320px;height:auto" role="img" aria-label="Ionisierungsenergien von Schwefel"></svg></div>
+    <div class="legend" style="margin:6px 0 4px">
+      <span><i style="background:var(--sM)"></i>M-Schale: 6 e⁻ (IE1–6)</span>
+      <span><i style="background:var(--sL)"></i>L-Schale: 8 e⁻ (IE7–14)</span>
+      <span><i style="background:var(--sK)"></i>K-Schale: 2 e⁻ (IE15–16)</span>
+    </div>
+    <details open><summary>Beobachtung</summary>
+      <ul class="clean">
+        <li><b>BI:</b> Die IE steigt von Elektron 1 bis 16 immer an (10.4 eV → 3494 eV).</li>
+        <li><b>BII:</b> Der Anstieg ist nicht gleichmässig: Zwei grosse Sprünge (nach dem 6. und nach dem 14. Elektron) teilen die Elektronen in drei Gruppen: 6 / 8 / 2.</li>
+      </ul>
+    </details>
+    <details><summary>Erklärung (Interpretation mit Coulomb)</summary>
+      <ul class="clean">
+        <li><b>Leichter Anstieg (BI):</b> Die Protonenzahl bleibt 16. Aber mit jedem entfernten Elektron sinkt die Abstossung zwischen den Elektronen, die Hülle zieht sich zusammen, r wird kleiner → F ~ 1/r² wird grösser → mehr Energie nötig.</li>
+        <li><b>Grosse Sprünge (BII):</b> Eine Schale ist leer, das nächste Elektron sitzt auf einer viel kernnäheren Schale. r ist viel kleiner → Anziehung springt hoch.</li>
+        <li>Elektronen mit der kleinsten IE sind am weitesten vom Kern entfernt (äusserste Schale).</li>
+      </ul>
+      <div class="merke"><b>Merke</b>Energiesprung = Schalenwechsel. Schwefel: K2 · L8 · M6.</div>
+    </details>
+  </div>
+
+  <div class="card">
+    <span class="lz">LZ 3b</span>
+    <h2>Bohr’sches Schalenmodell und Flammenfärbung</h2>
+    <ol class="clean" style="padding-left:22px">
+      <li>Elektronen kreisen auf bestimmten Bahnen (Schalen K, L, M, N …) <b>ohne Energieabgabe</b>.</li>
+      <li>Jede Schale entspricht einem <b>bestimmten Energieniveau</b>. Innen: wenig Energie, grosse IE. Aussen: viel Energie, kleine IE.</li>
+      <li>Fällt ein Elektron auf ein <b>tieferes Niveau</b>, wird die Energiedifferenz als Licht mit bestimmter Farbe (Wellenlänge) abgegeben.</li>
+    </ol>
+    <h3>Flammenfärbung Schritt für Schritt</h3>
+    <div class="flamebtns" id="flamebtns"></div>
+    <svg id="flame" viewBox="0 0 340 200" style="width:100%;max-width:520px;height:auto;margin-top:8px" role="img" aria-label="Energieniveau-Diagramm mit Elektronensprung"></svg>
+    <div class="row"><button class="btn" id="flamego">Erhitzen</button><span id="flamecap" class="small"></span></div>
+    <div class="merke"><b>Merke</b>Flamme liefert Energie → Elektron springt auf eine höhere Schale (angeregt) → fällt zurück → Energiedifferenz wird als Licht abgegeben. Die Abstände der Energiestufen sind für jedes Element anders, darum hat jedes Element seine eigene Farbe (Linienspektrum). Kürzere Wellenlänge = mehr Energie (violett &gt; rot). Farben und Wellenlängen musst du nicht auswendig können.</div>
+  </div>
+
+  <div class="card">
+    <span class="lz">LZ 3c</span>
+    <h2>Schalenmodell zeichnen (bis Calcium)</h2>
+    <div class="grid2">
+      <div>
+        <ul class="clean">
+          <li><b>Ordnungszahl</b> = Anzahl Elektronen</li>
+          <li><b>Periode</b> = Anzahl Schalen</li>
+          <li><b>Hauptgruppe</b> = Anzahl Valenzelektronen (äusserste Schale). Ausnahme He: 2.</li>
+          <li>Füllen von innen: <b>K max 2, L max 8, M bis Ca max 8</b>, dann N.</li>
+          <li>Theoretisches Maximum: 2n² (2, 8, 18, 32).</li>
+        </ul>
+        <label class="fld">Element wählen (Z = <span id="zv">11</span>)<input type="range" id="zr" min="1" max="20" value="11"></label>
+        <div id="zinfo" style="margin-top:8px"></div>
+      </div>
+      <div id="zsvg"></div>
+    </div>
+    <details><summary>Und nach Calcium? (Gallium)</summary>
+      <p class="small">Ab Sc wird die M-Schale nachträglich von 8 auf 18 aufgefüllt. Gallium (31 e⁻, 4. Periode, III. HG): K2 · L8 · M18 · N3. Das ist nicht Prüfungsstoff (nur bis Ca), aber im PSE-Tab siehst du es für alle Hauptgruppen-Elemente.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <span class="lz">LZ 3d</span>
+    <h2>Oktettregel (Edelgasregel)</h2>
+    <p>Edelgase haben eine volle äusserste Schale (8 Elektronen, He: 2) und reagieren kaum. Andere Atome streben bei Reaktionen diese <b>Edelgaskonfiguration</b> an:</p>
+    <ul class="clean">
+      <li><b>Metalle</b> geben alle Valenzelektronen ab → Kation. Na (2·8·1) → Na⁺ (2·8) wie Neon.</li>
+      <li><b>Nichtmetalle</b> nehmen Elektronen auf, bis 8 erreicht sind → Anion. Cl (2·8·7) → Cl⁻ (2·8·8) wie Argon.</li>
+      <li>Nichtmetalle untereinander teilen Elektronenpaare (Moleküle).</li>
+    </ul>
+    <p class="small muted">Die Oktettregel ist ein Hilfsmittel. Die eigentliche Ursache der Ionenbildung ist, dass das Ionengitter energetisch tiefer (stabiler) liegt.</p>
+  </div>
+
+  <div class="card">
+    <span class="lz">LZ 3e</span>
+    <h2>Bindungsart an der Formel erkennen</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Formel enthält</th><th>Bindung</th><th>kleinste Teilchen</th><th>Beispiele</th></tr></thead>
+      <tbody>
+        <tr><td>Metall + Nichtmetall</td><td><b>Ionenbindung</b> (Salz)</td><td>Ionen</td><td class="f">NaCl, MgO, Fe<sub>2</sub>O<sub>3</sub></td></tr>
+        <tr><td>nur Nichtmetalle</td><td><b>Elektronenpaarbindung</b></td><td>Moleküle</td><td class="f">H<sub>2</sub>O, CO<sub>2</sub>, N<sub>2</sub></td></tr>
+        <tr><td>nur Metalle</td><td><b>Metallbindung</b></td><td>Atome (Metallgitter)</td><td class="f">Fe, Cu, Messing</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">Metall oder Nichtmetall? Im PSE-Tab farbig markiert: Metalle links/unten (blau), Nichtmetalle rechts oben (gelb). Ausnahme ohne Metall: Ammonium-Salze (nicht Prüfungsstoff).</p>
+  </div>
+
+  <div class="card">
+    <h2>Mini-Trainer: Schalen &amp; Bindung</h2>
+    <div class="quiz" data-quiz="Schalen,Bindung"></div>
+  </div>
+</section>
+
+<!-- ===================== SALZE ===================== -->
+<section class="view" data-view="salze" hidden>
+  <div class="card">
+    <span class="lz">LZ 4a</span>
+    <h2>Kationen und Anionen</h2>
+    <div class="grid2">
+      <div>
+        <h3>Metall → Kation (+)</h3>
+        <p>gibt alle Valenzelektronen ab.<br><b>Ladung = + Hauptgruppennummer</b></p>
+        <p class="f">Na⁺ · Mg²⁺ · Al³⁺ · K⁺ · Ca²⁺</p>
+        <p class="small">Nebengruppen-Metalle: Ladung variiert → <b>römische Ziffer</b> im Namen: Fe²⁺ = Eisen(II), Fe³⁺ = Eisen(III), Cu⁺ = Kupfer(I), Cu²⁺ = Kupfer(II).</p>
+      </div>
+      <div>
+        <h3>Nichtmetall → Anion (−)</h3>
+        <p>nimmt Elektronen auf bis 8.<br><b>Ladung = Hauptgruppennummer − 8</b></p>
+        <p class="f">Cl⁻ · O²⁻ · N³⁻ · S²⁻ · Br⁻</p>
+        <p class="small">Name: Wortwurzel + <b>-id</b>.</p>
+      </div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>HG</th><th>Anionen</th></tr></thead>
+      <tbody>
+        <tr><td>VII</td><td>F⁻ Fluorid · Cl⁻ Chlorid · Br⁻ Bromid · I⁻ Iodid (Jodid)</td></tr>
+        <tr><td>VI</td><td>O²⁻ Oxid · S²⁻ Sulfid · Se²⁻ Selenid</td></tr>
+        <tr><td>V</td><td>N³⁻ Nitrid · P³⁻ Phosphid</td></tr>
+        <tr><td>IV</td><td>C⁴⁻ Carbid</td></tr>
+        <tr><td>I</td><td>H⁻ Hydrid (H mit Metall)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">Ionengrösse: Kationen sind kleiner als ihr Atom (eine Schale fällt weg), Anionen grösser (mehr Abstossung in der Hülle).</p>
+  </div>
+
+  <div class="card">
+    <span class="lz">LZ 4b · 4c</span>
+    <h2>Salz-Baukasten: Formel, Name, Gleichung</h2>
+    <div class="merke"><b>Verhältnisformel in 3 Schritten</b>
+      1. Ionen mit Ladung bestimmen<br>
+      2. Ladungen ausgleichen (Elektroneutralität): kgV suchen bzw. Kreuzregel – Ladungszahl des einen wird Index des anderen<br>
+      3. Kürzen (2:2 → 1:1), Index 1 nicht schreiben. Bsp: Al³⁺ und S²⁻ → Al<sub>2</sub>S<sub>3</sub>
+    </div>
+    <div class="row">
+      <label class="fld">Kation<select id="sbc"></select></label>
+      <label class="fld">Anion<select id="sba"></select></label>
+    </div>
+    <div id="sbout" class="steps" style="margin-top:12px"></div>
+    <div class="merke"><b>Reaktionsgleichung Metall + Nichtmetall</b>
+      1. Salzformel herleiten · 2. Edukte als Elemente schreiben – <b>BrINClHOF</b>: Br<sub>2</sub> I<sub>2</sub> N<sub>2</sub> Cl<sub>2</sub> H<sub>2</sub> O<sub>2</sub> F<sub>2</sub> kommen als zweiatomige Moleküle vor (Eselsbrücke: <i>Hans Nimmt Obst Für Claras Bruder Iwan</i>) · 3. Ausgleichen.
+    </div>
+    <div class="steps">
+      <div>4 Li + O<sub>2</sub> → 2 Li<sub>2</sub>O</div>
+      <div>2 Al + 3 Br<sub>2</sub> → 2 AlBr<sub>3</sub></div>
+      <div>3 Mg + N<sub>2</sub> → Mg<sub>3</sub>N<sub>2</sub></div>
+      <div>2 K + S → K<sub>2</sub>S &nbsp;<span class="muted">(S nicht in BrINClHOF)</span></div>
+      <div>2 Mg + O<sub>2</sub> → 2 MgO &nbsp;<span class="muted">(Magnesium verbrennt: grelles Licht, exotherm)</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="lz">LZ 4d</span>
+    <h2>Eigenschaften der Salze</h2>
+    <p>Im <b>Ionengitter</b> ist jedes Kation regelmässig von Anionen umgeben und umgekehrt. Die elektrostatische Anziehung wirkt <b>in alle Richtungen</b>.</p>
+    <h3>Spröde</h3>
+    <svg id="brittle" viewBox="0 0 300 150" style="width:100%;max-width:460px;height:auto" role="img" aria-label="Ionengitter wird durch Schlag verschoben und bricht"></svg>
+    <div class="row"><button class="btn" id="hit">Schlag ausführen</button><button class="btn ghost" id="hitreset">Zurücksetzen</button></div>
+    <p id="hitcap" class="small" style="margin-top:8px">Ausgangslage: Plus und Minus wechseln sich ab, die Anziehung hält das Gitter zusammen.</p>
+    <h3>Hoher Schmelz- und Siedepunkt</h3>
+    <p>Jedes Ion wird von allen Nachbarn stark angezogen. Um das Gitter aufzubrechen, braucht es viel Energie. Mit Coulomb gilt:</p>
+    <div class="grid2">
+      <div class="tbl"><table>
+        <thead><tr><th>Salz</th><th>Ladungen</th><th>Smp</th></tr></thead>
+        <tbody><tr><td class="f">NaF</td><td>1 / 1</td><td>992 °C</td></tr><tr><td class="f">MgO</td><td>2 / 2</td><td>2800 °C</td></tr><tr><td class="f">TiC</td><td>4 / 4</td><td>4300 °C</td></tr></tbody>
+      </table><p class="small" style="margin-top:6px">Grössere Ladungen → stärkere Anziehung → höherer Smp.</p></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Salz</th><th>Anion</th><th>Smp</th></tr></thead>
+        <tbody><tr><td class="f">NaF</td><td>klein</td><td>992 °C</td></tr><tr><td class="f">NaCl</td><td></td><td>801 °C</td></tr><tr><td class="f">NaBr</td><td></td><td>740 °C</td></tr><tr><td class="f">NaI</td><td>gross</td><td>660 °C</td></tr></tbody>
+      </table><p class="small" style="margin-top:6px">Grössere Ionen → grösserer Abstand r → schwächere Anziehung → tieferer Smp.</p></div>
+    </div>
+    <h3>Elektrische Leitfähigkeit</h3>
+    <ul class="clean">
+      <li><b>Fest: leitet nicht.</b> Die Ionen sind auf ihren Gitterplätzen festgehalten.</li>
+      <li><b>Schmelze: leitet.</b> Das Gitter bricht zusammen, die Ionen sind frei beweglich und transportieren die Ladung.</li>
+      <li>Salzlösung leitet ebenfalls (freie Ionen).</li>
+    </ul>
+    <div class="merke"><b>Prüfungstipp</b>Jede Eigenschaft immer mit dem Ionengitter begründen und eine Skizze machen: abwechselnd ⊕ und ⊖, bei Sprödigkeit die verschobene Schicht mit gleichen Ladungen nebeneinander.</div>
+  </div>
+
+  <div class="card">
+    <h2>Mini-Trainer: Salze</h2>
+    <div class="quiz" data-quiz="Salze"></div>
+  </div>
+</section>
+
+<!-- ===================== PSE ===================== -->
+<section class="view" data-view="pse" hidden>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2 style="margin:0">Periodensystem</h2>
+      <div class="chips"><button class="chip" id="pmain" aria-pressed="true">Hauptgruppen</button><button class="chip" id="pall" aria-pressed="false">Alle</button></div>
+    </div>
+    <div class="pse-wrap"><div class="pse" id="pse"></div></div>
+    <div class="legend" style="margin-top:10px">
+      <span><i class="c-m"></i>Metall</span><span><i class="c-t"></i>Nebengruppen-Metall</span><span><i class="c-h"></i>Halbmetall</span><span><i class="c-n"></i>Nichtmetall</span><span><i class="c-e"></i>Edelgas</span>
+    </div>
+  </div>
+  <div class="card" id="pdetail"></div>
+</section>
+
+<!-- ===================== TRAINING ===================== -->
+<section class="view" data-view="training" hidden>
+  <div class="card">
+    <h2>Prüfungs-Training</h2>
+    <p class="small muted">Gemischte Fragen aus allen Lernzielen. Viele Aufgaben werden jedes Mal neu erzeugt. Nach jeder Antwort siehst du die Begründung.</p>
+    <div class="chips" id="tchips" style="margin:10px 0 14px"></div>
+    <div class="quiz" id="tquiz" data-quiz="ALL"></div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Deine Trefferquote</h3><button class="btn ghost" id="treset" style="padding:5px 10px;font-size:13px">Zurücksetzen</button></div>
+    <div class="score" id="tscore" style="margin-top:10px"></div>
+  </div>
+</section>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const sub=n=>n>1?`<sub>${n}</sub>`:'';
+const sup=q=>q===0?'':`<sup>${Math.abs(q)===1?'':Math.abs(q)}${q>0?'+':'−'}</sup>`;
+const fh=f=>f.replace(/(\d+)/g,'<sub>$1</sub>');
+const ROM=['','I','II','III','IV','V','VI','VII','VIII'];
+function fmt(v){if(v===0)return '0';const a=Math.abs(v);if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));const m=v/Math.pow(10,e);return `${m.toFixed(2)}·10${supNum(e)}`}if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(2);return v.toPrecision(3)}
+function supNum(e){const m={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(e).split('').map(c=>m[c]).join('')}
+
+/* ---------- elements ---------- */
+const RAW=`1 H Wasserstoff 1.008 n
+2 He Helium 4.003 e
+3 Li Lithium 6.94 m
+4 Be Beryllium 9.01 m
+5 B Bor 10.81 h
+6 C Kohlenstoff 12.01 n
+7 N Stickstoff 14.01 n
+8 O Sauerstoff 16.00 n
+9 F Fluor 19.00 n
+10 Ne Neon 20.18 e
+11 Na Natrium 22.99 m
+12 Mg Magnesium 24.31 m
+13 Al Aluminium 26.98 m
+14 Si Silicium 28.09 h
+15 P Phosphor 30.97 n
+16 S Schwefel 32.06 n
+17 Cl Chlor 35.45 n
+18 Ar Argon 39.95 e
+19 K Kalium 39.10 m
+20 Ca Calcium 40.08 m
+21 Sc Scandium 44.96 t
+22 Ti Titan 47.87 t
+23 V Vanadium 50.94 t
+24 Cr Chrom 52.00 t
+25 Mn Mangan 54.94 t
+26 Fe Eisen 55.85 t
+27 Co Cobalt 58.93 t
+28 Ni Nickel 58.69 t
+29 Cu Kupfer 63.55 t
+30 Zn Zink 65.38 t
+31 Ga Gallium 69.72 m
+32 Ge Germanium 72.63 h
+33 As Arsen 74.92 h
+34 Se Selen 78.97 n
+35 Br Brom 79.90 n
+36 Kr Krypton 83.80 e
+37 Rb Rubidium 85.47 m
+38 Sr Strontium 87.62 m
+39 Y Yttrium 88.91 t
+40 Zr Zirconium 91.22 t
+41 Nb Niob 92.91 t
+42 Mo Molybdän 95.95 t
+43 Tc Technetium 98 t
+44 Ru Ruthenium 101.07 t
+45 Rh Rhodium 102.91 t
+46 Pd Palladium 106.42 t
+47 Ag Silber 107.87 t
+48 Cd Cadmium 112.41 t
+49 In Indium 114.82 m
+50 Sn Zinn 118.71 m
+51 Sb Antimon 121.76 h
+52 Te Tellur 127.60 h
+53 I Iod 126.90 n
+54 Xe Xenon 131.29 e
+55 Cs Caesium 132.91 m
+56 Ba Barium 137.33 m
+72 Hf Hafnium 178.49 t
+73 Ta Tantal 180.95 t
+74 W Wolfram 183.84 t
+75 Re Rhenium 186.21 t
+76 Os Osmium 190.23 t
+77 Ir Iridium 192.22 t
+78 Pt Platin 195.08 t
+79 Au Gold 196.97 t
+80 Hg Quecksilber 200.59 t
+81 Tl Thallium 204.38 m
+82 Pb Blei 207.2 m
+83 Bi Bismut 208.98 m
+84 Po Polonium 209 h
+85 At Astat 210 h
+86 Rn Radon 222 e`;
+const EL={},ELS=[];
+RAW.split('\n').forEach(l=>{const [z,s,n,m,c]=l.trim().split(/\s+/);const o={Z:+z,s,n,m:+m,c};EL[s]=o;ELS.push(o)});
+const CATNAME={m:'Metall',t:'Nebengruppen-Metall',h:'Halbmetall',n:'Nichtmetall',e:'Edelgas'};
+function pos(Z){if(Z===1)return[1,1];if(Z===2)return[1,18];if(Z<=10)return[2,Z<=4?Z-2:Z+8];if(Z<=18)return[3,Z<=12?Z-10:Z];if(Z<=36)return[4,Z-18];if(Z<=54)return[5,Z-36];if(Z<=56)return[6,Z-54];return[6,Z-68]}
+function hgOf(e){const c=pos(e.Z)[1];if(e.Z===2)return 8;return c<=2?c:c>=13?c-10:null}
+function shells(Z){
+  const p=pos(Z)[0];
+  if(p===1)return[Z];if(p===2)return[2,Z-2];if(p===3)return[2,8,Z-10];
+  if(p===4){if(Z<=20)return[2,8,8,Z-18];if(Z>=31)return[2,8,18,Z-28];return null}
+  if(p===5){if(Z<=38)return[2,8,18,8,Z-36];if(Z>=49)return[2,8,18,18,Z-46];return null}
+  if(Z<=56)return[2,8,18,18,8,Z-54];if(Z>=81)return[2,8,18,32,18,Z-78];return null;
+}
+const ANION={H:'Hydrid',C:'Carbid',N:'Nitrid',P:'Phosphid',O:'Oxid',S:'Sulfid',Se:'Selenid',F:'Fluorid',Cl:'Chlorid',Br:'Bromid',I:'Iodid'};
+const DIATOMIC=new Set(['H','N','O','F','Cl','Br','I']);
+const TMCH={Fe:[2,3],Cu:[1,2],Cr:[2,3],Mn:[2,4,7],Au:[1,3],Ag:[1],Zn:[2],Ni:[2],Co:[2,3],Ti:[2,4],Pt:[2,4],Hg:[1,2]};
+function ionOf(e){
+  const hg=hgOf(e);
+  if(e.c==='e')return{txt:'bildet kein Ion – hat schon eine volle Aussenschale (Edelgaskonfiguration).'};
+  if(e.s==='H')return{q:-1,txt:'H⁺ (gibt 1 e⁻ ab) oder mit Metallen H⁻ = <b>Hydrid</b>.'};
+  if(e.c==='t'){const ch=TMCH[e.s];return{txt:'Nebengruppen-Metall: Ladung kann variieren → römische Ziffer im Namen.'+(ch?' Häufig: '+ch.map(q=>`${e.s}${sup(q)} = ${e.n}(${ROM[q]})`).join(', ')+'.':'')}}
+  if(e.c==='h')return{txt:'Halbmetall – bildet in diesem Kurs keine einfachen Ionen.'};
+  if(e.c==='m'){
+    if(e.s==='Sn'||e.s==='Pb')return{txt:`${e.s}${sup(2)} oder ${e.s}${sup(4)} (Spezialfall).`};
+    if(e.s==='Bi')return{q:3,txt:`Bi${sup(3)}`};
+    return{q:hg,txt:`gibt ${hg} e⁻ ab → <b>${e.s}${sup(hg)}</b> (${e.n}-Ion)`};
+  }
+  const q=hg-8;return{q,txt:`nimmt ${-q} e⁻ auf → <b>${e.s}${sup(q)}</b> (${ANION[e.s]||''})`};
+}
+function molar(f){
+  let i=0;const add=(m,k,v)=>{m[k]=(m[k]||0)+v};
+  const num=()=>{let s='';while(i<f.length&&/\d/.test(f[i]))s+=f[i++];return s?+s:1};
+  function grp(){const m={};while(i<f.length){const ch=f[i];
+    if(ch==='('){i++;const g=grp();const n=num();for(const k in g)add(m,k,g[k]*n)}
+    else if(ch===')'){i++;return m}
+    else if(/[A-Z]/.test(ch)){let s=ch;i++;if(i<f.length&&/[a-z]/.test(f[i]))s+=f[i++];if(!EL[s])throw new Error(s);add(m,s,num())}
+    else if(ch===' '){i++}
+    else throw new Error(ch)}
+    return m}
+  const m=grp();let M=0;for(const k in m)M+=m[k]*EL[k].m;return{parts:m,M};
+}
+const M=f=>molar(f).M;
+
+/* ---------- Bohr SVG ---------- */
+const SCOL=['var(--sK)','var(--sL)','var(--sM)','var(--sN)','var(--sO)','var(--sP)'];
+function bohr(sh,e){
+  const n=sh.length,step=n>1?(92-36)/(n-1):0;let out=`<svg class="bohr" viewBox="0 0 200 200" role="img" aria-label="Schalenmodell ${e.n}: ${sh.join(', ')}">`;
+  sh.forEach((k,i)=>{const r=n===1?50:36+i*step;out+=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${SCOL[i]}" stroke-opacity=".55" stroke-width="1.2"/>`;
+    const dr=k>18?2.1:k>8?2.8:4;
+    for(let j=0;j<k;j++){const a=(-90+j*360/k)*Math.PI/180;out+=`<circle cx="${(100+r*Math.cos(a)).toFixed(1)}" cy="${(100+r*Math.sin(a)).toFixed(1)}" r="${dr}" fill="${SCOL[i]}"/>`}
+    out+=`<text x="${(100+r*0.72).toFixed(1)}" y="${(100-r*0.72-3).toFixed(1)}" font-size="9" fill="${SCOL[i]}">${'KLMNOP'[i]}</text>`});
+  out+=`<circle cx="100" cy="100" r="15" fill="var(--ink)"/><text x="100" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bg)">${e.Z}+</text></svg>`;
+  return out;
+}
+
+/* ---------- routing ---------- */
+const VIEWS=['start','basics','stoechio','schalen','salze','pse','training'];
+let curView=null;
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='start';
+  $$('section.view').forEach(s=>s.hidden=s.dataset.view!==h);
+  $$('nav.tabs a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(curView&&curView!==h)window.scrollTo({top:0});curView=h;
+  const act=$(`nav.tabs a[href="#${h}"]`);if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- checklist ---------- */
+const LZ=[
+ ['1a','Begriffe Element, Verbindung, Ion, Salz, Molekül, Atom, kleinstes Teilchen','basics'],
+ ['1b','Coulomb’sches Gesetz: Anziehung und Abstossung','basics'],
+ ['2a','Rechnen mit Teilchenzahl, mol und Masse (g, u)','stoechio'],
+ ['2b','Edukte/Produkte berechnen, Gase mit 22.4 L/mol','stoechio'],
+ ['3a','Ionisierungsenergien interpretieren','schalen'],
+ ['3b','Schalenmodell, Energiestufen, Flammenfärbung erklären','schalen'],
+ ['3c','Valenzelektronen aus Hauptgruppe, Schalenmodell bis Ca','schalen'],
+ ['3d','Oktettregel / Edelgasregel anwenden','schalen'],
+ ['3e','Bindungsart an der Formel erkennen','schalen'],
+ ['4a','Salze = Kationen + Anionen; Metall gibt ab, Nichtmetall nimmt auf','salze'],
+ ['4b','Ionen, Verhältnisformel und Namen (inkl. römische Ziffern)','salze'],
+ ['4c','Reaktionsgleichungen Metall + Nichtmetall (BrINClHOF)','salze'],
+ ['4d','Eigenschaften der Salze mit Ionengitter begründen','salze']];
+function renderCheck(){const st=store.get('ck',{});let done=0;
+  $('#checklist').innerHTML=LZ.map(([c,t,v])=>{if(st[c])done++;return `<label class="${st[c]?'done':''}"><input type="checkbox" id="ck-${c}" data-c="${c}" ${st[c]?'checked':''}><span class="code">LZ ${c}</span><span class="t">${t}</span><a href="#${v}">lernen →</a></label>`}).join('');
+  $('#ckbar').style.width=(done/LZ.length*100)+'%';$('#cktxt').textContent=`${done} von ${LZ.length} Lernzielen sicher`;
+  $$('#checklist input').forEach(i=>i.addEventListener('change',()=>{const s=store.get('ck',{});s[i.dataset.c]=i.checked;store.set('ck',s);renderCheck()}));
+}
+
+/* ---------- Coulomb widget ---------- */
+function initCoulomb(){
+  const opts=[3,2,1,-1,-2,-3].map(q=>`<option value="${q}">${q>0?'+':'−'}${Math.abs(q)}</option>`).join('');
+  $('#cq1').innerHTML=opts;$('#cq2').innerHTML=opts;$('#cq1').value='1';$('#cq2').value='-1';
+  const upd=()=>{const a=+$('#cq1').value,b=+$('#cq2').value,r=+$('#cr').value;$('#crv').textContent=r;
+    const F=Math.abs(a*b)/(r*r),att=a*b<0;
+    const d=40+r*45,x1=150-d/2,x2=150+d/2,r1=10+Math.abs(a)*3,r2=10+Math.abs(b)*3;
+    const L=Math.min(10+F*6,60),col=att?'var(--ok)':'var(--bad)';
+    const arr=(x,dir)=>`<line x1="${x}" y1="70" x2="${x+dir*L}" y2="70" stroke="${col}" stroke-width="3"/><polygon points="${x+dir*L},64 ${x+dir*(L+8)},70 ${x+dir*L},76" fill="${col}"/>`;
+    const fill=q=>q>0?'var(--metal)':'var(--nonmetal)',tc=q=>q>0?'var(--metal-ink)':'var(--nonmetal-ink)';
+    $('#coulsvg').innerHTML=`<line x1="${x1}" y1="30" x2="${x2}" y2="30" stroke="var(--line)" stroke-dasharray="3 3"/>
+      <circle cx="${x1}" cy="30" r="${r1}" fill="${fill(a)}"/><text x="${x1}" y="34" text-anchor="middle" font-size="11" fill="${tc(a)}">${a>0?'+':'−'}${Math.abs(a)}</text>
+      <circle cx="${x2}" cy="30" r="${r2}" fill="${fill(b)}"/><text x="${x2}" y="34" text-anchor="middle" font-size="11" fill="${tc(b)}">${b>0?'+':'−'}${Math.abs(b)}</text>
+      ${att?arr(x1,1)+arr(x2,-1):arr(x1,-1)+arr(x2,1)}`;
+    $('#cout').innerHTML=`<b style="color:${col}">${att?'Anziehung':'Abstossung'}</b> · F = |${a}·${b}| / ${r}² = <b>${+F.toFixed(3)} · F₀</b> <span class="muted">(F₀ = Kraft bei ±1, r = 1)</span>`};
+  ['#cq1','#cq2','#cr'].forEach(s=>$(s).addEventListener('input',upd));upd();
+}
+
+/* ---------- molar mass ---------- */
+function initMolar(){const upd=()=>{const f=$('#mmin').value.trim();if(!f){$('#mmout').innerHTML='';return}
+  try{const r=molar(f);$('#mmout').innerHTML=Object.entries(r.parts).map(([k,v])=>`<div>${v} × ${k} (${EL[k].n}) = ${v} × ${EL[k].m} = ${(v*EL[k].m).toFixed(2)} u</div>`).join('')+`<div><b>M(${fh(f)}) = ${r.M.toFixed(2)} g/mol</b> · ein Teilchen: ${r.M.toFixed(2)} u = ${fmt(r.M*1.66e-24)} g</div>`}
+  catch(e){$('#mmout').innerHTML=`<div>Unbekanntes Zeichen „${e.message}“. Beispiel: H2O, CaCO3, Al2(SO4)3</div>`}};
+  $('#mmin').addEventListener('input',upd);upd()}
+
+/* ---------- stoichiometry generator ---------- */
+const REACTS=[
+ {r:[[1,'S'],[1,'O2']],p:[[1,'SO2']]},{r:[[1,'C'],[1,'O2']],p:[[1,'CO2']]},
+ {r:[[2,'H2'],[1,'O2']],p:[[2,'H2O']]},{r:[[2,'Mg'],[1,'O2']],p:[[2,'MgO']]},
+ {r:[[4,'Al'],[3,'O2']],p:[[2,'Al2O3']]},{r:[[2,'Na'],[1,'Cl2']],p:[[2,'NaCl']]},
+ {r:[[2,'Cu'],[1,'S']],p:[[1,'Cu2S']]},{r:[[1,'Fe'],[1,'S']],p:[[1,'FeS']]},
+ {r:[[1,'CaCO3']],p:[[1,'CaO'],[1,'CO2']]},{r:[[1,'CH4'],[2,'O2']],p:[[1,'CO2'],[2,'H2O']]},
+ {r:[[3,'Mg'],[1,'N2']],p:[[1,'Mg3N2']]},{r:[[2,'K'],[1,'Br2']],p:[[2,'KBr']]}];
+const GAS=new Set(['O2','H2','N2','Cl2','CO2','SO2','CH4']);
+const eqHTML=R=>R.r.map(([c,f])=>(c>1?c+' ':'')+fh(f)).join(' + ')+' → '+R.p.map(([c,f])=>(c>1?c+' ':'')+fh(f)).join(' + ');
+function genStoich(noParticle){
+  if(!noParticle&&Math.random()<0.25)return genParticle();
+  const R=pick(REACTS);const all=[...R.r.map(x=>[...x,'r']),...R.p.map(x=>[...x,'p'])];
+  const g=pick(all);let t;do{t=pick(all)}while(t===g);
+  const Mg=M(g[1]),Mt=M(t[1]);
+  const gV=GAS.has(g[1])&&Math.random()<0.4,tV=GAS.has(t[1])&&Math.random()<0.5;
+  const gv=gV?pick([1.12,2.24,5.6,11.2,22.4,44.8]):pick([5,8,10,12,20,24,25,32,40,45,50,64,100,200]);
+  const ng=gV?gv/22.4:gv/Mg,nt=ng*t[0]/g[0],ans=tV?nt*22.4:nt*Mt,u=tV?'L':'g';
+  const G=fh(g[1]),T=fh(t[1]);
+  const giv=g[2]==='r'?`${gv} ${gV?'L':'g'} ${G} reagieren vollständig.`:`Es sollen ${gv} ${gV?'L':'g'} ${G} entstehen.`;
+  const ask=`Wie ${tV?'viele Liter':'viele Gramm'} ${T} ${t[2]==='r'?'werden dafür benötigt':'entstehen'}?`;
+  const norm=(gV||tV)?' <span class="muted small">(Normbedingungen: 0 °C, 1013 mbar)</span>':'';
+  const steps=[`1. ${eqHTML(R)}`,
+    gV?`2. n(${G}) = ${gv} L / 22.4 L/mol = ${fmt(ng)} mol`:`2. M(${G}) = ${Mg.toFixed(2)} g/mol → n = ${gv} g / ${Mg.toFixed(2)} g/mol = ${fmt(ng)} mol`,
+    `3. ${G} : ${T} = ${g[0]} : ${t[0]} → n(${T}) = ${fmt(ng)} · ${t[0]}/${g[0]} = ${fmt(nt)} mol`,
+    tV?`4. V(${T}) = ${fmt(nt)} mol · 22.4 L/mol = <b>${fmt(ans)} L</b>`:`4. M(${T}) = ${Mt.toFixed(2)} g/mol → m = ${fmt(nt)} mol · ${Mt.toFixed(2)} g/mol = <b>${fmt(ans)} g</b>`];
+  return{q:`${giv} ${ask}${norm}`,ans,u,steps,alt:[nt*(g[0]/t[0])*(g[0]/t[0])*(tV?22.4:Mt),ans*2,ans/2,tV?nt*Mt:ng*(tV?22.4:Mt)]};
+}
+const PSPEC=[['H2O','Moleküle'],['CO2','Moleküle'],['O2','Moleküle'],['CH4','Moleküle'],['NaCl','Formeleinheiten'],['Fe','Atome'],['Al','Atome'],['Cu','Atome']];
+function genParticle(){const [f,w]=pick(PSPEC),Mf=M(f),F=fh(f);
+  if(Math.random()<0.5){const m=pick([1,9,18,36,10,50,100]);const n=m/Mf,N=n*6.022e23;
+    return{q:`Wie viele ${w} sind in ${m} g ${F}?`,ans:N,u:w,steps:[`1. M(${F}) = ${Mf.toFixed(2)} g/mol`,`2. n = ${m} g / ${Mf.toFixed(2)} g/mol = ${fmt(n)} mol`,`3. N = ${fmt(n)} mol · 6.022·10²³ /mol = <b>${fmt(N)}</b> ${w}`],alt:[N*10,N/10,n*1.66e-24,m*6.022e23]}}
+  const g=Mf*1.66e-24;const one=w==='Moleküle'?'ein Molekül':w==='Atome'?'ein Atom':'eine Formeleinheit';
+  return{q:`Welche Masse in Gramm hat ${one} ${F}?`,ans:g,u:'g',steps:[`1. Masse in u: ${Mf.toFixed(2)} u`,`2. 1 u = 1.66·10⁻²⁴ g → m = ${Mf.toFixed(2)} · 1.66·10⁻²⁴ g = <b>${fmt(g)} g</b>`],alt:[Mf,Mf/6.022e23*1e3,g*10,Mf*6.022e23]}}
+let ST=null;
+function newStoich(){ST=genStoich();$('#stq').innerHTML=ST.q;$('#stunit').textContent=ST.u;$('#stin').value='';$('#stfb').innerHTML='';$('#stsol').hidden=true;$('#stsol').innerHTML=ST.steps.map(s=>`<div>${s}</div>`).join('')}
+function parseNum(s){s=s.trim().replace(/,/g,'.').replace(/\s/g,'').replace(/[·x×*]10\^?/i,'e').replace('e+','e');return parseFloat(s)}
+function initStoich(){newStoich();
+  $('#stnew').onclick=newStoich;$('#stshow').onclick=()=>{$('#stsol').hidden=false};
+  const chk=()=>{const v=parseNum($('#stin').value);if(isNaN(v)){$('#stfb').innerHTML='<div class="feedback bad">Bitte eine Zahl eingeben.</div>';return}
+    const ok=Math.abs(v-ST.ans)/ST.ans<=0.03;$('#stfb').innerHTML=ok?`<div class="feedback ok"><b>Richtig!</b> Genau: ${fmt(ST.ans)} ${ST.u}</div>`:`<div class="feedback bad"><b>Noch nicht.</b> Prüfe Molare Masse und Koeffizienten-Verhältnis. Tipp: Lösung anzeigen.</div>`;if(ok)$('#stsol').hidden=false};
+  $('#stcheck').onclick=chk;$('#stin').addEventListener('keydown',e=>{if(e.key==='Enter')chk()})}
+
+/* ---------- Ionization chart ---------- */
+const IE=[10.4,23.3,34.8,47.3,72.6,88.0,281.0,328.8,379.8,447.7,504.8,564.4,652.0,707.1,3223.8,3494.0];
+function drawIE(log){const W=360,H=230,l=46,b=30,t=10,r=8,pw=W-l-r,ph=H-t-b,bw=pw/16;
+  const y=v=>log?t+ph-(Math.log10(v)-1)/(Math.log10(4000)-1)*ph:t+ph-v/3600*ph;
+  const ticks=log?[10,100,1000]:[0,1000,2000,3000];
+  let s=ticks.map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v||0.0001).toFixed(1)}" y2="${y(v||0.0001).toFixed(1)}" stroke="var(--line)"/><text x="${l-6}" y="${(y(v||0.0001)+4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${v}</text>`).join('');
+  if(!log)s=ticks.map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--line)"/><text x="${l-6}" y="${(y(v)+4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${v}</text>`).join('');
+  IE.forEach((v,i)=>{const c=i<6?'var(--sM)':i<14?'var(--sL)':'var(--sK)';const yy=y(v);const x=l+i*bw+2;
+    s+=`<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${(t+ph-yy).toFixed(1)}" fill="${c}" rx="1.5"><title>IE${i+1}: ${v} eV</title></rect>`;
+    s+=`<text x="${(x+(bw-4)/2).toFixed(1)}" y="${H-b+13}" text-anchor="middle" font-size="9" fill="var(--muted)">${i+1}</text>`});
+  s+=`<text x="${l}" y="${H-3}" font-size="10" fill="var(--muted)">Nr. des abgespaltenen Elektrons</text><text x="4" y="12" font-size="10" fill="var(--muted)">eV</text>`;
+  [[6,'Sprung'],[14,'Sprung']].forEach(([i])=>{const x=l+i*bw;s+=`<line x1="${x}" x2="${x}" y1="${t}" y2="${t+ph}" stroke="var(--ink)" stroke-dasharray="3 3" stroke-opacity=".5"/>`});
+  $('#iechart').innerHTML=s;$('#ielin').setAttribute('aria-pressed',!log);$('#ielog').setAttribute('aria-pressed',log)}
+
+/* ---------- Flame ---------- */
+const FL=[['Na','Natrium','#f2b21b','gelb'],['Li','Lithium','#d4203f','karminrot'],['K','Kalium','#9a5bd6','violett'],['Cu','Kupfer','#2ea56c','grün'],['Ca','Calcium','#e2602e','ziegelrot']];
+let flameEl=FL[0];
+function drawFlame(){const lv=[[170,'K'],[132,'L'],[94,'M'],[52,'N (angeregt)']];
+  let s=`<text x="6" y="16" font-size="10" fill="var(--muted)">Energie ↑</text>`;
+  lv.forEach(([y,n],i)=>{s+=`<line x1="60" x2="${i===3?200:200}" y1="${y}" y2="${y}" stroke="${i===3?'var(--muted)':SCOL[i]}" stroke-width="2" ${i===3?'stroke-dasharray="5 4"':''}/><text x="6" y="${y+4}" font-size="11" fill="var(--ink)">${n}</text>`});
+  s+=`<g class="eg" id="fe"><circle cx="130" cy="94" r="8" fill="var(--accent)"/><text x="130" y="97.5" text-anchor="middle" font-size="9" fill="var(--accent-ink)">e⁻</text></g>`;
+  s+=`<g id="photon"><path d="M150 94 q6 -10 12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="${flameEl[2]}" stroke-width="3"/><text x="160" y="80" font-size="10" fill="${flameEl[2]}">Licht (${flameEl[3]})</text></g>`;
+  s+=`<path d="M290 175 C270 150 275 125 292 100 C300 120 312 135 305 160 C302 170 296 175 290 175Z" fill="${flameEl[2]}" opacity=".85"/><text x="292" y="192" text-anchor="middle" font-size="10" fill="var(--muted)">${flameEl[0]}</text>`;
+  $('#flame').innerHTML=s;
+  $('#flamebtns').innerHTML=FL.map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${f===flameEl}"><span class="swatch" style="background:${f[2]}"></span>${f[1]}</button>`).join('');
+  $$('#flamebtns .chip').forEach(b=>b.onclick=()=>{flameEl=FL.find(f=>f[0]===b.dataset.f);drawFlame();$('#flamecap').textContent=''});
+}
+let flBusy=false;
+function runFlame(){if(flBusy)return;flBusy=true;const e=$('#fe'),p=$('#photon');
+  $('#flamecap').textContent='1. Die Flamme liefert Energie: Das Elektron springt auf eine höhere Schale.';e.style.transform='translateY(-42px)';
+  setTimeout(()=>{$('#flamecap').textContent='2. Das Elektron fällt zurück. Die Energiedifferenz wird als Licht abgegeben.';e.style.transform='translateY(0)';p.classList.remove('go');void p.getBBox();p.classList.add('go')},1100);
+  setTimeout(()=>{$('#flamecap').textContent=`3. Die Flamme leuchtet ${flameEl[3]} – typisch für ${flameEl[1]}.`;flBusy=false},2500)}
+
+/* ---------- Z slider ---------- */
+function drawZ(){const Z=+$('#zr').value;$('#zv').textContent=Z;const e=ELS.find(x=>x.Z===Z),sh=shells(Z),p=pos(Z);
+  $('#zsvg').innerHTML=bohr(sh,e);
+  $('#zinfo').innerHTML=`<div class="bigsym">${e.s}</div><div><b>${e.n}</b> · Z = ${Z}</div><div class="f" style="margin:4px 0">${sh.map((k,i)=>'KLMN'[i]+k).join(' · ')}</div><div class="small">${p[0]}. Periode → ${sh.length} Schale${sh.length>1?'n':''} · ${hgOf(e)}. HG → ${sh[sh.length-1]} Valenzelektron${sh[sh.length-1]>1?'en':''}</div><div class="small" style="margin-top:4px">Ion: ${ionOf(e).txt}</div>`}
+
+/* ---------- Brittle lattice ---------- */
+function drawBrittle(){let s='';const rows=[[30,1],[75,-1],[120,1]];
+  rows.forEach(([y,st],ri)=>{let g=`<g class="layer" id="ly${ri}">`;for(let i=0;i<6;i++){const q=(i%2===0?st:-st);const x=45+i*42;
+    g+=`<circle cx="${x}" cy="${y}" r="17" fill="${q>0?'var(--metal)':'var(--nonmetal)'}" stroke="${q>0?'var(--metal-ink)':'var(--nonmetal-ink)'}" stroke-opacity=".4"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="16" font-weight="600" fill="${q>0?'var(--metal-ink)':'var(--nonmetal-ink)'}">${q>0?'+':'−'}</text>`}
+    s+=g+'</g>'});
+  s+=`<g id="rep"><text x="150" y="58" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bad)">gleiche Ladungen → Abstossung!</text></g>`;
+  $('#brittle').innerHTML=s}
+let brState=0;
+function hit(){const top=$('#ly0');if(brState===0){top.style.transform='translateX(42px)';$('#rep').style.opacity=1;$('#hitcap').innerHTML='Der Schlag verschiebt eine Schicht um einen Ionendurchmesser. Jetzt liegen <b>gleich geladene Ionen</b> übereinander (+ über +, − über −).';brState=1;$('#hit').textContent='Weiter'}
+  else if(brState===1){top.style.transform='translate(52px,-26px) rotate(-4deg)';$('#hitcap').innerHTML='Die Abstossungskräfte überwiegen: <b>Das Gitter bricht</b> entlang der Ebene. Darum sind Salze spröde.';brState=2;$('#hit').textContent='Schlag ausführen'}}
+function hitReset(){$('#ly0').style.transform='';$('#rep').style.opacity=0;brState=0;$('#hit').textContent='Schlag ausführen';$('#hitcap').textContent='Ausgangslage: Plus und Minus wechseln sich ab, die Anziehung hält das Gitter zusammen.'}
+
+/* ---------- Salts ---------- */
+const CATS=[{s:'Li',q:1},{s:'Na',q:1},{s:'K',q:1},{s:'Mg',q:2},{s:'Ca',q:2},{s:'Ba',q:2},{s:'Al',q:3},{s:'Fe',q:2,tm:1},{s:'Fe',q:3,tm:1},{s:'Cu',q:1,tm:1},{s:'Cu',q:2,tm:1},{s:'Cr',q:3,tm:1},{s:'Au',q:3,tm:1},{s:'Ag',q:1,tm:1},{s:'Co',q:2,tm:1}];
+const ANS=[{s:'F',q:-1},{s:'Cl',q:-1},{s:'Br',q:-1},{s:'I',q:-1},{s:'O',q:-2},{s:'S',q:-2},{s:'N',q:-3},{s:'P',q:-3},{s:'H',q:-1}];
+const catName=c=>EL[c.s].n+(c.tm?`(${ROM[c.q]})`:'');
+function salt(c,a){const qa=-a.q,g=gcd(c.q,qa),x=qa/g,y=c.q/g;
+  const f=c.s+sub(x)+a.s+sub(y);const name=EL[c.s].n+(c.tm?`(${ROM[c.q]})-`:'')+ANION[a.s].toLowerCase();
+  const d=DIATOMIC.has(a.s)?2:1,k=d/gcd(y,d),m=k*y/d,n=k*x;const co=v=>v>1?v+' ':'';
+  const eq=`${co(n)}${c.s} + ${co(m)}${a.s}${d===2?'<sub>2</sub>':''} → ${co(k)}${f}`;
+  return{x,y,f,name,eq,n,m,k,d,kgv:c.q*qa/g}}
+function initBuilder(){
+  $('#sbc').innerHTML=CATS.map((c,i)=>`<option value="${i}">${c.s}${c.q>1?c.q:''}+ ${catName(c)}</option>`).join('');
+  $('#sba').innerHTML=ANS.map((a,i)=>`<option value="${i}">${a.s}${-a.q>1?-a.q:''}− ${ANION[a.s]}</option>`).join('');
+  $('#sbc').value='6';$('#sba').value='5';
+  const upd=()=>{const c=CATS[+$('#sbc').value],a=ANS[+$('#sba').value],r=salt(c,a);
+    $('#sbout').innerHTML=`<div>1. Ionen: ${c.s}${sup(c.q)} und ${a.s}${sup(a.q)}</div>
+    <div>2. kgV(${c.q}, ${-a.q}) = ${r.kgv} → ${r.kgv/c.q} × ${c.s}${sup(c.q)} = +${r.kgv} und ${r.kgv/(-a.q)} × ${a.s}${sup(a.q)} = −${r.kgv}</div>
+    <div>3. Formel: <b>${r.f}</b> &nbsp;·&nbsp; Name: <b>${r.name}</b></div>
+    <div>4. Herstellung: ${r.eq} ${r.d===2?`<span class="muted">(${a.s}<sub>2</sub>: BrINClHOF)</span>`:''}</div>`};
+  $('#sbc').onchange=upd;$('#sba').onchange=upd;upd()}
+
+/* ---------- PSE ---------- */
+let pseMode='main',pseSel='Na';
+function drawPSE(){const g=$('#pse');const main=pseMode==='main';
+  g.className='pse'+(main?'':' all');
+  const cols=main?8:18;g.style.gridTemplateColumns=`22px repeat(${cols},minmax(0,1fr))`;
+  const colMap=c=>main?(c<=2?c:c>=13?c-10:null):c;
+  let h='<div></div>';
+  for(let c=1;c<=cols;c++){let lab;if(main)lab=ROM[c];else lab=c<=2?ROM[c]:c>=13?ROM[c-10]:'';h+=`<div class="hd">${lab}</div>`}
+  const grid={};ELS.forEach(e=>{const [p,c]=pos(e.Z);const cc=colMap(c);if(cc)grid[p+'-'+cc]=e});
+  for(let p=1;p<=6;p++){h+=`<div class="pl">${p}</div>`;for(let c=1;c<=cols;c++){const e=grid[p+'-'+c];
+    if(e)h+=`<button class="cell c-${e.c}${e.s===pseSel?' sel':''}" data-s="${e.s}" aria-label="${e.n}"><span class="z">${e.Z}</span><span class="sy">${e.s}</span><span class="ms">${e.m}</span></button>`;
+    else if(!main&&p===6&&c===3)h+=`<div class="cell c-x">La–Lu</div>`;else h+='<div></div>'}}
+  g.innerHTML=h;$$('#pse .cell[data-s]').forEach(b=>b.onclick=()=>{pseSel=b.dataset.s;drawPSE();drawDetail();if(window.innerWidth<700)$('#pdetail').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('#pmain').setAttribute('aria-pressed',main);$('#pall').setAttribute('aria-pressed',!main)}
+function drawDetail(){const e=EL[pseSel],[p,c]=pos(e.Z),hg=hgOf(e),sh=shells(e.Z),io=ionOf(e);
+  const rows=[['Ordnungszahl',`${e.Z} (= ${e.Z} p⁺, ${e.Z} e⁻)`],['Atommasse',`${e.m} u → ${e.m} g/mol`],['Art',CATNAME[e.c]],['Periode',`${p} → ${p} Schalen`],
+    [hg?'Hauptgruppe':'Gruppe',hg?`${ROM[hg]} → ${e.Z===2?2:hg} Valenzelektronen`:'Nebengruppe'],['Schalen',sh?sh.map((k,i)=>'KLMNOP'[i]+k).join(' · '):'Nebengruppe: nicht prüfungsrelevant'],['Ion',io.txt]];
+  $('#pdetail').innerHTML=`<div class="detail"><div><div class="bigsym">${e.s}</div><h2 style="margin-top:4px">${e.n}</h2><dl class="facts">${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div><div>${sh?bohr(sh,e):''}</div></div>`}
+
+/* ---------- Quiz engine ---------- */
+const STATIC=[
+ ['Begriffe','Was ist das kleinste Teilchen von Kochsalz (NaCl)?',['Ionen (Na⁺ und Cl⁻)','Moleküle','Atome','Elektronen'],'Metall + Nichtmetall → Salz. Salze bestehen aus Ionen im Ionengitter, nicht aus Molekülen.'],
+ ['Begriffe','Sauerstoff (O₂) ist …',['ein Element, dessen kleinste Teilchen Moleküle sind','eine Verbindung','ein Salz','ein Ion'],'Nur eine Atomsorte → Element. Zwei O-Atome bilden ein Molekül. Element ≠ Atom!'],
+ ['Begriffe','Wodurch unterscheidet sich ein Ion von einem Atom?',['Anzahl Elektronen ≠ Anzahl Protonen','Es hat mehr Neutronen','Es hat mehr Protonen','Es hat keinen Kern'],'Ein Ion hat Elektronen abgegeben (Kation) oder aufgenommen (Anion) und ist darum geladen.'],
+ ['Begriffe','Was ist eine Verbindung?',['Ein Reinstoff aus mindestens zwei verschiedenen Elementen in festem Verhältnis','Ein Gemisch aus zwei Stoffen','Ein Stoff aus nur einer Atomsorte','Ein geladenes Atom'],'Beispiele: H₂O, NaCl, CO₂.'],
+ ['Begriffe','Ist ein Atom dasselbe wie ein Element?',['Nein: Atom = einzelnes Teilchen, Element = Stoffart aus Atomen gleicher Protonenzahl','Ja, beide Begriffe bedeuten dasselbe','Nein: Elemente bestehen immer aus Molekülen','Nein: Atome sind immer geladen'],'Ein Natrium-Atom ist ein Teilchen; das Element Natrium ist die Stoffart.'],
+ ['Begriffe','Ca²⁺ hat 20 Protonen. Wie viele Elektronen hat es?',['18','20','22','2'],'2+ heisst: zwei Elektronen weniger als Protonen.'],
+ ['Coulomb','Der Abstand zwischen zwei Ladungen wird verdoppelt. Die Kraft …',['sinkt auf ¼','halbiert sich','verdoppelt sich','bleibt gleich'],'F ~ 1/r²: (1/2)² = 1/4.'],
+ ['Coulomb','Der Abstand wird halbiert. Die Kraft …',['wird 4-mal grösser','wird doppelt so gross','sinkt auf ¼','bleibt gleich'],'F ~ 1/r²: 1/(½)² = 4.'],
+ ['Coulomb','Gleicher Abstand: Wo ist die Anziehung grösser?',['zwischen Mg²⁺ und O²⁻','zwischen Na⁺ und Cl⁻','beide gleich','kann man nicht sagen'],'|Q₁·Q₂| = 2·2 = 4 statt 1·1 = 1 → 4-mal stärker.'],
+ ['Coulomb','Was passiert zwischen zwei Elektronen?',['Sie stossen sich ab','Sie ziehen sich an','Es wirkt keine Kraft','Sie verschmelzen'],'Gleiche Ladungen stossen sich ab.'],
+ ['Coulomb','Welche elektrostatische Kraft wirkt zwischen Proton und Neutron?',['Keine – das Neutron ist ungeladen','Anziehung','Abstossung','Doppelte Anziehung'],'Q = 0 → F = 0. (Der Kern hält durch die starke Kernkraft zusammen.)'],
+ ['Stöchiometrie','Wie viele Teilchen sind 1 mol?',['6.022·10²³','1.66·10⁻²⁴','22.4','1000'],'Avogadro-Zahl.'],
+ ['Stöchiometrie','Welches Volumen hat 1 mol Gas bei 0 °C und 1013 mbar?',['22.4 L','1 L','6.022 L','18 L'],'Molares Volumen bei Normbedingungen.'],
+ ['Stöchiometrie','Wie viel wiegt 1 mol Wasser (H₂O)?',['18 g','1 g','10 g','6.022·10²³ g'],'2·1 + 16 = 18 u → 18 g/mol.'],
+ ['Stöchiometrie','1 u entspricht …',['1.66·10⁻²⁴ g','1 g','6.022·10²³ g','1 mg'],'1 u ≈ Masse eines H-Atoms.'],
+ ['Stöchiometrie','Was bleibt bei jeder chemischen Reaktion erhalten?',['Die Masse und die Anzahl jeder Atomsorte','Die Anzahl Moleküle','Das Volumen','Die Anzahl verschiedener Stoffe'],'Gesetz von der Erhaltung der Masse: Atome werden nur umgruppiert.'],
+ ['Schalen','Ein grosser Sprung in den Ionisierungsenergien zeigt …',['einen Schalenwechsel: das nächste Elektron sitzt viel näher am Kern','dass ein Proton entfernt wird','dass das Atom zerfällt','dass ein Elektron aufgenommen wird'],'Kleineres r → viel grössere Coulomb-Anziehung.'],
+ ['Schalen','Warum steigt die IE auch innerhalb einer Schale leicht an?',['Weniger Elektronen → weniger Abstossung → Hülle zieht sich zusammen, r wird kleiner','Die Protonenzahl steigt','Es kommen Neutronen dazu','Die Elektronen werden schwerer'],'Die Kernladung bleibt gleich! Es ändert sich nur die Abstossung und damit der Abstand.'],
+ ['Schalen','Welche Elektronen haben die kleinste Ionisierungsenergie?',['die Elektronen der äussersten Schale','die Elektronen der K-Schale','alle gleich','die Elektronen im Kern'],'Grösster Abstand r → kleinste Anziehung.'],
+ ['Schalen','Wie viele Elektronen passen maximal auf die L-Schale?',['8','2','18','32'],'2n² = 2·2² = 8.'],
+ ['Schalen','Mit welcher Formel berechnet man die maximale Elektronenzahl einer Schale?',['2n²','n²','8n','2n'],'K: 2, L: 8, M: 18, N: 32.'],
+ ['Schalen','Wie entsteht das farbige Licht in der Flamme?',['Angeregte Elektronen fallen auf eine tiefere Schale zurück und geben die Energiedifferenz als Licht ab','Elektronen verlassen das Atom','Der Atomkern leuchtet','Elektronen springen nach aussen und geben dabei Licht ab'],'Aufnahme beim Hochspringen, Abgabe (Licht) beim Zurückfallen.'],
+ ['Schalen','Warum hat jedes Element eine eigene Flammenfarbe?',['Die Abstände der Energiestufen sind für jedes Element verschieden','Jedes Element hat gleich viele Elektronen','Die Flamme ist verschieden heiss','Wegen der Neutronenzahl'],'Verschiedene Energiedifferenz → verschiedene Wellenlänge → verschiedene Farbe.'],
+ ['Schalen','Was sagt Bohr über Elektronen auf einer Schale?',['Sie kreisen ohne Energieabgabe','Sie geben ständig Licht ab','Sie fallen langsam in den Kern','Sie sind zufällig verteilt'],'Licht entsteht nur beim Übergang zwischen Schalen.'],
+ ['Schalen','Was kannst du aus Periode und Hauptgruppe ablesen?',['Periode = Anzahl Schalen, Hauptgruppe = Anzahl Valenzelektronen','Periode = Valenzelektronen, Gruppe = Schalen','Periode = Protonen, Gruppe = Neutronen','beides = Ordnungszahl'],'Bsp. Na: 3. Periode → 3 Schalen, I. HG → 1 Valenzelektron.'],
+ ['Schalen','Was besagt die Oktettregel?',['Atome streben 8 Elektronen auf der äussersten Schale an (wie Edelgase)','Atome haben immer 8 Schalen','Jedes Atom hat 8 Protonen','Nur Edelgase reagieren'],'Ausnahme K-Schale: 2 Elektronen (Helium).'],
+ ['Schalen','Eine kürzere Wellenlänge bedeutet …',['mehr Energie (violett > rot)','weniger Energie','gleich viel Energie','keine Energie'],'Je kürzer die Wellenlänge, desto energiereicher.'],
+ ['Salze','Warum sind Salze spröde?',['Verschiebt man eine Schicht, liegen gleich geladene Ionen nebeneinander → Abstossung → Gitter bricht','Salze sind weich','Die Elektronen sind frei beweglich','Die Moleküle sind schwach gebunden'],'Immer mit Skizze begründen!'],
+ ['Salze','Warum leiten feste Salze keinen Strom?',['Die Ionen sind auf ihren Gitterplätzen festgehalten','Salze enthalten keine Ionen','Sie haben zu viele freie Elektronen','Sie sind zu hart'],'Strom braucht bewegliche Ladungsträger.'],
+ ['Salze','Warum leitet eine Salzschmelze Strom?',['Die Ionen sind frei beweglich','Es entstehen freie Elektronen','Es entstehen Moleküle','Weil sie heiss ist'],'Das Gitter ist zusammengebrochen.'],
+ ['Salze','Warum haben Salze einen hohen Schmelzpunkt?',['Jedes Ion wird von allen Nachbarionen stark elektrostatisch angezogen','Salze bestehen aus grossen Molekülen','Sie haben freie Elektronen','Wegen der Neutronen im Kern'],'Die Anziehung wirkt in alle Richtungen im Gitter.'],
+ ['Salze','Welches Salz hat den höheren Schmelzpunkt?',['MgO (Ladungen 2+/2−)','NaCl (Ladungen 1+/1−)','beide gleich','das mit der grösseren Formel'],'MgO 2800 °C, NaCl 801 °C: grössere Ladungen → stärkere Anziehung.'],
+ ['Salze','Welches hat den höheren Schmelzpunkt: NaF oder NaI?',['NaF – kleinere Ionen, kleinerer Abstand','NaI – grössere Ionen','beide gleich','hängt vom Druck ab'],'NaF 992 °C, NaI 660 °C: kleineres r → grössere Kraft.'],
+ ['Salze','Wann gibt man die Ladung im Namen als römische Ziffer an?',['Nur bei Nebengruppenmetallen, z. B. Eisen(III)-oxid','Bei allen Metallen','Bei Nichtmetallen','Nie'],'Natriumchlorid hat keine Ziffer – Natrium hat immer 1+.'],
+ ['Salze','Wofür steht die Eselsbrücke BrINClHOF?',['Elemente, die als zweiatomige Moleküle vorkommen (Br₂, I₂, N₂, Cl₂, H₂, O₂, F₂)','die Edelgase','die Alkalimetalle','Elemente, die Kationen bilden'],'Wichtig beim Aufstellen von Reaktionsgleichungen.'],
+ ['Salze','Was hält ein Salz zusammen?',['Elektrostatische Anziehung zwischen Kationen und Anionen','gemeinsame Elektronenpaare','ein Elektronengas','die starke Kernkraft'],'Das ist die Ionenbindung.'],
+ ['Salze','Metalle bilden …, Nichtmetalle bilden …',['Kationen (geben e⁻ ab) / Anionen (nehmen e⁻ auf)','Anionen / Kationen','Moleküle / Ionen','Atome / Moleküle'],'Metalle: + Hauptgruppennummer; Nichtmetalle: Hauptgruppennummer − 8.'],
+];
+function mc(topic,q,correct,distr,expl){const o=[correct];for(const d of distr){if(o.length>=4)break;if(d!=null&&!o.includes(d))o.push(d)}return{topic,q,opts:shuffle(o),correct,expl}}
+function genIon(){const s=pick(['Li','Na','K','Mg','Ca','Ba','Al','N','O','S','F','Cl','Br','I','P','Se','Ar','Ne']),e=EL[s],io=ionOf(e);
+  const lab=q=>q===undefined?'bildet kein Ion':s+sup(q);const all=[1,2,3,-1,-2,-3].map(lab).concat(['bildet kein Ion']);
+  return mc('Salze',`Welches Ion bildet ${e.n} (${s}) nach der Edelgasregel?`,lab(io.q),shuffle(all),`${e.n}: ${ROM[hgOf(e)]}. Hauptgruppe, ${CATNAME[e.c]} → ${io.txt}`)}
+function genValence(){const Z=1+Math.floor(Math.random()*20),e=ELS.find(x=>x.Z===Z),sh=shells(Z);
+  if(Math.random()<0.4){const v=sh[sh.length-1];return mc('Schalen',`Wie viele Valenzelektronen hat ${e.n} (${e.s})?`,String(v),shuffle(['1','2','3','4','5','6','7','8']),`${e.s}: Schalen ${sh.join(' · ')} → ${v} auf der äussersten Schale.${e.c==='e'?' (Edelgas: volle Schale)':''}`)}
+  const fm=a=>a.map((k,i)=>'KLMN'[i]+k).join(' · ');
+  const naive=[];let r=Z;[2,8,18,32].forEach(c=>{if(r>0){naive.push(Math.min(c,r));r-=c}});
+  const d=[naive,Z>1?shells(Z-1):null,shells(Math.min(Z+1,20)),shells(Math.min(Z+2,20)),Z>2?shells(Z-2):null].filter(Boolean).map(fm);
+  return mc('Schalen',`Welche Schalenbesetzung hat ${e.n} (Z = ${Z})?`,fm(sh),d,`${Z} Elektronen, ${pos(Z)[0]}. Periode → ${sh.length} Schale(n). Füllen: K max 2, L max 8, M bis Ca max 8.`)}
+function genFormula(){const c=pick(CATS),a=pick(ANS),r=salt(c,a);const qa=-a.q;
+  const d=[c.s+sub(r.y)+a.s+sub(r.x),c.s+a.s,c.s+sub(qa)+a.s+sub(c.q),c.s+a.s+'<sub>2</sub>',c.s+'<sub>2</sub>'+a.s,c.s+'<sub>3</sub>'+a.s+'<sub>2</sub>',c.s+'<sub>2</sub>'+a.s+'<sub>3</sub>'];
+  const q=Math.random()<0.5?`Welche Verhältnisformel hat <b>${r.name}</b>?`:`Welche Formel hat das Salz aus ${c.s}${sup(c.q)} und ${a.s}${sup(a.q)}?`;
+  return mc('Salze',q,`<span class="f">${r.f}</span>`,shuffle(d).map(x=>`<span class="f">${x}</span>`),`${c.s}${sup(c.q)} und ${a.s}${sup(a.q)}: kgV = ${r.kgv} → ${r.x} : ${r.y} → ${r.f}`)}
+function genName(){const c=pick(CATS),a=pick(ANS),r=salt(c,a),an=ANION[a.s].toLowerCase(),base=EL[c.s].n;
+  const d=[];if(c.tm){[1,2,3,4].filter(q=>q!==c.q).forEach(q=>d.push(`${base}(${ROM[q]})-${an}`));d.push(base+an)}
+  else{d.push(`${base}(${ROM[c.q]})-${an}`);d.push(base+EL[a.s].n.toLowerCase());const o=pick(ANS.filter(x=>x.s!==a.s));d.push(base+ANION[o.s].toLowerCase())}
+  return mc('Salze',`Wie heisst <span class="f">${r.f}</span>?`,r.name,shuffle(d),c.tm?`${c.s} ist ein Nebengruppenmetall. Ladung aus der Formel: ${a.s} hat ${a.q} → ${c.s} hat +${c.q} → (${ROM[c.q]}).`:`${base} ist Hauptgruppenmetall → keine römische Ziffer. Anion: ${ANION[a.s]}.`)}
+function genEquation(){let c,a,r;do{c=pick(CATS.filter(x=>!x.tm));a=pick(ANS);r=salt(c,a)}while(false);
+  const co=v=>v>1?v+' ':'',X=a.s+(r.d===2?'<sub>2</sub>':'');
+  const d=[];
+  if(r.d===2)d.push(`${co(r.x)}${c.s} + ${co(r.y)}${a.s} → ${r.f}`);else{const k=2/gcd(r.y,2);d.push(`${co(k*r.x)}${c.s} + ${co(k*r.y/2)}${a.s}<sub>2</sub> → ${co(k)}${r.f}`)}
+  d.push(`${c.s} + ${X} → ${r.f}`);
+  d.push(`${co(r.n+1)}${c.s} + ${co(r.m)}${X} → ${co(r.k)}${r.f}`);
+  d.push(`${co(r.d)}${c.s} + ${X} → ${co(r.d)}${c.s}${a.s}`);
+  d.push(`${co(r.n)}${c.s} + ${co(r.m+1)}${X} → ${co(r.k+1)}${r.f}`);
+  return mc('Salze',`${EL[c.s].n} reagiert mit ${EL[a.s].n}. Welche Gleichung stimmt?`,r.eq,d,`Salz: ${c.s}${sup(c.q)} + ${a.s}${sup(a.q)} → ${r.f}. ${r.d===2?`${EL[a.s].n} kommt als ${a.s}<sub>2</sub> vor (BrINClHOF).`:`${a.s} ist nicht in BrINClHOF → einatomig.`} Dann ausgleichen: ${r.eq}`)}
+const BONDS=[['NaCl','i'],['MgO','i'],['CaF2','i'],['Al2O3','i'],['K2S','i'],['LiBr','i'],['Fe2O3','i'],['CuCl2','i'],['H2O','k'],['CO2','k'],['CH4','k'],['NH3','k'],['O2','k'],['N2','k'],['HCl','k'],['SO2','k'],['Cl2','k'],['Fe','m'],['Cu','m'],['Na','m'],['Al','m'],['Mg','m'],['Au','m']];
+const BN={i:'Ionenbindung',k:'Elektronenpaarbindung',m:'Metallbindung'},PT={i:'Ionen',k:'Moleküle',m:'Atome'};
+function explainF(f){const p=molar(f).parts;return Object.keys(p).map(s=>`${s} = ${CATNAME[EL[s].c]}`).join(', ')}
+function genBond(){const [f,t]=pick(BONDS);return mc('Bindung',`Welche Bindungsart liegt in <span class="f">${fh(f)}</span> vor?`,BN[t],['Ionenbindung','Elektronenpaarbindung','Metallbindung'],`${explainF(f)} → ${t==='i'?'Metall + Nichtmetall':t==='k'?'nur Nichtmetalle':'nur Metall'} → ${BN[t]}.`)}
+function genPart(){const L=BONDS.concat([['He','a'],['Ne','a'],['Ar','a']]);const [f,t]=pick(L);const ans=t==='a'?'Atome':PT[t];
+  return mc('Begriffe',`Was sind die kleinsten Teilchen von <span class="f">${fh(f)}</span>?`,ans,['Atome','Moleküle','Ionen'],t==='a'?'Edelgase kommen als einzelne Atome vor.':`${explainF(f)} → ${ans}.`)}
+function genCoul(){let A,B,f;do{A=pick([1,2,3]);B=pick([1,2,3]);f=pick([0.5,1,2,3])}while(A*B===1&&f===1);
+  const W={0.5:'halbiert',1:'bleibt gleich',2:'verdoppelt',3:'verdreifacht'};const v=A*B/(f*f),s=x=>`${+x.toFixed(3)} · F₀`;
+  return mc('Coulomb',`Zwei Ionen mit +1 und −1 ziehen sich mit F₀ an. Jetzt haben sie +${A} und −${B}, der Abstand ${f===1?'bleibt gleich':'wird '+W[f]}. Neue Kraft?`,s(v),[s(A*B/f),s(A*B*f*f),s((A+B)/(f*f)),s(v*2),s(v/2)],`F ~ |Q₁·Q₂|/r² = ${A}·${B} / ${f}² = ${+v.toFixed(3)}.`)}
+function genStoMC(){const t=genStoich(true);const s=x=>`${fmt(x)} ${t.u}`;return mc('Stöchiometrie',t.q,s(t.ans),t.alt.concat([t.ans*1.5,t.ans/3]).map(s),t.steps.join('<br>'))}
+function genStatic(topic){const L=STATIC.filter(x=>x[0]===topic);const [tp,q,o,e]=pick(L);return mc(tp,q,o[0],o.slice(1),e)}
+const GEN={Begriffe:[genPart,()=>genStatic('Begriffe')],Coulomb:[genCoul,()=>genStatic('Coulomb')],'Stöchiometrie':[genStoMC,()=>genStatic('Stöchiometrie')],
+  Schalen:[genValence,()=>genStatic('Schalen'),()=>genStatic('Schalen')],Bindung:[genBond],Salze:[genIon,genFormula,genName,genEquation,()=>genStatic('Salze'),()=>genStatic('Salze')]};
+const TOPICS=Object.keys(GEN);
+function makeQ(topics){const t=pick(topics);return pick(GEN[t])()}
+function score(topic,ok){const s=store.get('sc',{});s[topic]=s[topic]||[0,0];s[topic][1]++;if(ok)s[topic][0]++;store.set('sc',s);renderScore()}
+function renderScore(){const s=store.get('sc',{});$('#tscore').innerHTML=TOPICS.map(t=>{const v=s[t]||[0,0];return `<div>${t}<b>${v[1]?Math.round(v[0]/v[1]*100)+' %':'–'}</b><span class="muted">${v[0]} / ${v[1]}</span></div>`}).join('')}
+function mountQuiz(el,getTopics){let last='';
+  const next=()=>{let Q,tries=0;do{Q=makeQ(getTopics());tries++}while(Q.q===last&&tries<5);last=Q.q;
+    el.innerHTML=`<div class="qtopic">${Q.topic}</div><div class="qtext">${Q.q}</div><div class="opts">${Q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="fbx"></div>`;
+    el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=Q.opts[+b.dataset.i]===Q.correct;
+      el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(Q.opts[+x.dataset.i]===Q.correct)x.classList.add('ok')});if(!ok)b.classList.add('bad');
+      score(Q.topic,ok);
+      el.querySelector('.fbx').innerHTML=`<div class="feedback ${ok?'ok':'bad'}"><b>${ok?'Richtig!':'Leider falsch.'}</b>${Q.expl}</div><div class="row" style="margin-top:10px"><button class="btn nx">Nächste Frage</button></div>`;
+      el.querySelector('.nx').onclick=next;el.querySelector('.nx').focus({preventScroll:true})})};
+  next();return next}
+let tTopic='Alle';
+function initTraining(){
+  $('#tchips').innerHTML=['Alle',...TOPICS].map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t===tTopic}">${t}</button>`).join('');
+  const nx=mountQuiz($('#tquiz'),()=>tTopic==='Alle'?TOPICS:[tTopic]);
+  $$('#tchips .chip').forEach(b=>b.onclick=()=>{tTopic=b.dataset.t;$$('#tchips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));nx()});
+  $('#treset').onclick=()=>{store.set('sc',{});renderScore()};renderScore()}
+
+/* ---------- init ---------- */
+renderCheck();initCoulomb();initMolar();initStoich();
+let ieLog=false;drawIE(false);$('#ielin').onclick=()=>drawIE(false);$('#ielog').onclick=()=>drawIE(true);
+drawFlame();$('#flamego').onclick=runFlame;
+$('#zr').addEventListener('input',drawZ);drawZ();
+drawBrittle();$('#hit').onclick=hit;$('#hitreset').onclick=hitReset;
+initBuilder();
+drawPSE();drawDetail();$('#pmain').onclick=()=>{pseMode='main';drawPSE()};$('#pall').onclick=()=>{pseMode='all';drawPSE()};
+$$('.quiz[data-quiz]').forEach(el=>{if(el.dataset.quiz!=='ALL'){const t=el.dataset.quiz.split(',');mountQuiz(el,()=>t)}});
+initTraining();
+route();
+</script>
+
+</body></html>

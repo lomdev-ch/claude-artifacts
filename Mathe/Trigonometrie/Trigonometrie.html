@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trigo-Lab</title>
+<meta name="claude:search" content="Interaktive Lern-App zur Trigonometrie am rechtwinkligen Dreieck. Man verstellt ein Dreieck und sieht Sinus, Kosinus und Tangens live, arbeitet zehn Kapitel mit Spielwiesen und Kurz-Checks durch, rechnet fehlende Seiten und Winkel im Dreiecks-Rechner mit Lösungsweg und übt im Training mit XP, Serien und einer Probeprüfung mit Note. Gelber Leuchtmarker-Look auf Häuschenpapier, ähnlich einem Mathe-Trainer oder einer Lernkartei.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@500;600;700&family=STIX+Two+Text:ital@1&display=swap">
+<style>
+/* Leuchtmarker auf Häuschenpapier: gelbes Band, weisses Papier; Rollenfarben wie im Skript: GK orange, AK pink, HYP blau */
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1d24;--mute:#5b6070;--line:#e3e5ea;--line2:#c8ccd5;--paper:#fff;--soft:#f4f5f7;--grid:#e8eef8;--band:#ffe14a;--bandink:#1b1d24;--bl:#1b1d241c;--acc:#1b1d24;--accink:#fff;--gk:#d26300;--ak:#cf2f6b;--hyp:#1f66cf;--ok:#0f8a59;--bad:#d12c1f;--mark:#ffe14ab3;--trk:#1b1d242e;--hd:'Lexend',system-ui,sans-serif;--tx:'Atkinson Hyperlegible',system-ui,sans-serif;--mx:'STIX Two Text','Cambria Math','Times New Roman',serif}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#fff,#121318);--ink:light-dark(#1b1d24,#eef0f4);--mute:light-dark(#5b6070,#a7acba);--line:light-dark(#e3e5ea,#2b2e39);--line2:light-dark(#c8ccd5,#3d4150);--paper:light-dark(#fff,#191b22);--soft:light-dark(#f4f5f7,#1b1d25);--grid:light-dark(#e8eef8,#232734);--band:light-dark(#ffe14a,#29250f);--bandink:light-dark(#1b1d24,#fff0a3);--bl:light-dark(#1b1d241c,#ffffff12);--acc:light-dark(#1b1d24,#ffe14a);--accink:light-dark(#fff,#1b1d24);--gk:light-dark(#d26300,#ff9d42);--ak:light-dark(#cf2f6b,#ff72a4);--hyp:light-dark(#1f66cf,#66aaff);--ok:light-dark(#0f8a59,#43d293);--bad:light-dark(#d12c1f,#ff6f62);--mark:light-dark(#ffe14ab3,#ffe14a40);--trk:light-dark(#1b1d242e,#ffffff30)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--tx);overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);font-weight:700;line-height:1.12;margin:0 0 .45em}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.05;letter-spacing:-.015em}h2{font-size:clamp(22px,2.5vw,28px)}h3{font-size:19px}
+p{margin:0 0 .8em}a{color:inherit}var{font-family:var(--mx);font-style:italic;font-size:1.1em;line-height:1}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{background-color:var(--band);color:var(--bandink);background-image:linear-gradient(var(--bl) 1px,transparent 1px),linear-gradient(90deg,var(--bl) 1px,transparent 1px);background-size:24px 24px;padding-block:clamp(24px,4vw,52px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sec{padding-block:clamp(24px,4vw,56px)}
+.lead{font-size:clamp(17px,1.7vw,19.5px);max-width:60ch}
+.small{font-size:14.5px;color:var(--mute)}.band .small{color:inherit;opacity:.85}
+mark{background:linear-gradient(transparent 32%,var(--mark) 32% 90%,transparent 90%);color:inherit;padding:0 .08em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:2px solid var(--acc);border-radius:12px;background:var(--acc);color:var(--accink);font:600 16px/1.2 var(--hd);text-decoration:none;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hyp);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+input[type=text],select{font:600 17px var(--tx);min-height:48px;padding:0 12px;border:2px solid var(--line2);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
+input[type=text]:focus,select:focus{outline:none;border-color:var(--hyp);box-shadow:0 0 0 3px color-mix(in srgb,var(--hyp) 25%,transparent)}
+input.good,select.good{border-color:var(--ok)}input.badv,select.badv{border-color:var(--bad)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:var(--trk)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--trk)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--acc);border:4px solid var(--paper);box-shadow:0 1px 5px #0006}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--acc);border:4px solid var(--paper);box-shadow:0 1px 5px #0006}
+.rng{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 15px var(--hd);margin-top:6px}.rng output{font:700 20px var(--hd)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .15em}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .25em 1px}.fr>span:last-child{padding:1px .25em 0}
+.gk{color:var(--gk)}.ak{color:var(--ak)}.hyp{color:var(--hyp)}
+.tag{display:inline-block;font:700 13px/1 var(--hd);padding:4px 7px 3px;border-radius:6px;background:color-mix(in srgb,currentColor 15%,transparent);vertical-align:.08em;white-space:nowrap}
+.eq{font-size:18px;line-height:1.9;overflow-x:auto;overflow-y:hidden}
+.merke,.warn{border-radius:14px;padding:14px 16px;margin:14px 0}.merke{background:var(--mark)}.warn{background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.merke>:last-child,.warn>:last-child{margin-bottom:0}
+.boxed{display:inline-block;background:var(--mark);border:2px solid currentColor;border-radius:10px;padding:6px 14px;font-size:19px;margin:4px 8px 4px 0}
+.sheet{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border-radius:14px;padding:8px;box-shadow:0 1px 0 var(--line),0 18px 34px -22px #0008;color:var(--ink)}
+svg.tri{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:600 15px var(--tx);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+svg .v{font-family:var(--mx);font-style:italic;font-weight:400;font-size:1.12em}
+.tf{fill:color-mix(in srgb,var(--hyp) 5%,transparent)}
+.sd{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}.sd.gk{stroke:var(--gk);stroke-width:5}.sd.ak{stroke:var(--ak);stroke-width:5}.sd.hyp{stroke:var(--hyp);stroke-width:5}.sd.hl{stroke-dasharray:9 7}
+text.sl.gk{fill:var(--gk)}text.sl.ak{fill:var(--ak)}text.sl.hyp{fill:var(--hyp)}text.sl.hl{font-weight:700}text.sm{font-size:13px;fill:var(--mute)}
+text.vn{font:700 16px var(--hd)}text.al{font:700 14px var(--hd)}
+.ra,.arc{fill:none;stroke:var(--ink);stroke-width:1.6}.rd{fill:var(--ink)}
+.wedge{fill:color-mix(in srgb,var(--ink) 7%,transparent);pointer-events:none}.wedge.acc{fill:var(--mark)}.arc.acc{stroke-width:2.2}
+.locus,.dash,.ghost{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 5}
+.side{cursor:pointer;outline:none}.side .hit{stroke:transparent;stroke-width:30;pointer-events:stroke}
+.side:hover .sd,.side:focus-visible .sd{stroke-width:7;stroke:var(--hyp)}
+details>summary{cursor:pointer;font:600 16px var(--hd);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:'+';display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--accink);font-size:18px}
+details[open]>summary::before{content:'–'}
+.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 40px;line-height:1.8}
+.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--accink);font:700 14px/28px var(--hd);text-align:center}
+.tbl{border-collapse:collapse;width:100%;font-size:17px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1.5px solid var(--line);text-align:center}
+.tbl thead th{border-bottom:2px solid currentColor;font:700 15px var(--hd)}.tbl tbody th{text-align:left;font-weight:700}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(20px,4vw,48px);align-items:start}
+</style>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:8px max(16px,4vw);background:var(--band);color:var(--bandink);border-bottom:1px solid var(--bl)}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px var(--hd);text-decoration:none;min-height:44px}
+.brand svg{width:30px;height:30px}
+.xp{margin-left:auto;font:700 14px var(--hd);padding:7px 12px;border-radius:99px;background:var(--bg);color:var(--ink);white-space:nowrap}
+.tabs{display:flex;gap:4px}
+.tabs a{display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:11px;text-decoration:none;font:600 15px var(--hd)}
+.tabs a.on{background:var(--acc);color:var(--accink)}
+.tabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (min-width:900px){.tabs{margin-left:auto}.xp{margin-left:0}}
+@media (max-width:899px){
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-around;background:var(--bg);color:var(--ink);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{flex-direction:column;gap:3px;font-size:13px;padding:4px 6px;min-width:66px}
+.tabs a.on{background:none;color:var(--ink)}.tabs a.on svg{background:var(--band);color:var(--bandink);border-radius:99px;width:52px;padding:3px 14px;box-sizing:content-box;margin-inline:-14px}
+main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
+</style>
+<header class="top">
+ <a class="brand" href="#lernen" aria-label="Trigo-Lab Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27H27L5 6Z" fill="var(--paper)"/><path d="M5 6V27" stroke="var(--gk)" stroke-width="3.2" stroke-linecap="round"/><path d="M5 27H27" stroke="var(--ak)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 27 5 6" stroke="var(--hyp)" stroke-width="3.2" stroke-linecap="round"/><path d="M5 20.5a6.5 6.5 0 0 1 6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.4" cy="24.6" r="1.2" fill="currentColor"/></svg><span>Trigo-Lab</span></a>
+ <nav class="tabs" aria-label="Bereiche">
+  <a href="#lernen" data-go="lernen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C6 4 9.5 4 12 6c2.5-2 6-2 9-.5v13c-3-1.5-6.5-1.5-9 .5-2.5-2-6-2-9-.5z"/><path d="M12 6v13"/></svg><span>Lernen</span></a>
+  <a href="#rechner" data-go="rechner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01M8.5 18.2h.01M12 18.2h.01M15.5 18.2h.01"/></svg><span>Rechner</span></a>
+  <a href="#training" data-go="training"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".7"/></svg><span>Training</span></a>
+  <a href="#spick" data-go="spick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 12h7M9 15.5h7M9 18.5h4"/></svg><span>Spick</span></a>
+ </nav>
+ <span class="xp" id="xpPill">0 XP</span>
+</header>
+
+<main id="main">
+<style>
+.hero{padding-top:clamp(18px,3vw,44px)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"hi lab" "ha lab";column-gap:clamp(24px,5vw,72px);row-gap:12px}
+.hi{grid-area:hi;align-self:end}.ha{grid-area:ha;align-self:start}.lab{grid-area:lab}
+@media (max-width:860px){.herogrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"hi" "lab" "ha"}}
+.lab{display:grid;gap:4px;max-width:520px;width:100%;justify-self:center}
+.lctl{padding:0 4px}
+.ro{display:grid;gap:6px;margin-top:6px}
+.rr{display:grid;grid-template-columns:6.2em auto auto minmax(30px,1fr);align-items:center;gap:10px;padding:6px 12px;border-radius:12px;background:var(--paper);color:var(--ink)}
+.rfn{font:700 16px var(--hd)}.rfn small{display:block;font:600 13px var(--hd);color:var(--mute)}
+.rv{font:700 18px var(--hd);white-space:nowrap}
+.rbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.rbar i{display:block;height:100%;background:var(--ink);border-radius:inherit}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font:600 15px var(--hd)}
+.bar{flex:1;max-width:240px;height:10px;border-radius:99px;background:var(--trk);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:inherit;transition:width .5s}
+.toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));column-gap:48px}
+.toc a{display:grid;grid-template-columns:3.6em minmax(0,1fr) 34px;gap:14px;align-items:center;padding:14px 4px;border-bottom:1.5px solid var(--line);text-decoration:none}
+.toc .no{font:700 15px var(--hd);color:var(--mute)}
+.toc b{display:block;font:700 18px/1.25 var(--hd)}.toc small{display:block;font-size:15px;color:var(--mute)}
+.toc a:hover b{text-decoration:underline;text-decoration-thickness:2px}
+.toc .st{width:32px;height:32px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font:700 16px var(--hd)}
+.toc .st.d{background:var(--ok);border-color:var(--ok);color:#fff}
+</style>
+<section class="view" id="v-lernen">
+ <div class="band hero">
+  <div class="wrap herogrid">
+   <div class="hi">
+    <h1>Trigonometrie am rechtwinkligen Dreieck</h1>
+    <p class="lead">Zieh am Winkel: Das Dreieck ändert sich – und mit ihm die drei Seitenverhältnisse. Genau diese Verhältnisse heissen <b>Sinus</b>, <b>Kosinus</b> und <b>Tangens</b>.</p>
+   </div>
+   <div class="lab" id="heroLab"></div>
+   <div class="ha">
+    <div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt">0 von 10 Kapiteln erledigt</span></div>
+    <div class="row"><a class="btn" id="contBtn" href="#k1">Loslegen</a><a class="btn ghost" href="#training">Training</a><a class="btn ghost" href="#rechner">Rechner</a></div>
+   </div>
+  </div>
+ </div>
+ <div class="sec"><div class="wrap">
+  <h2>Kapitel 7 im Überblick</h2>
+  <ol class="toc">
+   <li><a href="#k1"><span class="no">7.1</span><span><b>Worum geht's?</b><small>Bezeichnungen – und was ohne Trigonometrie geht</small></span><span class="st" data-st="k1"></span></a></li>
+   <li><a href="#k2"><span class="no">7.2.1</span><span><b>Die wichtige Beobachtung</b><small>Seitenverhältnisse hängen nur vom Winkel ab</small></span><span class="st" data-st="k2"></span></a></li>
+   <li><a href="#k3"><span class="no">7.2.2</span><span><b>Gegenkathete, Ankathete, Hypotenuse</b><small>Seiten nach ihrer Lage zum Winkel benennen</small></span><span class="st" data-st="k3"></span></a></li>
+   <li><a href="#k4"><span class="no">7.2.2</span><span><b>Sinus, Kosinus, Tangens</b><small>Definition 7.1 und Seiten berechnen</small></span><span class="st" data-st="k4"></span></a></li>
+   <li><a href="#k5"><span class="no">7.2.4</span><span><b>Spezielle Werte</b><small>Exakte Werte für 0°, 30°, 45°, 60° und 90°</small></span><span class="st" data-st="k5"></span></a></li>
+   <li><a href="#k6"><span class="no">7.2.5</span><span><b>Zusammenhänge</b><small>Komplementwinkel, tan = sin : cos, sin² + cos² = 1</small></span><span class="st" data-st="k6"></span></a></li>
+   <li><a href="#k7"><span class="no">7.3</span><span><b>Umkehrfunktionen</b><small>Aus zwei Seiten den Winkel berechnen</small></span><span class="st" data-st="k7"></span></a></li>
+   <li><a href="#k8"><span class="no">7.4</span><span><b>Steigung</b><small>Prozent, Steigungswinkel und Strassenschilder</small></span><span class="st" data-st="k8"></span></a></li>
+   <li><a href="#k9"><span class="no">7.5</span><span><b>Bogenmass</b><small>Winkel als Bogenlänge am Einheitskreis</small></span><span class="st" data-st="k9"></span></a></li>
+   <li><a href="#k10"><span class="no">7.7</span><span><b>Anwendungsaufgaben</b><small>Höhen-, Tiefen- und Sehwinkel, Lösungsrezept</small></span><span class="st" data-st="k10"></span></a></li>
+  </ol>
+ </div></div>
+</section>
+
+<style>
+.chband .back{display:inline-flex;align-items:center;min-height:44px;font:600 15px var(--hd);text-decoration:none;margin-bottom:4px}
+.chno{font:600 15px var(--hd);opacity:.75;margin:0 0 .35em}
+.chbody{padding-block:8px 24px}
+.blk{padding-block:clamp(18px,3vw,32px);border-bottom:1px solid var(--line)}
+.blk:last-child{border-bottom:0}
+.blk h2{margin-top:.2em}.blk h2+p{margin-top:0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:16px 0}
+.case{background:var(--soft);border-radius:14px;padding:16px 18px}.case .eq{margin:0}
+.roles{margin:0 0 8px;display:grid;gap:12px}.roles div{display:grid;gap:2px}.roles dt{font:700 18px var(--hd)}.roles dd{margin:0}
+.fgrid{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 28px;font-size:18px;align-items:center}
+.defs{display:grid;gap:14px;margin:6px 0 10px}
+.def{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:clamp(18px,2.2vw,22px)}
+.def .fn{font:700 1em var(--hd);min-width:5.2em}.def .fr{font-weight:700}
+.hwr{font:700 22px var(--hd);letter-spacing:.02em}
+.cloze{font-size:19px;line-height:2.2}.cloze select{width:auto;display:inline-block;min-height:44px;margin:2px 4px;font-size:17px}
+.check .cprog{font:600 15px var(--hd);color:var(--mute);margin:0 0 6px}
+.chres .big{font:700 30px var(--hd);margin:0 0 6px}
+.chnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:8px 40px}
+.wid{margin-top:4px}
+.vt td{position:relative;font-size:18px}.vt .p{display:none}.vt.pat .p{display:inline-flex}.vt.pat .n{display:none}
+.vt.hide td:not(.shown)>*{visibility:hidden}.vt.hide td:not(.shown){cursor:pointer}
+.vt.hide td:not(.shown)::after{content:'?';position:absolute;inset:4px;display:grid;place-items:center;border-radius:8px;background:var(--soft);font:700 18px var(--hd);color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 16px;border-radius:99px;border:2px solid var(--line2);background:var(--bg);color:var(--ink);font:600 15px var(--hd);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:13px;background:var(--trk)}
+.seg button{min-height:42px;padding:6px 14px;border:0;border-radius:10px;background:transparent;color:inherit;font:600 15px var(--hd);cursor:pointer}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #0003}
+.flows{display:grid;gap:14px;margin:6px 0 16px}
+.flow{display:grid;grid-template-columns:auto minmax(60px,170px) max-content;align-items:center;gap:10px;justify-content:start}
+.flow .fa{display:grid;place-items:center;width:54px;height:54px;border:2px solid currentColor;border-radius:10px;font-size:22px}
+.flow .fb{border:2px solid currentColor;border-radius:10px;padding:6px 8px;font-weight:700;font-size:15px}@media (min-width:600px){.flow .fb{font-size:17px;padding:6px 10px}}
+.arr{display:grid;gap:6px;font:600 15px var(--hd);text-align:center}
+.arr span{border-bottom:2px solid currentColor;padding:0 4px 2px;white-space:nowrap}
+#w-roles .sheet,#w-equi .sheet,#w-lab4 .sheet{max-width:470px}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 18px}
+.flip{min-height:68px;padding:8px 10px;border:2px dashed var(--line2);border-radius:12px;background:var(--bg);color:var(--ink);font:600 19px var(--tx);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.flip .fl{font:600 14px var(--hd);color:var(--mute)}.flip .fa{display:none}
+.flip[aria-expanded=true]{border-style:solid;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}.flip[aria-expanded=true] .fa{display:inline-flex;align-items:center;gap:6px}
+.angs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.angs figure{margin:0}.angs figcaption{margin-top:8px}
+.task p{margin-bottom:4px}.task details{margin:0 0 14px}.task details>p,.task details>div{padding-left:34px}
+.sro p,.relro p,.cro p{margin:.3em 0}
+.hit100{font:700 17px var(--hd);color:var(--ok)}
+.sign{width:96px;height:auto;display:block;margin:0 0 6px}
+.sgn{fill:#fff;stroke:#d7182a;stroke-width:8;stroke-linejoin:round}.sgw{fill:#111}.sgt{font:800 15px var(--hd);fill:#111;stroke:none}
+svg.circ{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.uc{fill:none;stroke:var(--ink);stroke-width:1.6}.ax{stroke:var(--line2);stroke-width:1}.bow{fill:none;stroke:var(--hyp);stroke-width:7;stroke-linecap:round}
+.rad{stroke:var(--ink);stroke-width:2.2}.cw{fill:var(--mark);stroke:var(--ink);stroke-width:1.2}.pt{fill:var(--hyp)}.r1{fill:var(--gk)}
+text.r1t{font:700 13px var(--hd);fill:var(--gk)}text.bt{font:700 15px var(--hd);fill:var(--hyp)}
+.conv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;max-width:360px}.conv label{font:600 15px var(--hd)}
+.tree{fill:#2f7d4a}.trunk{fill:#7a4b25}.sun{fill:#ffd23f;stroke:#e8a100;stroke-width:2}.ray{stroke:#e8a100;stroke-width:2.4;stroke-linecap:round}.ground{stroke:var(--ink);stroke-width:2}
+.ivout{margin-top:10px}.ins2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;max-width:340px;margin-top:10px}.ins2 label{font:700 15px var(--hd)}
+</style>
+<section class="view" id="v-kapitel" hidden>
+
+<article class="ch" id="art1" hidden>
+ <div class="band chband"><div class="wrap">
+  <a class="back" href="#lernen">← Inhalt</a>
+  <p class="chno">7.1 Einführung</p>
+  <h1>Worum geht's?</h1>
+  <p class="lead">Trigonometrie heisst wörtlich «Dreiecksmessung»: Aus bekannten Seiten und Winkeln berechnest du die fehlenden. Zuerst im rechtwinkligen Dreieck – später, darauf aufbauend, in beliebigen Dreiecken.</p>
+ </div></div>
+ <div class="wrap chbody">
+  <section class="blk two">
+   <div>
+    <h2>Die Bezeichnungen</h2>
+    <p>Die Ecken heissen <var>A</var>, <var>B</var>, <var>C</var>. Jede Seite trägt den kleinen Buchstaben der Ecke, die ihr <mark>gegenüber</mark> liegt: <var>a</var> liegt gegenüber von <var>A</var>, <var>b</var> gegenüber von <var>B</var>, <var>c</var> gegenüber von <var>C</var>. Die Winkel heissen <var>α</var>, <var>β</var> und <var>γ</var>.</p>
+    <p>Im Skript liegt der rechte Winkel meist bei <var>C</var>. Dann ist <var>c</var> die Seite gegenüber dem rechten Winkel – die <b>Hypotenuse</b> – und <var>a</var>, <var>b</var> sind die beiden <b>Katheten</b>.</p>
+   </div>
+   <div class="sheet"><div id="f-k1"></div></div>
+  </section>
+  <section class="blk">
+   <h2>Wann ist ein rechtwinkliges Dreieck festgelegt?</h2>
+   <p>Ein rechtwinkliges Dreieck ist bis auf Kongruenzabbildungen eindeutig bestimmt, wenn du zusätzlich zum rechten Winkel noch zwei Stücke kennst – und mindestens eines davon eine Seite ist:</p>
+   <div class="cases">
+    <div class="case"><h3>a) Eine Seite und ein Winkel</h3><p>Ohne Trigonometrie berechenbar: <b>der dritte Winkel</b> – mit der Winkelsumme.</p><p class="eq"><var>α</var> + <var>β</var> + 90° = 180° ⇒ <var>β</var> = 90° − <var>α</var></p></div>
+    <div class="case"><h3>b) Zwei Seiten</h3><p>Ohne Trigonometrie berechenbar: <b>die dritte Seite</b> – mit Pythagoras.</p><p class="eq"><var>a</var>² + <var>b</var>² = <var>c</var>²</p></div>
+   </div>
+   <p>Für den Rest – die fehlenden Seiten im Fall a), die Winkel im Fall b) – brauchst du Trigonometrie.</p>
+   <p class="small"><b>«Bis auf Kongruenzabbildungen»</b> heisst: Verschieben, Drehen oder Spiegeln zählt nicht als anderes Dreieck. Form und Grösse bleiben gleich.</p>
+   <div class="warn"><b>Zwei Winkel reichen nicht.</b> Kennst du nur <var>α</var> und <var>β</var>, ist nur die Form festgelegt, nicht die Grösse: Es gibt unendlich viele verschieden grosse Dreiecke mit denselben Winkeln. Genau das nutzt das nächste Kapitel.</div>
+  </section>
+  <section class="blk"><h2>Kurz-Check</h2><div class="check" data-ch="k1"></div></section>
+ </div>
+</article>
+
+<article class="ch" id="art2" hidden>
+ <div class="band chband"><div class="wrap">
+  <a class="back" href="#lernen">← Inhalt</a>
+  <p class="chno">7.2.1 Eine wichtige Beobachtung</p>
+  <h1>Die wichtige Beobachtung</h1>
+  <p class="lead">Drei verschieden grosse rechtwinklige Dreiecke mit demselben Winkel <var>α</var> – wie in Abb. 3 und 4 im Skript. Verstell <var>α</var> und vergleich die Verhältnisse in der Tabelle.</p>
+ </div></div>
+ <div class="wrap chbody">
+  <section class="blk"><div class="wid" id="w-nest"></div></section>
+  <section class="blk two">
+   <div>
+    <div class="merke">
+     <p><b>Die wichtige Beobachtung – ergänze:</b></p>
+     <p class="cloze">Im rechtwinkligen Dreieck hängt das Verhältnis der Seiten nur vom
+      <select id="cz1" aria-label="Erste Lücke"><option value="">…</option><option>Winkel</option><option>Flächeninhalt</option><option>Umfang</option></select>
+      und nicht von der
+      <select id="cz2" aria-label="Zweite Lücke"><option value="">…</option><option>Form</option><option>Länge</option><option>Lage</option></select>
+      der Seiten ab. Deshalb gibt man diesen Seitenverhältnissen Namen: <b>Sinus</b>, <b>Kosinus</b> und <b>Tangens</b>.</p>
+     <p id="czfb" aria-live="polite"></p>
+    </div>
+   </div>
+   <div>
+    <h2>Warum ist das so?</h2>
+    <p>Die Dreiecke sind <b>ähnlich</b>: Das grosse ist eine vergrösserte Kopie des kleinen. Beim Vergrössern mit dem Faktor <var>k</var> werden alle Seiten mit <var>k</var> multipliziert – im Bruch kürzt sich <var>k</var> weg:</p>
+    <p class="eq"><span class="fr"><span><var>k</var> · <var>x</var></span><span><var>k</var> · <var>y</var></span></span> = <span class="fr"><span><var>x</var></span><span><var>y</var></span></span></p>
+    <h3>Aufgabe 1 im Skript</h3>
+    <p>Bei 27° ergibt <var>a</var> : <var>c</var> ≈ 0.5, bei 18° ≈ 0.3 – in allen drei Dreiecken. In Abb. 3 und 4 liegt der rechte Winkel bei <var>B</var>: Dort ist <var>a</var> die senkrechte und <var>c</var> die waagrechte Kathete. Kleiner Spoiler: Dieses Verhältnis heisst gleich <b>Tangens</b> – tan 27° ≈ 0.51, tan 18° ≈ 0.32.</p>
+   </div>
+  </section>
+  <section class="blk"><h2>Kurz-Check</h2><div class="check" data-ch="k2"></div></section>
+ </div>
+</article>
+
+<article class="ch" id="art3" hidden>
+ <div class="band chband"><div class="wrap">
+  <a class="back" href="#lernen">← Inhalt</a>
+  <p class="chno">7.2.2 Begriffe</p>
+  <h1>Gegenkathete, Ankathete, Hypotenuse</h1>
+  <p class="lead">Die Buchstaben <var>a</var>, <var>b</var>, <var>c</var> sind willkürlich – je nach Skizze heisst die Hypotenuse mal <var>c</var>, mal <var>b</var>. Darum benennt man die Seiten nach ihrer Lage zum Winkel.</p>
+ </div></div>
+ <div class="wrap chbody">
+  <section class="blk two">
+   <div>
+    <dl class="roles">
+     <div><dt><span class="tag hyp">HYP</span> Hypotenuse</dt><dd>liegt gegenüber dem rechten Winkel. Sie ist immer die längste Seite.</dd></div>
+     <div><dt><span class="tag gk">GK</span> Gegenkathete</dt><dd>liegt dem Winkel gegenüber – sie berührt ihn nicht.</dd></div>
+     <div><dt><span class="tag ak">AK</span> Ankathete</dt><dd>liegt am Winkel an: die Kathete, die zusammen mit der Hypotenuse den Winkel bildet.</dd></div>
+    </dl>
+    <div class="merke"><b>Merke:</b> Gegen- und Ankathete hängen davon ab, von welchem Winkel aus du schaust. Die Gegenkathete von <var>α</var> ist die Ankathete von <var>β</var>. Nur die Hypotenuse bleibt immer dieselbe.</div>
+   </div>
+   <div class="wid" id="w-roles"></div>
+  </section>
+  <section class="blk">
+   <h2>Aufgabe 2: die Tabelle</h2>
+   <p>Mit rechtem Winkel bei <var>C</var> (Standardbeschriftung):</p>
+   <div class="scroll"><table class="tbl" style="max-width:520px">
+    <thead><tr><th scope="col">Winkel</th><th scope="col"><var>α</var></th><th scope="col"><var>β</var></th></tr></thead>
+    <tbody>
+     <tr><th scope="row"><span class="tag gk">GK</span> Gegenkathete</th><td><var>a</var></td><td><var>b</var></td></tr>
+     <tr><th scope="row"><span class="tag ak">AK</span> Ankathete</th><td><var>b</var></td><td><var>a</var></td></tr>
+     <tr><th scope="row"><span class="tag hyp">HYP</span> Hypotenuse</th><td><var>c</var></td><td><var>c</var></td></tr>
+    </tbody></table></div>
+   <p class="small">Schreibweise: Hypo<b>t</b>enuse – ohne «h» nach dem t.</p>
+  </section>
+  <section class="blk"><h2>Kurz-Check: tipp die richtige Seite an</h2><div class="check" data-ch="k3"></div></section>
+ </div>
+</article>
+
+<article class="ch" id="art4" hidden>
+ <div class="band chband"><div class="wrap">
+  <a class="back" href="#lernen">← Inhalt</a>
+  <p class="chno">7.2.2 Definition 7.1</p>
+  <h1>Sinus, Kosinus, Tangens</h1>
+  <p class="lead">Jetzt bekommen die drei Seitenverhältnisse ihre Namen. Sie gelten für jeden spitzen Winkel im rechtwinkligen Dreieck.</p>
+ </div></div>
+ <div class="wrap chbody">
+  <section class="blk two">
+   <div>
+    <div class="defs">
+     <div class="def"><span class="fn">sin(<var>α</var>) =</span><span class="fr"><span class="gk">Gegenkathete von <var>α</var></span><span class="hyp">Hypotenuse</span></span></div>
+     <div class="def"><span class="fn">cos(<var>α</var>) =</span><span class="fr"><span class="ak">Ankathete von <var>α</var></span><span class="hyp">Hypotenuse</span></span></div>
+     <div class="def"><span class="fn">tan(<var>α</var>) =</span><span class="fr"><span class="gk">Gegenkathete von <var>α</var></span><span class="ak">Ankathete von <var>α</var></span></span></div>
+    </div>
+    <div class="merke"><p><b>Merkspruch:</b> <span class="hwr"><span class="gk">G</span><span class="ak">A</span><span class="gk">G</span>A <span class="hyp">H</span>ühner<span class="hyp">H</span>of <span class="ak">A</span>G</span></p><p>Die ersten vier Buchstaben sind die Zähler, die nächsten die Nenner: sin = G : H, cos = A : H, tan = G : A. (Das vierte Paar A : G wäre der Kotangens – brauchst du hier nicht.)</p></div>
+   </div>
+   <div class="wid" id="w-lab4"></div>
+  </section>
+  <section class="blk two">
+   <div>
+    <h2>Mit Standardbeschriftung</h2>
+    <p>Rechter Winkel bei <var>C</var>, also ist <var>c</var> die Hypotenuse:</p>
+    <div class="fgrid">
+     <span>sin(<var>α</var>) = <span class="fr"><span><var>a</var></span><span><var>c</var></span></span></span><span>cos(<var>α</var>) = <span class="fr"><span><var>b</var></span><span><var>c</var></span></span></span><span>tan(<var>α</var>) = <span class="fr"><span><var>a</var></span><span><var>b</var></span></span></span>
+     <span>sin(<var>β</var>) = <span class="fr"><span><var>b</var></span><span><var>c</var></span></span></span><span>cos(<var>β</var>) = <span class="fr"><span><var>a</var></span><span><var>c</var></span></span></span><span>tan(<var>β</var>) = <span class="fr"><span><var>b</var></span><span><var>a</var></span></span></span>
+    </div>
+   </div>
+   <div>
+    <h2>Nach der Seite auflösen</h2>
+    <p>Steht die gesuchte Seite <b>oben</b> im Bruch, multiplizierst du. Steht sie <b>unten</b>, teilst du.</p>
+    <p class="eq">sin(<var>α</var>) = <span class="fr"><span><var>a</var></span><span><var>c</var></span></span> ⇒ <var>a</var> = <var>c</var> · sin(<var>α</var>)</p>
+    <p class="eq">sin(<var>α</var>) = <span class="fr"><span><var>a</var></span><span><var>c</var></span></span> ⇒ <var>c</var> = <span class="fr"><span><var>a</var></span><span>sin(<var>α</var>)</span></span></p>
+   </div>
+  </section>
+  <section class="blk">
+   <h2>Beispiel Schritt für Schritt</h2>
+   <p>Gegeben: <var>c</var> = 8 cm und <var>α</var> = 35°. Gesucht: <var>a</var> und <var>b</var>.</p>
+   <ol class="steps">
+    <li>Rollen von <var>α</var> aus: <var>a</var> ist die <span class="tag gk">GK</span>, <var>b</var> die <span class="tag ak">AK</span>, <var>c</var> die <span class="tag hyp">HYP</span>.</li>
+    <li>GK und HYP ⇒ Sinus: sin(35°) = <span class="fr"><span><var>a</var></span><span>8</span></span> ⇒ <var>a</var> = 8 · sin(35°) ≈ <b>4.59 cm</b></li>
+    <li>AK und HYP ⇒ Kosinus: cos(35°) = <span class="fr"><span><var>b</var></span><span>8</span></span> ⇒ <var>b</var> = 8 · cos(35°) ≈ <b>6.55 cm</b></li>
+    <li>Probe mit Pythagoras: 4.59² + 6.55² ≈ 64.0 = 8² ✓</li>
+   </ol>
+   <p class="small">Rechne mit ungerundeten Zwischenergebnissen weiter (Ans-Taste) und runde erst am Schluss.</p>
+  </section>
+  <section class="blk"><h2>Kurz-Check</h2><div class="check" data-ch="k4"></div></section>
+ </div>
+</article>
+
+<article class="ch" id="art5" hidden>
+ <div class="band chband"><div class="wrap">
+  <a class="back" href="#lernen">← Inhalt</a>
+  <p class="chno">7.2.4 Spezielle Werte</p>
+  <h1>Spezielle Werte</h1>
+  <p class="lead">Die meisten Sinus-, Kosinus- und Tangenswerte liefert nur der Taschenrechner – und auch der nur näherungsweise. Für 30°, 45° und 60° gibt es exakte Werte: Zwei Spezialdreiecke und Pythagoras genügen.</p>
+ </div></div>
+ <div class="wrap chbody">
+  <section class="blk two">
+   <div>
+    <h2>45°: das halbe Quadrat</h2>
+    <div class="sheet"><div id="f-45"></div></div>
+    <p style="margin-top:14px">Halbiert man ein Quadrat mit Seite 1 entlang der Diagonale, entsteht ein Dreieck mit zwei 45°-Winkeln. Die Hypotenuse mit Pythagoras:</p>
+    <p class="eq"><var>c</var> = √(1² + 1²) = √2</p>
+    <ol class="steps">
+     <li>sin(45°) = <span class="fr"><span class="gk">1</span><span class="hyp">√2</span></span> = <span class="fr"><span>√2</span><span>2</span></span> ≈ 0.707</li>
+     <li>cos(45°) = <span class="fr"><span class="ak">1</span><span class="hyp">√2</span></span> = <span class="fr"><span>√2</span><span>2</span></span></li>
+     <li>tan(45°) = <span class="fr"><span class="gk">1</span><span class="ak">1</span></span> = 1</li>
+    </ol>
+    <p class="small"><span class="fr"><span>1</span><span>√2</span></span> = <span class="fr"><span>√2</span><span>2</span></span>: mit √2 erweitern – oben √2, unten √2 · √2 = 2.</p>
+   </div>
+   <div>
+    <h2>30° und 60°: das halbe gleichseitige Dreieck</h2>
+    <div class="wid" id="w-equi"></div>
+    <p style="margin-top:14px">Ein gleichseitiges Dreieck mit Seite 2 hat drei 60°-Winkel. Die Höhe halbiert es: Unten bleibt 1, oben wird der Winkel zu 30°. Die Höhe mit Pythagoras:</p>
+    <p class="eq"><var>h</var> = √(2² − 1²) = √3</p>
+    <ol class="steps">
+     <li>sin(30°) = <span class="fr"><span>1</span><span>2</span></span>, cos(30°) = <span class="fr"><span>√3</span><span>2</span></span>, tan(30°) = <span class="fr"><span>1</span><span>√3</span></span> = <span class="fr"><span>√3</span><span>3</span></span></li>
+     <li>sin(60°) = <span class="fr"><span>√3</span><span>2</span></span>, cos(60°) = <span class="fr"><span>1</span><span>2</span></span>, tan(60°) = <span class="fr"><span>√3</span><span>1</span></span> = √3</li>
+    </ol>
+   </div>
+  </section>
+  <section class="blk">
+   <h2>Zusammenfassung zum Auswendiglernen</h2>
+   <div class="row" style="margin-bottom:10px"><button type="button" class="chip" id="hideTbl" aria-pressed="false">Werte verdecken</button><button type="button" class="chip" id="patTbl" aria-pressed="false">√-Muster zeigen</button></div>
+   <div class="scroll"><table class="tbl vt" id="valTbl">
+    <thead><tr><th scope="col"><var>α</var></th><th scope="col">0°</th><th scope="col">30°</th><th scope="col">45°</th><th scope="col">60°</th><th scope="col">90°</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">sin</th><td><span class="n">0</span><span class="p fr"><span>√0</span><span>2</span></span></td><td><span class="n fr"><span>1</span><span>2</span></span><span class="p fr"><span>√1</span><span>2</span></span></td><td><span class="n fr"><span>√2</span><span>2</span></span><span class="p fr"><span>√2</span><span>2</span></span></td><td><span class="n fr"><span>√3</span><span>2</span></span><span class="p fr"><span>√3</span><span>2</span></span></td><td><span class="n">1</span><span class="p fr"><span>√4</span><span>2</span></span></td></tr>
+     <tr><th scope="row">cos</th><td><span class="n">1</span><span class="p fr"><span>√4</span><span>2</span></span></td><td><span class="n fr"><span>√3</span><span>2</span></span><span class="p fr"><span>√3</span><span>2</span></span></td><td><span class="n fr"><span>√2</span><span>2</span></span><span class="p fr"><span>√2</span><span>2</span></span></td><td><span class="n fr"><span>1</span><span>2</span></span><span class="p fr"><span>√1</span><span>2</span></span></td><td><span class="n">0</span><span class="p fr"><span>√0</span><span>2</span></span></td></tr>
+     <tr><th scope="row">tan</th><td><span>0</span></td><td><span class="fr"><span>√3</span><span>3</span></span></td><td><span>1</span></td><td><span>√3</span></td><td><span class="small">nicht definiert</span></td></tr>
+    </tbody></table></div>
+   <p class="small">Im Verdecken-Modus: Tippe auf ein Feld, um es aufzudecken.</p>
+   <div class="merke"><b>Der √-Trick:</b> Die Sinuswerte für 0°, 30°, 45°, 60°, 90° lauten √0/2, √1/2, √2/2, √3/2, √4/2 – also 0, 1/2, √2/2, √3/2, 1. Der Kosinus ist dieselbe Reihe rückwärts. Tangens = Sinus : Kosinus.</div>
+   <p><b>tan(90°) ist nicht definiert:</b> Die Ankathete wäre 0 – und durch 0 kann man nicht teilen.</p>
+  </section>
+  <section class="blk"><h2>Kurz-Check</h2><div class="check" data-ch="k5"></div></section>
+ </div>
+</article>
+
+<article class="ch" id="art6" hidden>
+ <div class="band chband"><div class="wrap">
+  <a class="back" href="#lernen">← Inhalt</a>
+  <p class="chno">7.2.5 Zusammenhänge zwischen Sinus, Kosinus und Tangens</p>
+  <h1>Zusammenhänge</h1>
+  <p class="lead">Sinus, Kosinus und Tangens hängen eng zusammen. Vier Formeln, alle direkt aus dem Dreieck ablesbar – hier mit Hypotenuse 1, dann sind die Katheten genau sin(<var>α</var>) und cos(<var>α</var>).</p>
+ </div></div>
+ <div class="wrap chbody">
+  <section class="blk"><div class="wid" id="w-rel"></div></section>
+  <section class="blk two">
+   <div>
+    <h2>Komplementwinkel</h2>
+    <p>Im rechtwinkligen Dreieck gilt <var>β</var> = 90° − <var>α</var>. Die Gegenkathete von <var>α</var> ist die Ankathete von <var>β</var> – darum:</p>
+    <p class="eq">cos(90° − <var>α</var>) = cos(<var>β</var>) = <span class="fr"><span><var>a</var></span><span><var>c</var></span></span> = sin(<var>α</var>)</p>
+    <p class="eq">sin(90° − <var>α</var>) = sin(<var>β</var>) = <span class="fr"><span><var>b</var></span><span><var>c</var></span></span> = cos(<var>α</var>)</p>
+    <p><span class="boxed">cos(90° − <var>α</var>) = sin(<var>α</var>)</span> <span class="boxed">sin(90° − <var>α</var>) = cos(<var>α</var>)</span></p>
+   </div>
+   <div>
+    <h2>Tangens aus Sinus und Kosinus</h2>
+    <p>Zähler und Nenner durch <var>c</var> teilen (mit <span class="fr"><span>1</span><span><var>c</var></span></span> erweitern):</p>
+    <p class="eq">tan(<var>α</var>) = <span class="fr"><span><var>a</var></span><span><var>b</var></span></span> = <span class="fr"><span><var>a</var> : <var>c</var></span><span><var>b</var> : <var>c</var></span></span> = <span class="fr"><span>sin(<var>α</var>)</span><span>cos(<var>α</var>)</span></span></p>
+    <p><span class="boxed">tan(<var>α</var>) = <span class="fr"><span>sin(<var>α</var>)</span><span>cos(<var>α</var>)</span></span></span></p>
+   </div>
+  </section>
+  <section class="blk">
+   <h2>Der «trigonometrische Pythagoras»</h2>
+   <p class="eq">(sin <var>α</var>)² + (cos <var>α</var>)² = <span class="fr"><span><var>a</var>²</span><span><var>c</var>²</span></span> + <span class="fr"><span><var>b</var>²</span><span><var>c</var>²</span></span> = <span class="fr"><span><var>a</var>² + <var>b</var>²</span><span><var>c</var>²</span></span> = <span class="fr"><span><var>c</var>²</span><span><var>c</var>²</span></span> = 1</p>
+   <p><span class="boxed">sin²(<var>α</var>) + cos²(<var>α</var>) = 1</span></p>
+   <p>sin²(<var>α</var>) ist die Kurzschreibweise für (sin(<var>α</var>))²: zuerst den Sinus berechnen, dann quadrieren – nicht sin(<var>α</var>²).</p>
+   <p class="small">Übungen mit Termumformungen: Buch «Geometrie: Mathematik 2», S. 99, Aufgaben 9 und 10.</p>
+  </section>
+  <section class="blk"><h2>Kurz-Check</h2><div class="check" data-ch="k6"></div></section>
+ </div>
+</article>
+
+<article class="ch" id="art7" hidden>
+ <div class="band chband"><div class="wrap">
+  <a class="back" href="#lernen">← Inhalt</a>
+  <p class="chno">7.3 Umkehrung von Sinus, Kosinus und Tangens</p>
+  <h1>Umkehr&shy;funktionen</h1>
+  <p class="lead">Bisher: Winkel und eine Seite bekannt ⇒ fehlende Seite. Neu: zwei Seiten bekannt ⇒ Winkel. Dafür drehst du sin, cos und tan um.</p>
+ </div></div>
+ <div class="wrap chbody">
+  <section class="blk two">
+   <div>
+    <div class="flows">
+     <div class="flow"><span class="fa"><var>α</var></span><span class="arr"><span>sin →</span><span>← sin⁻¹</span></span><span class="fb"><span class="fr"><span class="gk">Gegenkathete</span><span class="hyp">Hypotenuse</span></span></span></div>
+     <div class="flow"><span class="fa"><var>α</var></span><span class="arr"><span>cos →</span><span>← cos⁻¹</span></span><span class="fb"><span class="fr"><span class="ak">Ankathete</span><span class="hyp">Hypotenuse</span></span></span></div>
+     <div class="flow"><span class="fa"><var>α</var></span><span class="arr"><span>tan →</span><span>← tan⁻¹</span></span><span class="fb"><span class="fr"><span class="gk">Gegenkathete</span><span class="ak">Ankathete</span></span></span></div>
+    </div>
+    <p>Die Umkehrfunktionen heissen <b>Arcussinus</b> (arcsin), <b>Arcuskosinus</b> (arccos) und <b>Arcustangens</b> (arctan). Auf dem Taschenrechner: <b>sin⁻¹</b>, <b>cos⁻¹</b>, <b>tan⁻¹</b> – meist mit <b>SHIFT</b> oder <b>2nd</b> und der normalen Taste.</p>
+    <h2>Beispiel</h2>
+    <p>Gegeben: <var>a</var> = 3 und <var>c</var> = 5. Gesucht: <var>α</var> und <var>β</var>.</p>
+    <ol class="steps">
+     <li>Von <var>α</var> aus: <var>a</var> ist die <span class="tag gk">GK</span>, <var>c</var> die <span class="tag hyp">HYP</span> ⇒ Sinus.</li>
+     <li>sin(<var>α</var>) = <span class="fr"><span>3</span><span>5</span></span> = 0.6</li>
+     <li><var>α</var> = sin⁻¹(0.6) ≈ <b>36.87°</b></li>
+     <li><var>β</var> = 90° − 36.87° = <b>53.13°</b></li>
+    </ol>
+   </div>
+   <div class="sheet" style="padding:16px 18px"><div class="wid" id="w-inv"></div></div>
+  </section>
+  <section class="blk">
+   <h2>Drei Fallen</h2>
+   <div class="two" style="gap:14px">
+    <div class="warn"><b>sin⁻¹ ist nicht 1 : sin.</b> Das «hoch minus 1» bedeutet hier Umkehrfunktion, nicht Kehrwert.</div>
+    <div class="warn"><b>«Math ERROR»?</b> sin⁻¹ und cos⁻¹ nehmen hier nur Werte bis 1. Ist dein Bruch grösser als 1, steht die Hypotenuse vermutlich nicht im Nenner.</div>
+    <div class="warn"><b>Komischer Winkel?</b> Prüf den Modus: <b>DEG</b> (Gradmass, Anzeige «D»). Im Modus RAD kommt der Winkel im Bogenmass heraus.</div>
+   </div>
+  </section>
+  <section class="blk"><h2>Kurz-Check</h2><div class="check" data-ch="k7"></div></section>
+ </div>
+</article>
+
+<article class="ch" id="art8" hidden>
+ <div class="band chband"><div class="wrap">
+  <a class="back" href="#lernen">← Inhalt</a>
+  <p class="chno">7.4 Steigung</p>
+  <h1>Steigung</h1>
+  <p class="lead">Strassenschilder geben die Steigung in Prozent an: Höhenunterschied geteilt durch Horizontalunterschied. Mit dem Tangens wird daraus ein Winkel.</p>
+ </div></div>
+ <div class="wrap chbody">
+  <section class="blk"><div class="wid" id="w-slope"></div></section>
+  <section class="blk two">
+   <div>
+    <h2>Prozent und Winkel</h2>
+    <p class="eq">Steigung <var>m</var> = <span class="fr"><span><var>h</var></span><span><var>d</var></span></span>, zum Beispiel 0.12 = 12 %</p>
+    <p>Im Steigungsdreieck ist der Höhenunterschied <var>h</var> die Gegenkathete und der Horizontalunterschied <var>d</var> die Ankathete des Steigungswinkels. Also:</p>
+    <p class="eq">tan(<var>α</var>) = <span class="fr"><span><var>h</var></span><span><var>d</var></span></span> = <var>m</var> ⇒ <var>α</var> = arctan(<var>m</var>)</p>
+    <p>Beispiel: tan(<var>α</var>) = 0.12 ⇒ <var>α</var> = arctan(0.12) ≈ 6.84°</p>
+   </div>
+   <div>
+    <div class="warn"><b>100 % heisst nicht senkrecht.</b> 100 % bedeutet <var>h</var> = <var>d</var> – also 45°. Eine senkrechte Wand hätte unendlich viele Prozent.</div>
+    <div class="warn"><b>Prozent beziehen sich auf die Horizontale,</b> nicht auf die Strecke entlang der Strasse. Bei kleinen Winkeln ist der Unterschied klein, aber nicht null.</div>
+   </div>
+  </section>
+  <section class="blk">
+   <h2>Aufgabe 8</h2>
+   <p>Einem Strassenschild entnimmst du: Auf einer Strecke von 3.2 km hat die Strasse 10 % Steigung.</p>
+   <div class="task">
+    <p><b>a)</b> Was bedeutet eine Steigung von 10 %?</p>
+    <details><summary>Lösung zeigen</summary><p>Auf 100 m horizontal steigt die Strasse um 10 m – auf 10 km horizontal also um 1 km.</p></details>
+    <p><b>b)</b> Berechne den Steigungswinkel der Strasse.</p>
+    <details><summary>Lösung zeigen</summary><p>tan(<var>α</var>) = 0.1 ⇒ <var>α</var> = tan⁻¹(0.1) ≈ <b>5.71°</b></p></details>
+    <p><b>c)</b> Berechne den Höhenunterschied und die Horizontalstrecke.</p>
+    <details><summary>Lösung zeigen</summary><p>Die 3.2 km sind die Strecke entlang der Strasse, also die Hypotenuse.</p><p><var>h</var> = 3.2 km · sin(5.71°) ≈ <b>0.32 km</b> (318 m)</p><p><var>d</var> = 3.2 km · cos(5.71°) ≈ <b>3.18 km</b> – oder mit Pythagoras: <var>d</var> = √(3.2² − <var>h</var>²)</p></details>
+   </div>
+  </section>
+  <section class="blk"><h2>Kurz-Check</h2><div class="check" data-ch="k8"></div></section>
+ </div>
+</article>
+
+<article class="ch" id="art9" hidden>
+ <div class="band chband"><div class="wrap">
+  <a class="back" href="#lernen">← Inhalt</a>
+  <p class="chno">7.5 Das Bogenmass</p>
+  <h1>Bogenmass</h1>
+  <p class="lead">Statt in Grad kann man einen Winkel auch als Bogenlänge messen: wie weit man am Einheitskreis (Radius 1) entlanggeht.</p>
+ </div></div>
+ <div class="wrap chbody">
+  <section class="blk"><div class="wid" id="w-circ"></div></section>
+  <section class="blk two">
+   <div>
+    <h2>Definition</h2>
+    <p>Das Bogenmass eines Winkels ist die Masszahl der zugehörigen Bogenlänge <var>b</var> am Einheitskreis. Man schreibt arc <var>α</var> oder <var>α̂</var>. Es ist eine reelle Zahl ohne Einheit – manchmal steht trotzdem «rad» (Radiant) dahinter.</p>
+    <h2>Umrechnen</h2>
+    <p>Der Einheitskreis hat den Umfang <var>U</var> = 2π · 1 = 2π. Ein Winkel <var>α</var> ist davon der Anteil <span class="fr"><span><var>α</var></span><span>360°</span></span>:</p>
+    <p class="eq">arc <var>α</var> = <var>b</var> = <span class="fr"><span><var>α</var></span><span>360°</span></span> · 2π = <span class="fr"><span><var>α</var></span><span>180°</span></span> · π</p>
+    <p><span class="boxed">arc <var>α</var> = <span class="fr"><span><var>α</var></span><span>180°</span></span> · π</span> <span class="boxed"><var>α</var> = <span class="fr"><span>arc <var>α</var></span><span>π</span></span> · 180°</span></p>
+   </div>
+   <div>
+    <div class="merke"><b>1 rad ≈ 57.3°:</b> Bei diesem Winkel ist der Bogen genau so lang wie der Radius. Und 180° = π ≈ 3.14.</div>
+    <div class="warn"><b>Taschenrechner-Falle:</b> Im Modus RAD liefert sin(30) nicht 0.5, sondern −0.988 – der Rechner nimmt 30 als Bogenmass. Für Grad: Modus DEG.</div>
+   </div>
+  </section>
+  <section class="blk">
+   <h2>Aufgaben 13 und 14</h2>
+   <p>Rechne zuerst selbst, dann tippe auf die Karte.</p>
+   <h3>13: ins Bogenmass</h3>
+   <div class="flips" id="t13"></div>
+   <h3>14: ins Gradmass</h3>
+   <div class="flips" id="t14"></div>
+   <p class="small">Weitere Aufgaben: Buch «Geometrie: Mathematik 2», S. 97, Aufgaben 1 und 2.</p>
+  </section>
+  <section class="blk"><h2>Kurz-Check</h2><div class="check" data-ch="k9"></div></section>
+ </div>
+</article>
+
+<article class="ch" id="art10" hidden>
+ <div class="band chband"><div class="wrap">
+  <a class="back" href="#lernen">← Inhalt</a>
+  <p class="chno">7.7 Anwendungsaufgaben</p>
+  <h1>Anwendungs&shy;aufgaben</h1>
+  <p class="lead">Vermessen, Schatten, Leitern, Türme: Mit drei Winkelbegriffen und einem Rezept löst du fast jede Textaufgabe.</p>
+ </div></div>
+ <div class="wrap chbody">
+  <section class="blk">
+   <div class="angs">
+    <figure><div class="sheet"><div id="f-hoehe"></div></div><figcaption><b>Höhenwinkel <var>α</var>:</b> Blickst du von <var>A</var> zu einem höheren Punkt <var>S</var> hinauf, ist es der Winkel zwischen <var>AS</var> und der Horizontalen durch <var>A</var>.</figcaption></figure>
+    <figure><div class="sheet"><div id="f-tiefe"></div></div><figcaption><b>Tiefenwinkel <var>β</var>:</b> Blickst du von <var>S</var> zu einem tieferen Punkt <var>B</var> hinunter, ist es der Winkel zwischen <var>SB</var> und der Horizontalen durch <var>S</var>.</figcaption></figure>
+    <figure><div class="sheet"><div id="f-seh"></div></div><figcaption><b>Sehwinkel <var>φ</var>:</b> der Winkel, unter dem du eine Strecke <var>AB</var> von einem Punkt <var>S</var> aus siehst.</figcaption></figure>
+   </div>
+   <div class="merke"><b>Trick:</b> Der Tiefenwinkel von oben ist gleich gross wie der Höhenwinkel von unten (Wechselwinkel an zwei parallelen Horizontalen). So landet der Winkel bequem unten im Dreieck.</div>
+  </section>
+  <section class="blk two">
+   <div>
+    <h2>Das Lösungsrezept</h2>
+    <ol class="steps">
+     <li><b>Skizze</b> zeichnen und den rechten Winkel markieren.</li>
+     <li><b>Gegebenes und Gesuchtes</b> einzeichnen.</li>
+     <li>Vom bekannten Winkel aus <b>GK, AK und HYP</b> bestimmen.</li>
+     <li>Die Funktion wählen, die das Gesuchte und zwei Bekannte verbindet (GAGA Hühnerhof AG).</li>
+     <li>Gleichung aufstellen und <b>nach der Unbekannten auflösen</b>.</li>
+     <li><b>Ausrechnen</b> (Modus DEG) und sinnvoll runden.</li>
+     <li><b>Prüfen:</b> Ist die Hypotenuse die längste Seite? Ergibt <var>α</var> + <var>β</var> = 90°?</li>
+    </ol>
+   </div>
+   <div>
+    <h2>Aufgabe 22: die Tanne</h2>
+    <p>Wie hoch ist eine Tanne, wenn ihr Schatten <var>s</var> = 26 m lang ist und die Sonnenstrahlen unter dem Winkel <var>α</var> = 42° auf die Erde einfallen?</p>
+    <div class="sheet"><div id="f-tree"></div></div>
+    <details style="margin-top:12px"><summary>Lösung zeigen</summary>
+     <ol class="steps">
+      <li>Tanne (senkrecht), Schatten (waagrecht) und Sonnenstrahl bilden ein rechtwinkliges Dreieck.</li>
+      <li>Von <var>α</var> = 42° aus: Höhe <var>h</var> = <span class="tag gk">GK</span>, Schatten <var>s</var> = <span class="tag ak">AK</span>.</li>
+      <li>GK und AK ⇒ Tangens: tan(42°) = <span class="fr"><span><var>h</var></span><span>26</span></span></li>
+      <li><var>h</var> = 26 · tan(42°) ≈ <b>23.41 m</b></li>
+     </ol>
+     <div class="warn"><b>Typischer Fehler:</b> Wer mit dem Winkel oben an der Spitze rechnet (<var>β</var> = 90° − 42° = 48°), muss die Rollen tauschen: Von <var>β</var> aus ist der <b>Schatten die GK</b> und die <b>Höhe die AK</b>. Richtig ist tan(48°) = <span class="fr"><span>26</span><span><var>h</var></span></span> ⇒ <var>h</var> = <span class="fr"><span>26</span><span>tan(48°)</span></span> ≈ 23.41 m. Mit tan(48°) = <span class="fr"><span><var>h</var></span><span>26</span></span> käme 28.88 m heraus – falsch.</div>
+    </details>
+   </div>
+  </section>
+  <section class="blk"><h2>Kurz-Check</h2><div class="check" data-ch="k10"></div></section>
+ </div>
+</article>
+
+<nav class="wrap chnav" aria-label="Kapitelnavigation"><a class="btn ghost" id="prevCh" href="#lernen">← Inhalt</a><a class="btn" id="nextCh" href="#k2">Weiter →</a></nav>
+</section>
+
+<style>
+.solv{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);padding-block:clamp(20px,3vw,36px);align-items:start}
+@media (max-width:860px){.solv{grid-template-columns:minmax(0,1fr)}}
+.ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px 12px;margin-bottom:12px}
+.fld label{display:block;font:700 15px var(--hd);margin-bottom:4px}.fld label var{font-size:1.25em}
+.fld.fix input{background:var(--soft);color:var(--mute)}
+.err{color:var(--bad);font-weight:700;min-height:1.5em;margin:8px 0}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.res div{background:var(--soft);border-radius:12px;padding:8px 12px}
+.res div.g{background:var(--mark)}
+.res span{display:block;font-size:19px}.res b{display:block;font:700 21px var(--hd)}.res small{font-size:13px;color:var(--mute)}
+.ssteps{padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:4px 40px}
+.ssteps section{border-top:2px solid var(--line);padding-top:12px}.ssteps h3{margin-bottom:4px}
+</style>
+<section class="view" id="v-rechner" hidden>
+ <div class="band"><div class="wrap">
+  <h1>Dreiecks-Rechner</h1>
+  <p class="lead">Rechter Winkel bei <var>C</var>. Gib zwei Werte ein – mindestens eine Seite. Der Rechner ergänzt den Rest und zeigt den Lösungsweg wie im Heft.</p>
+ </div></div>
+ <div class="wrap solv">
+  <div>
+   <div class="sheet"><div id="s-fig"></div></div>
+   <p class="small" style="margin-top:10px">Farben = Rollen von <var>α</var> aus: <span class="tag gk">GK</span> <span class="tag ak">AK</span> <span class="tag hyp">HYP</span></p>
+  </div>
+  <div>
+   <form class="ins" id="s-form" novalidate>
+    <div class="fld"><label for="s-a">Seite <var>a</var></label><input type="text" id="s-a" inputmode="decimal" autocomplete="off"></div>
+    <div class="fld"><label for="s-b">Seite <var>b</var></label><input type="text" id="s-b" inputmode="decimal" autocomplete="off"></div>
+    <div class="fld"><label for="s-c">Seite <var>c</var></label><input type="text" id="s-c" inputmode="decimal" autocomplete="off"></div>
+    <div class="fld"><label for="s-al">Winkel <var>α</var> in °</label><input type="text" id="s-al" inputmode="decimal" autocomplete="off"></div>
+    <div class="fld"><label for="s-be">Winkel <var>β</var> in °</label><input type="text" id="s-be" inputmode="decimal" autocomplete="off"></div>
+    <div class="fld fix"><label for="s-ga">Winkel <var>γ</var></label><input type="text" id="s-ga" value="90°" disabled></div>
+   </form>
+   <div class="row"><button type="button" class="btn ghost" id="s-clear">Leeren</button><button type="button" class="btn ghost" id="s-ex">Anderes Beispiel</button></div>
+   <p class="small" id="s-note" style="margin-top:8px">Beispielwerte – überschreib sie einfach.</p>
+   <p class="err" id="s-err" role="status"></p>
+   <div id="s-res"></div>
+  </div>
+ </div>
+ <div class="wrap"><div class="ssteps" id="s-steps"></div></div>
+</section>
+
+<style>
+.trhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+@media (max-width:860px){.trhead{grid-template-columns:minmax(0,1fr)}}
+.lvl{background:var(--paper);color:var(--ink);border-radius:18px;padding:16px 18px;box-shadow:0 18px 34px -24px #0008}
+.lvll{font:600 14px var(--hd);color:var(--mute);margin:0}.lvln{font:700 clamp(24px,3vw,32px)/1.1 var(--hd);margin:2px 0 10px}
+.lvl .bar{max-width:none;background:var(--line)}.lvl .small{margin:6px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--soft);border-radius:12px;padding:8px 10px}.stats b{display:block;font:700 24px var(--hd)}.stats span{font-size:13px;color:var(--mute)}
+.trgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,4vw,48px);padding-block:clamp(20px,3vw,36px) 48px;align-items:start}
+@media (max-width:900px){.trgrid{grid-template-columns:minmax(0,1fr)}}
+.tpk .chips{padding:4px 0 8px}.tpk summary{gap:10px}
+.qbox{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:14px 0}
+.qbox.ok{border-color:var(--ok)}.qbox.bad{border-color:var(--bad)}
+.qt{font:600 14px var(--hd);color:var(--mute);margin:0 0 4px}
+.qq{font-size:19px;margin:0 0 12px}.qq .stmt{display:block;margin-top:8px;font:700 21px var(--tx)}
+.qfig{max-width:400px;margin:0 auto 14px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.opt{min-height:58px;padding:10px 14px;border:2px solid var(--line2);border-radius:12px;background:var(--bg);color:var(--ink);font:600 18px var(--tx);cursor:pointer;text-align:center}
+.opt:hover:not(:disabled){border-color:var(--ink)}.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--bg))}
+.numf{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.numf input{max-width:200px}.numf .unit{font:700 18px var(--hd);min-width:1em}
+.qfb .verdict{font:700 19px var(--hd);margin:14px 0 4px}.qbox.ok .verdict{color:var(--ok)}.qbox.bad .verdict{color:var(--bad)}
+.qfb .verdict b{color:var(--ink)}.ex{font-size:16.5px}.ex .steps li{line-height:1.75}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.exprog{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font:600 15px var(--hd);margin-top:6px}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.dots i.c{background:var(--ink)}.dots i.y{background:var(--ok)}.dots i.n{background:var(--bad)}
+.exres{text-align:center}.exres .note{font:700 clamp(64px,12vw,104px)/1 var(--hd);margin:8px 0}
+.revl{list-style:none;padding:0;margin:14px auto;max-width:420px;text-align:left;display:grid;gap:4px}
+.revl li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:var(--soft)}.revl li.y b{color:var(--ok)}.revl li.n b{color:var(--bad)}
+.ts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.tsn{font:700 15px var(--hd)}.tsb{grid-column:1/-1;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.tsb i{display:block;height:100%;background:var(--ok)}
+.trside .btn{margin-top:4px}
+</style>
+<section class="view" id="v-training" hidden>
+ <div class="band"><div class="wrap trhead">
+  <div>
+   <h1>Training</h1>
+   <p class="lead">Zufällige Aufgaben aus allen Kapiteln. Jede richtige Antwort bringt XP – Serien geben Bonus.</p>
+   <div class="seg" id="trmode" role="group" aria-label="Modus"><button type="button" class="on" data-mode="free" aria-pressed="true">Freies Training</button><button type="button" data-mode="exam" aria-pressed="false">Probeprüfung</button></div>
+  </div>
+  <div class="lvl">
+   <p class="lvll">Dein Level</p>
+   <p class="lvln" id="lvlName">Dreiecks-Neuling</p>
+   <div class="bar"><i id="lvlBar"></i></div>
+   <p class="small" id="lvlTxt">0 XP</p>
+   <div class="stats"><div><b id="stStreak">0</b><span>Serie</span></div><div><b id="stBest">0</b><span>Rekord</span></div><div><b id="stAcc">–</b><span>Trefferquote</span></div></div>
+  </div>
+ </div></div>
+ <div class="wrap trgrid">
+  <div>
+   <div id="topicsWrap"><details class="tpk"><summary>Themen auswählen <span class="small" id="tpkN"></span></summary><div class="chips" id="topics"></div></details></div>
+   <div class="exprog" id="exProg" hidden></div>
+   <div class="qbox" id="qbox"></div>
+   <div class="row"><button type="button" class="btn" id="qNext">Nächste Aufgabe</button></div>
+  </div>
+  <aside class="trside">
+   <h2>Deine Themen</h2>
+   <div id="topicStats"></div>
+   <p class="small" style="margin-top:12px">XP und Fortschritt bleiben nur in diesem Browser gespeichert.</p>
+   <button type="button" class="btn ghost" id="resetSt">Statistik zurücksetzen</button>
+  </aside>
+ </div>
+</section>
+
+<style>
+.spick{columns:300px 3;column-gap:36px;padding-block:clamp(20px,3vw,36px) 48px}
+.spick section{break-inside:avoid;border-top:3px solid var(--ink);padding:12px 0 20px}
+.spick h3{margin-bottom:8px}.spick p{margin:.25em 0}.spick .eq{font-size:17px;line-height:1.8}
+.spick ul{margin:4px 0;padding-left:20px}.spick li{margin:3px 0}
+.mini{font-size:15px}.mini th,.mini td{padding:6px 6px}
+</style>
+<section class="view" id="v-spick" hidden>
+ <div class="band"><div class="wrap"><h1>Spickzettel</h1><p class="lead">Kapitel 7 auf einer Seite – zum Repetieren vor der Prüfung.</p></div></div>
+ <div class="wrap spick">
+  <section><h3>Seiten benennen</h3>
+   <p><span class="tag hyp">HYP</span> gegenüber dem rechten Winkel, immer die längste Seite</p>
+   <p><span class="tag gk">GK</span> liegt dem Winkel gegenüber</p>
+   <p><span class="tag ak">AK</span> liegt am Winkel an</p>
+   <p class="small">Rechter Winkel bei <var>C</var>: von <var>α</var> aus GK = <var>a</var>, AK = <var>b</var>; von <var>β</var> aus GK = <var>b</var>, AK = <var>a</var>.</p>
+  </section>
+  <section><h3>Definition 7.1</h3>
+   <p class="eq">sin(<var>α</var>) = <span class="fr"><span class="gk">GK</span><span class="hyp">HYP</span></span> &nbsp; cos(<var>α</var>) = <span class="fr"><span class="ak">AK</span><span class="hyp">HYP</span></span> &nbsp; tan(<var>α</var>) = <span class="fr"><span class="gk">GK</span><span class="ak">AK</span></span></p>
+   <p>Merkspruch: <b>GAGA Hühnerhof AG</b></p>
+  </section>
+  <section><h3>Standardbeschriftung</h3>
+   <p class="eq">sin(<var>α</var>) = <span class="fr"><span><var>a</var></span><span><var>c</var></span></span> &nbsp; cos(<var>α</var>) = <span class="fr"><span><var>b</var></span><span><var>c</var></span></span> &nbsp; tan(<var>α</var>) = <span class="fr"><span><var>a</var></span><span><var>b</var></span></span></p>
+   <p class="eq">sin(<var>β</var>) = <span class="fr"><span><var>b</var></span><span><var>c</var></span></span> &nbsp; cos(<var>β</var>) = <span class="fr"><span><var>a</var></span><span><var>c</var></span></span> &nbsp; tan(<var>β</var>) = <span class="fr"><span><var>b</var></span><span><var>a</var></span></span></p>
+  </section>
+  <section><h3>Ohne Trigonometrie</h3>
+   <p class="eq">Winkelsumme: <var>α</var> + <var>β</var> = 90°</p>
+   <p class="eq">Pythagoras: <var>a</var>² + <var>b</var>² = <var>c</var>²</p>
+  </section>
+  <section><h3>Exakte Werte</h3>
+   <div class="scroll"><table class="tbl mini"><thead><tr><th scope="col"><var>α</var></th><th scope="col">0°</th><th scope="col">30°</th><th scope="col">45°</th><th scope="col">60°</th><th scope="col">90°</th></tr></thead><tbody>
+    <tr><th scope="row">sin</th><td>0</td><td><span class="fr"><span>1</span><span>2</span></span></td><td><span class="fr"><span>√2</span><span>2</span></span></td><td><span class="fr"><span>√3</span><span>2</span></span></td><td>1</td></tr>
+    <tr><th scope="row">cos</th><td>1</td><td><span class="fr"><span>√3</span><span>2</span></span></td><td><span class="fr"><span>√2</span><span>2</span></span></td><td><span class="fr"><span>1</span><span>2</span></span></td><td>0</td></tr>
+    <tr><th scope="row">tan</th><td>0</td><td><span class="fr"><span>√3</span><span>3</span></span></td><td>1</td><td>√3</td><td>n. d.</td></tr>
+   </tbody></table></div>
+  </section>
+  <section><h3>Zusammenhänge</h3>
+   <p class="eq">cos(90° − <var>α</var>) = sin(<var>α</var>)</p>
+   <p class="eq">sin(90° − <var>α</var>) = cos(<var>α</var>)</p>
+   <p class="eq">tan(<var>α</var>) = <span class="fr"><span>sin(<var>α</var>)</span><span>cos(<var>α</var>)</span></span></p>
+   <p class="eq">sin²(<var>α</var>) + cos²(<var>α</var>) = 1</p>
+  </section>
+  <section><h3>Winkel aus zwei Seiten</h3>
+   <p class="eq"><var>α</var> = sin⁻¹<span class="fr"><span class="gk">GK</span><span class="hyp">HYP</span></span> = cos⁻¹<span class="fr"><span class="ak">AK</span><span class="hyp">HYP</span></span> = tan⁻¹<span class="fr"><span class="gk">GK</span><span class="ak">AK</span></span></p>
+   <p>Taschenrechner: SHIFT oder 2nd + sin, Modus <b>DEG</b>.</p>
+  </section>
+  <section><h3>Steigung</h3>
+   <p class="eq"><var>m</var> = <span class="fr"><span><var>h</var></span><span><var>d</var></span></span> (in %) &nbsp; tan(<var>α</var>) = <var>m</var> &nbsp; <var>α</var> = tan⁻¹(<var>m</var>)</p>
+   <p>100 % = 45°, nicht 90°. Prozent beziehen sich auf die Horizontale.</p>
+  </section>
+  <section><h3>Bogenmass</h3>
+   <p class="eq">arc <var>α</var> = <span class="fr"><span><var>α</var></span><span>180°</span></span> · π &nbsp; <var>α</var> = <span class="fr"><span>arc <var>α</var></span><span>π</span></span> · 180°</p>
+   <p>180° = π, 90° = <span class="fr"><span>π</span><span>2</span></span>, 360° = 2π, 1 rad ≈ 57.3°</p>
+  </section>
+  <section><h3>Winkelbegriffe</h3>
+   <p><b>Höhenwinkel:</b> hinauf, gemessen zur Horizontalen</p>
+   <p><b>Tiefenwinkel:</b> hinunter, gemessen zur Horizontalen – gleich gross wie der Höhenwinkel von unten</p>
+   <p><b>Sehwinkel:</b> Winkel, unter dem man eine Strecke sieht</p>
+  </section>
+  <section><h3>Lösungsrezept</h3>
+   <ol class="steps">
+    <li>Skizze, rechten Winkel markieren</li>
+    <li>Gegebenes und Gesuchtes einzeichnen</li>
+    <li>GK, AK, HYP vom Winkel aus bestimmen</li>
+    <li>Passende Funktion wählen und auflösen</li>
+    <li>Rechnen (DEG), am Schluss runden, prüfen</li>
+   </ol>
+  </section>
+  <section><h3>Typische Fehler</h3>
+   <ul>
+    <li>GK und AK vom falschen Winkel aus bestimmt</li>
+    <li>sin⁻¹ mit 1 : sin verwechselt</li>
+    <li>Taschenrechner im Modus RAD statt DEG</li>
+    <li>Steigungsprozent auf die Strassenlänge bezogen</li>
+    <li>Zwischenergebnisse zu früh gerundet</li>
+    <li>«Hypothenuse» geschrieben – richtig: Hypotenuse</li>
+   </ul>
+  </section>
+ </div>
+</section>
+</main>
+
+<style>
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:50;background:var(--acc);color:var(--accink);font:700 16px var(--hd);padding:10px 18px;border-radius:99px;box-shadow:0 10px 30px -10px #0009;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:900px){#toast{bottom:28px}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+</style>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="fx" hidden></canvas>
+<script>
+'use strict';
+{
+/* ===== Helfer ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+const RI=(a,b)=>Math.floor(a+Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const f=(x,d=2)=>{const v=Number(Number(x).toFixed(d));return String(Object.is(v,-0)?0:v)};
+const num=s=>{s=String(s).trim().replace(/−/g,'-').replace(/,/g,'.').replace(/[^0-9.eE+-]/g,'');return s?parseFloat(s):NaN};
+const frac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const V=s=>`<var>${s}</var>`,TV=s=>`<tspan class="v">${s}</tspan>`;
+const FN={sin:'Sinus',cos:'Kosinus',tan:'Tangens'};
+const RN={gk:'Gegenkathete',ak:'Ankathete',hyp:'Hypotenuse'},RS={gk:'GK',ak:'AK',hyp:'HYP'};
+const tag=r=>`<span class="tag ${r}">${RS[r]}</span>`;
+const pairOf=fn=>fn==='sin'?['gk','hyp']:fn==='cos'?['ak','hyp']:['gk','ak'];
+const fnFor=(r1,r2)=>{const h=r=>r1===r||r2===r;return h('hyp')?(h('gk')?'sin':'cos'):'tan'};
+const fine=()=>matchMedia('(pointer:fine)').matches;
+
+/* ===== Zustand ===== */
+const KEY='trigo-lab-v1';
+const S={xp:0,streak:0,best:0,done:{},st:{},sol:null,topics:null};
+const load=()=>{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&typeof j==='object')Object.assign(S,j)}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ===== Geometrie & SVG ===== */
+const sub=(p,q)=>[p[0]-q[0],p[1]-q[1]],add=(p,q)=>[p[0]+q[0],p[1]+q[1]],mul=(p,k)=>[p[0]*k,p[1]*k];
+const len=p=>Math.hypot(p[0],p[1]),unit=p=>{const l=len(p)||1;return[p[0]/l,p[1]/l]},dot=(p,q)=>p[0]*q[0]+p[1]*q[1],cross=(p,q)=>p[0]*q[1]-p[1]*q[0];
+const n1=x=>x.toFixed(1),at=p=>`x="${n1(p[0])}" y="${n1(p[1])}"`;
+const ln=(p,q,c='')=>`<line class="${c}" x1="${n1(p[0])}" y1="${n1(p[1])}" x2="${n1(q[0])}" y2="${n1(q[1])}"/>`;
+const pts=a=>a.map(p=>n1(p[0])+','+n1(p[1])).join(' ');
+const xform=(P,th,mi)=>{const c=Math.cos(rad(th)),s=Math.sin(rad(th)),o={};for(const k in P){let[x,y]=P[k];if(mi)x=-x;o[k]=[x*c-y*s,x*s+y*c]}return o};
+const rolesAt=v=>v==='A'?{A:'gk',B:'ak',C:'hyp'}:{A:'ak',B:'gk',C:'hyp'};
+const ROT=[0,30,60,90,120,150,180,210,240,270,300,330];
+
+function rightMark(P,p,q,r=14){
+  const u=unit(sub(p,P)),w=unit(sub(q,P)),a=add(P,mul(u,r)),b=add(P,mul(w,r)),d=add(P,mul(unit(add(u,w)),r*.48));
+  return `<path class="ra" d="M${n1(a[0])} ${n1(a[1])}A${r} ${r} 0 0 ${cross(u,w)>0?1:0} ${n1(b[0])} ${n1(b[1])}"/><circle class="rd" cx="${n1(d[0])}" cy="${n1(d[1])}" r="1.9"/>`;
+}
+/* Ungefähre Textbox eines SVG-Labels, damit nichts über den Rand ragt */
+function lbox(L,an,bl,t,fs=15){const w=String(t).replace(/<[^>]+>/g,'').length*fs*.58+6,x0=an==='start'?L[0]:an==='end'?L[0]-w:L[0]-w/2,y0=bl==='hanging'?L[1]:bl==='auto'?L[1]-fs:L[1]-fs*.6;return[x0-3,y0-3,x0+w+3,y0+fs*1.2+3]}
+function arcMark(P,p,q,o={},bx){
+  const u=unit(sub(p,P)),w=unit(sub(q,P)),th=Math.acos(Math.max(-1,Math.min(1,dot(u,w))));
+  const r=o.r||Math.max(14,Math.min(28,Math.min(len(sub(p,P)),len(sub(q,P)))*.3));
+  const a=add(P,mul(u,r)),b=add(P,mul(w,r)),arc=`${n1(a[0])} ${n1(a[1])}A${n1(r)} ${n1(r)} 0 0 ${cross(u,w)>0?1:0} ${n1(b[0])} ${n1(b[1])}`;
+  let s=`<path class="wedge ${o.cls||''}" d="M${n1(P[0])} ${n1(P[1])}L${arc}Z"/><path class="arc ${o.cls||''}" d="M${arc}"/>`;
+  if(o.t){const d=Math.min(92,Math.max(r+15,12/Math.sin(Math.max(th,.08)/2))),L=add(P,mul(unit(add(u,w)),d));s+=`<text class="al" ${at(L)} text-anchor="middle" dominant-baseline="central">${o.t}</text>`;if(bx)bx.push(lbox(L,'middle','central',o.t,14))}
+  return s;
+}
+function sideLabel(p,q,G,sd,bx){
+  const M=mul(add(p,q),.5);let n=unit([p[1]-q[1],q[0]-p[0]]);if(dot(n,sub(M,G))<0)n=mul(n,-1);
+  const L=add(M,mul(n,sd.off||12)),an=n[0]>.42?'start':n[0]<-.42?'end':'middle',bl=n[1]>.42?'hanging':n[1]<-.42?'auto':'central';
+  bx.push(lbox(L,an,bl,sd.t));
+  return `<text class="sl ${sd.role||''}${sd.hl?' hl':''} ${sd.cls||''}" ${at(L)} text-anchor="${an}" dominant-baseline="${bl}">${sd.t}</text>`;
+}
+/* Zeichnet ein Dreieck A, B, C. Seite k = Seite gegenüber Ecke k.
+   frame: fester Massstab · box: feste Grösse, eingepasst · sonst: Grösse passt sich an */
+function tri(o){
+  const W=o.W||340,H=o.H||250,pad=o.pad??36,P=o.P,K=['A','B','C'],all=K.map(k=>P[k]).concat(o.bounds||[]);
+  let x0,x1,y0,y1;
+  if(o.frame)[x0,x1,y0,y1]=o.frame;else{const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);x0=Math.min(...xs);x1=Math.max(...xs);y0=Math.min(...ys);y1=Math.max(...ys)}
+  const bw=Math.max(x1-x0,1e-9),bh=Math.max(y1-y0,1e-9),fixed=!!(o.frame||o.box),sd=o.sides||{};
+  const pass=(pl,pr,pt,pb)=>{
+    const s=Math.max(.01,Math.min((W-pl-pr)/bw,(H-pt-pb)/bh)),w=fixed?W:bw*s+pl+pr,h=fixed?H:bh*s+pt+pb;
+    const ox=o.box||(o.frame&&o.center)?pl+(W-pl-pr-bw*s)/2:pl,oy=o.box?pt+(H-pt-pb-bh*s)/2:pt;
+    const m=([x,y])=>[ox+(x-x0)*s,oy+(y1-y)*s],Q={},bx=[];K.forEach(k=>Q[k]=m(P[k]));
+    const G=mul(add(add(Q.A,Q.B),Q.C),1/3),oth=k=>K.filter(x=>x!==k).map(x=>Q[x]);
+    let out=o.under?o.under(m,Q,s):'';
+    if(o.fill!==false)out+=`<polygon class="tf" points="${pts(K.map(k=>Q[k]))}"/>`;
+    for(const k of K){const d=sd[k]||{},[p,q]=oth(k),c=`sd ${d.role||''}${d.hl?' hl':''}`;
+      out+=o.tap?`<g class="side" data-k="${k}" tabindex="0" role="button" aria-label="${(o.aria&&o.aria[k])||'Seite'}">${ln(p,q,c)}${ln(p,q,'hit')}</g>`:ln(p,q,c)}
+    if(o.right){const[p,q]=oth(o.right);out+=rightMark(Q[o.right],p,q)}
+    for(const a of o.arcs||[]){const[p,q]=oth(a.v);out+=arcMark(Q[a.v],p,q,a,bx)}
+    for(const k of K){const d=sd[k];if(d&&d.t){const[p,q]=oth(k);out+=sideLabel(p,q,G,d,bx)}}
+    if(o.names)for(const k of K)if(o.names[k]){const L=add(Q[k],mul(unit(sub(Q[k],G)),17));bx.push(lbox(L,'middle','central',o.names[k],16));out+=`<text class="vn" ${at(L)} text-anchor="middle" dominant-baseline="central">${o.names[k]}</text>`}
+    if(o.extra)out+=o.extra(m,Q,s);
+    let a0=0,b0=0,a1=w,b1=h;for(const b of bx){a0=Math.min(a0,b[0]);b0=Math.min(b0,b[1]);a1=Math.max(a1,b[2]);b1=Math.max(b1,b[3])}
+    return{out,w,h,ov:[-a0,a1-w,-b0,b1-h]};
+  };
+  let r=pass(pad,pad,pad,pad);
+  if(!o.frame&&r.ov.some(v=>v>.5)){const c=(v,m)=>Math.min(pad+Math.max(0,v),m/3);r=pass(c(r.ov[0],W),c(r.ov[1],W),c(r.ov[2],H),c(r.ov[3],H))}
+  return `<svg class="tri" viewBox="0 0 ${n1(r.w)} ${n1(r.h)}" role="img" aria-label="${o.label||'Skizze eines rechtwinkligen Dreiecks'}">${r.out}</svg>`;
+}
+
+/* ===== Labor: Hero und Kapitel 4 ===== */
+function mountLab(el,id,hs){
+  el.innerHTML=`<div class="sheet"><div class="lfig"></div></div>
+  <div class="lctl"><label class="rng" for="${id}-a"><span>Winkel ${V('α')}</span><output id="${id}-ao"></output></label>
+  <input type="range" id="${id}-a" min="1" max="89" step="1" value="35">
+  ${hs?`<label class="rng" for="${id}-h"><span>Hypotenuse ${V('c')}</span><output id="${id}-ho"></output></label><input type="range" id="${id}-h" min="2" max="10" step="0.5" value="8">`:''}</div>
+  <div class="ro"></div>`;
+  const ia=$(`#${id}-a`,el),ih=hs?$(`#${id}-h`,el):null,fig=$('.lfig',el),ro=$('.ro',el);
+  const draw=()=>{
+    const al=+ia.value,c=ih?+ih.value:10,a=c*Math.sin(rad(al)),b=c*Math.cos(rad(al));
+    $(`#${id}-ao`,el).textContent=al+'°';if(ih)$(`#${id}-ho`,el).textContent=f(c,1);
+    fig.innerHTML=tri({P:{A:[0,0],C:[b,0],B:[b,a]},frame:[0,10,0,10],W:340,H:300,pad:34,right:'C',names:{A:'A',B:'B',C:'C'},
+      sides:{A:{t:`${TV('a')} = ${f(a)}`,role:'gk'},B:{t:`${TV('b')} = ${f(b)}`,role:'ak'},C:{t:`${TV('c')} = ${f(c)}`,role:'hyp'}},
+      arcs:[{v:'A',t:al+'°',cls:'acc'}],
+      under:m=>{const E=m([c,0]),N=m([0,c]),r=E[0]-m([0,0])[0];return `<path class="locus" d="M${n1(E[0])} ${n1(E[1])}A${n1(r)} ${n1(r)} 0 0 0 ${n1(N[0])} ${n1(N[1])}"/>`},
+      label:`Rechtwinkliges Dreieck mit Winkel alpha gleich ${al} Grad`});
+    ro.innerHTML=[['sin','gk','hyp',a,c],['cos','ak','hyp',b,c],['tan','gk','ak',a,b]].map(([fn,n,d,x,y])=>{const v=x/y;
+      return `<div class="rr"><span class="rfn">${fn}(${al}°)<small>${RS[n]} : ${RS[d]}</small></span>${frac(`<span class="${n}">${f(x)}</span>`,`<span class="${d}">${f(y)}</span>`)}<span class="rv">= ${f(v,3)}</span>${fn==='tan'?'<span></span>':`<span class="rbar"><i style="width:${(v*100).toFixed(1)}%"></i></span>`}</div>`}).join('');
+  };
+  ia.addEventListener('input',draw);if(ih)ih.addEventListener('input',draw);draw();
+}
+
+/* ===== Kapitel-Widgets ===== */
+function mountNest(el){
+  el.innerHTML=`<div class="two"><div class="sheet"><div class="nfig"></div></div><div>
+  <label class="rng" for="n-a"><span>Gemeinsamer Winkel ${V('α')}</span><output id="n-ao"></output></label>
+  <input type="range" id="n-a" min="10" max="60" step="1" value="27">
+  <div class="scroll"><table class="tbl nt"><thead><tr><th scope="col">Dreieck</th><th scope="col"><span class="gk">senkrecht</span> : <span class="ak">waagrecht</span></th><th scope="col"><span class="gk">senkrecht</span> : <span class="hyp">schräg</span></th><th scope="col"><span class="ak">waagrecht</span> : <span class="hyp">schräg</span></th></tr></thead><tbody></tbody></table></div>
+  <p class="small">Längen wie in Abb. 3 auf zwei Stellen gerundet – darum weichen die Verhältnisse höchstens in der dritten Stelle ab.</p></div></div>`;
+  const ia=$('#n-a',el),X=[13.45,32,41.32],NM=['klein','mittel','gross'];
+  const draw=()=>{
+    const al=+ia.value,t=Math.tan(rad(al)),Hs=X.map(x=>+f(x*t)),Hy=X.map(x=>+f(x/Math.cos(rad(al))));$('#n-ao',el).textContent=al+'°';
+    const W=380,H=230,pad=28,x1=41.32,y1=x1*t,s=Math.min((W-2*pad-44)/x1,(H-2*pad-10)/y1),w=x1*s+2*pad+44,h=y1*s+2*pad+10;
+    const m=([x,y])=>[pad+x*s,pad+(y1-y)*s],A=m([0,0]);
+    let o=`<polygon class="tf" points="${pts([A,m([x1,0]),m([x1,y1])])}"/>`+ln(A,m([x1,0]),'sd ak')+ln(A,m([x1,y1]),'sd hyp');
+    X.forEach((x,i)=>{const p=m([x,0]),q=m([x,x*t]);o+=ln(p,q,'sd gk')+rightMark(p,A,q,9)+`<text class="sl gk" x="${n1(p[0]+7)}" y="${n1((p[1]+q[1])/2)}" dominant-baseline="central">${f(Hs[i])}</text><text class="sl sm" x="${n1(p[0])}" y="${n1(p[1]+16)}" text-anchor="middle">${f(x)}</text>`});
+    o+=arcMark(A,m([x1,0]),m([x1,y1]),{t:al+'°',cls:'acc',r:30});
+    $('.nfig',el).innerHTML=`<svg class="tri" viewBox="0 0 ${n1(w)} ${n1(h)}" role="img" aria-label="Drei ineinanderliegende rechtwinklige Dreiecke mit gemeinsamem Winkel ${al} Grad">${o}</svg>`;
+    $('tbody',el).innerHTML=X.map((x,i)=>`<tr><th scope="row">${NM[i]}<br><small class="small">${f(x)} · ${f(Hs[i])} · ${f(Hy[i])}</small></th><td>${f(Hs[i]/x,3)}</td><td>${f(Hs[i]/Hy[i],3)}</td><td>${f(x/Hy[i],3)}</td></tr>`).join('');
+  };
+  ia.addEventListener('input',draw);draw();
+}
+function cloze(){
+  const a=$('#cz1'),b=$('#cz2'),o=$('#czfb');
+  const ch=()=>{const A=a.value,B=b.value;a.classList.toggle('good',A==='Winkel');a.classList.toggle('badv',!!A&&A!=='Winkel');b.classList.toggle('good',B==='Länge');b.classList.toggle('badv',!!B&&B!=='Länge');
+    o.textContent=A==='Winkel'&&B==='Länge'?'Genau! Auf dieser Beobachtung baut die ganze Trigonometrie auf.':(A&&B)?'Noch nicht ganz – schau dir die Tabelle oben nochmals an.':''};
+  a.addEventListener('change',ch);b.addEventListener('change',ch);
+}
+function mountRoles(el){
+  el.innerHTML=`<div class="sheet"><div class="rfig"></div></div>
+  <div class="row" style="margin-top:10px"><div class="seg" role="group" aria-label="Standpunkt"><button type="button" class="on" data-v="A" aria-pressed="true">von ${V('α')} aus</button><button type="button" data-v="B" aria-pressed="false">von ${V('β')} aus</button></div>
+  <button type="button" class="btn ghost" id="r-rot">Dreieck drehen</button></div>
+  <p class="small" style="margin-top:8px">Der gelbe Winkel ist dein Standpunkt. Drehen und Spiegeln ändern nichts an den Rollen.</p>`;
+  let v='A',th=0,mi=false;
+  const draw=()=>{const P=xform({C:[0,0],A:[4,0],B:[0,3]},th,mi),Rl=rolesAt(v);
+    $('.rfig',el).innerHTML=tri({P,W:360,H:270,box:true,right:'C',names:{A:'A',B:'B',C:'C'},
+      sides:Object.fromEntries(['A','B','C'].map(k=>[k,{t:`${TV(k.toLowerCase())} · ${RS[Rl[k]]}`,role:Rl[k]}])),
+      arcs:[{v:'A',t:'α',cls:v==='A'?'acc':''},{v:'B',t:'β',cls:v==='B'?'acc':''}],label:'Dreieck mit Gegenkathete, Ankathete und Hypotenuse'})};
+  $$('.seg button',el).forEach(b=>b.onclick=()=>{v=b.dataset.v;$$('.seg button',el).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});draw()});
+  $('#r-rot',el).onclick=()=>{th=(th+pick([90,120,150,210,240,270]))%360;mi=Math.random()<.5;draw()};
+  draw();
+}
+function k5init(){
+  const r=Math.SQRT1_2;
+  $('#f-45').innerHTML=tri({P:{A:[0,0],B:[2*r,0],C:[r,r]},W:360,H:210,right:'C',names:{A:'A',B:'B',C:'C'},sides:{A:{t:'1',role:'gk'},B:{t:'1',role:'ak'},C:{t:'√2',role:'hyp'}},arcs:[{v:'A',t:'45°',cls:'acc'},{v:'B',t:'45°'}],label:'Halbes Quadrat mit Katheten 1 und Hypotenuse Wurzel 2'});
+  const el=$('#w-equi');
+  el.innerHTML=`<div class="sheet"><div class="efig"></div></div><div class="seg" role="group" aria-label="Ansicht" style="margin-top:10px"><button type="button" data-m="full" aria-pressed="false">Gleichseitig</button><button type="button" class="on" data-m="half" aria-pressed="true">Halbiert</button></div>`;
+  const s3=Math.sqrt(3),L=[0,0],Rr=[2,0],T=[1,s3],M=[1,0];
+  const draw=md=>{$('.efig',el).innerHTML=md==='full'
+    ?tri({P:{A:L,B:Rr,C:T},W:340,H:250,frame:[0,2,0,s3],center:true,sides:{A:{t:'2'},B:{t:'2'},C:{t:'2'}},arcs:[{v:'A',t:'60°'},{v:'B',t:'60°'},{v:'C',t:'60°'}],extra:m=>ln(m(T),m(M),'dash'),label:'Gleichseitiges Dreieck mit Seite 2'})
+    :tri({P:{A:T,B:Rr,C:M},W:340,H:250,frame:[0,2,0,s3],center:true,right:'C',sides:{A:{t:'1',role:'gk'},B:{t:'√3',role:'ak'},C:{t:'2',role:'hyp'}},arcs:[{v:'A',t:'30°',cls:'acc'},{v:'B',t:'60°'}],under:m=>`<polygon class="ghost" points="${pts([L,M,T].map(m))}"/>`,label:'Halbes gleichseitiges Dreieck mit Seiten 1, Wurzel 3 und 2'})};
+  $$('.seg button',el).forEach(b=>b.onclick=()=>{$$('.seg button',el).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});draw(b.dataset.m)});
+  draw('half');
+  const vt=$('#valTbl'),hb=$('#hideTbl'),pb=$('#patTbl');
+  hb.onclick=()=>{const on=hb.getAttribute('aria-pressed')!=='true';hb.setAttribute('aria-pressed',String(on));vt.classList.toggle('hide',on);$$('td',vt).forEach(td=>td.classList.remove('shown'))};
+  pb.onclick=()=>{const on=pb.getAttribute('aria-pressed')!=='true';pb.setAttribute('aria-pressed',String(on));vt.classList.toggle('pat',on)};
+  vt.addEventListener('click',e=>{const td=e.target.closest('td');if(td&&vt.classList.contains('hide'))td.classList.toggle('shown')});
+}
+function mountRel(el){
+  el.innerHTML=`<div class="two"><div class="sheet"><div class="relfig"></div></div><div><label class="rng" for="rl-a"><span>Winkel ${V('α')}</span><output id="rl-ao"></output></label><input type="range" id="rl-a" min="1" max="89" step="1" value="35"><div class="relro"></div></div></div>`;
+  const ia=$('#rl-a',el);
+  const draw=()=>{const al=+ia.value,s=Math.sin(rad(al)),c=Math.cos(rad(al));$('#rl-ao',el).textContent=al+'°';
+    $('.relfig',el).innerHTML=tri({P:{A:[0,0],C:[c,0],B:[c,s]},frame:[0,1,0,1],W:420,H:300,pad:34,right:'C',names:{A:'A',B:'B',C:'C'},
+      sides:{A:{t:`sin = ${f(s,3)}`,role:'gk'},B:{t:`cos = ${f(c,3)}`,role:'ak'},C:{t:'1',role:'hyp'}},arcs:[{v:'A',t:al+'°',cls:'acc'},{v:'B',t:(90-al)+'°'}],label:'Dreieck mit Hypotenuse 1'});
+    $('.relro',el).innerHTML=`<p class="eq">sin²(${al}°) + cos²(${al}°) ≈ ${f(s*s,4)} + ${f(c*c,4)} = <b>1</b></p>
+     <p class="eq">cos(90° − ${al}°) = cos(${90-al}°) ≈ ${f(Math.cos(rad(90-al)),4)} = <b>sin(${al}°)</b></p>
+     <p class="eq">${frac(`sin(${al}°)`,`cos(${al}°)`)} ≈ ${frac(f(s,4),f(c,4))} ≈ ${f(s/c,4)} = <b>tan(${al}°)</b></p>`};
+  ia.addEventListener('input',draw);draw();
+}
+function mountInv(el){
+  el.innerHTML=`<h2 style="margin-top:0">Winkel-Detektiv</h2><p class="small">Was kennst du – vom gesuchten Winkel aus gesehen?</p>
+  <div class="seg" role="group" aria-label="Bekannte Seiten"><button type="button" class="on" data-k="gh" aria-pressed="true">GK + HYP</button><button type="button" data-k="ah" aria-pressed="false">AK + HYP</button><button type="button" data-k="ga" aria-pressed="false">GK + AK</button></div>
+  <div class="ins2"><label for="iv-1" id="iv-l1"></label><input type="text" id="iv-1" inputmode="decimal" autocomplete="off" value="3"><label for="iv-2" id="iv-l2"></label><input type="text" id="iv-2" inputmode="decimal" autocomplete="off" value="5"></div>
+  <div class="ivout" id="iv-out" aria-live="polite"></div>`;
+  const KS={gh:['gk','hyp','sin'],ah:['ak','hyp','cos'],ga:['gk','ak','tan']};let k='gh';
+  const i1=$('#iv-1',el),i2=$('#iv-2',el),out=$('#iv-out',el);
+  const draw=()=>{const[r1,r2,fn]=KS[k];$('#iv-l1',el).innerHTML=tag(r1);$('#iv-l2',el).innerHTML=tag(r2);
+    const x=num(i1.value),y=num(i2.value);
+    if(!(x>0&&y>0)){out.innerHTML='<p class="small">Gib zwei positive Längen ein.</p>';return}
+    if(r2==='hyp'&&x>=y){out.innerHTML=`<p class="err">Die ${RN[r1]} muss kürzer sein als die Hypotenuse – sonst meldet der Taschenrechner «Math ERROR».</p>`;return}
+    const q=x/y,a=deg(Math['a'+fn](q));
+    out.innerHTML=`<p class="eq">${fn}(${V('α')}) = ${frac(`<span class="${r1}">${f(x)}</span>`,`<span class="${r2}">${f(y)}</span>`)} ≈ ${f(q,4)}</p><p class="eq">${V('α')} = ${fn}⁻¹(${f(q,4)}) ≈ <b>${f(a)}°</b></p><p>Der andere spitze Winkel: 90° − ${f(a)}° = <b>${f(90-a)}°</b></p>`};
+  $$('.seg button',el).forEach(b=>b.onclick=()=>{k=b.dataset.k;$$('.seg button',el).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});draw()});
+  i1.addEventListener('input',draw);i2.addEventListener('input',draw);draw();
+}
+function mountSlope(el){
+  el.innerHTML=`<div class="two"><div class="sheet"><div class="sfig"></div></div><div>
+  <svg class="sign" viewBox="0 0 100 92" role="img" aria-label="Verkehrsschild Steigung"><path class="sgn" d="M50 9 92 83H8Z"/><path class="sgw" d="M25 74H75V51Z"/><text class="sgt" x="45" y="58" text-anchor="middle" transform="rotate(-24.7 45 58)"></text></svg>
+  <label class="rng" for="sl-p"><span>Steigung ${V('m')}</span><output id="sl-po"></output></label><input type="range" id="sl-p" min="1" max="150" step="1" value="12">
+  <label class="rng" for="sl-a"><span>Steigungswinkel ${V('α')}</span><output id="sl-ao"></output></label><input type="range" id="sl-a" min="0.6" max="56.3" step="0.1" value="6.8">
+  <div class="sro"></div></div></div>`;
+  const ip=$('#sl-p',el),ia=$('#sl-a',el);
+  const draw=p=>{const a=deg(Math.atan(p/100)),L=Math.hypot(100,p);
+    $('#sl-po',el).textContent=f(p,1)+' %';$('#sl-ao',el).textContent=f(a)+'°';$('.sgt',el).textContent=Math.round(p)+'%';
+    $('.sfig',el).innerHTML=tri({P:{A:[0,0],C:[100,0],B:[100,p]},W:420,H:250,box:true,right:'C',sides:{A:{t:`${TV('h')} = ${f(p,1)} m`,role:'gk'},B:{t:`${TV('d')} = 100 m`,role:'ak'},C:{t:`Strasse ${f(L,1)} m`,role:'hyp'}},arcs:[{v:'A',t:f(a,1)+'°',cls:'acc'}],label:`Steigungsdreieck mit ${f(p,1)} Prozent`});
+    $('.sro',el).innerHTML=`<p class="eq">tan(${V('α')}) = ${f(p/100,3)} ⇒ ${V('α')} = arctan(${f(p/100,3)}) ≈ <b>${f(a)}°</b></p><p>Pro 100 m horizontal: <b>${f(p,1)} m</b> höher</p><p>Pro 100 m Strasse: <b>${f(100*Math.sin(rad(a)),1)} m</b> höher</p>${Math.abs(p-100)<.5?'<p class="hit100">Genau 100 %: h = d, also 45°!</p>':''}`};
+  ip.addEventListener('input',()=>{const p=+ip.value;ia.value=deg(Math.atan(p/100)).toFixed(1);draw(p)});
+  ia.addEventListener('input',()=>{const p=Math.tan(rad(+ia.value))*100;ip.value=Math.round(p);draw(p)});
+  draw(12);
+}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function piParts(d){if(!Number.isInteger(d))return null;if(d===0)return{p:0,q:1};const g=gcd(Math.abs(d),180);return{p:d/g,q:180/g}}
+function piHTML(d){const r=piParts(d);if(!r||r.q>36)return `${f(d/180,4)}π`;if(r.p===0)return '0';const n=(r.p===1?'':r.p===-1?'−':r.p)+'π';return r.q===1?n:frac(n,r.q)}
+function piTxt(d){const r=piParts(d);if(!r||r.q>36)return f(rad(d),4);if(r.p===0)return '0';const n=(r.p===1?'':r.p===-1?'-':r.p)+'π';return r.q===1?n:n+'/'+r.q}
+function parseRad(s){s=String(s).trim().toLowerCase().replace(/,/g,'.').replace(/π/g,'pi').replace(/[\s*]/g,'').replace(/−/g,'-');if(!s)return NaN;
+  let m=s.match(/^(-?\d*\.?\d*)pi(?:\/(\d*\.?\d+))?$/);if(m){const k=m[1]===''?1:m[1]==='-'?-1:parseFloat(m[1]),d=m[2]?parseFloat(m[2]):1;return k*Math.PI/d}
+  m=s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)pi$/);if(m)return parseFloat(m[1])/parseFloat(m[2])*Math.PI;
+  return /^-?\d*\.?\d+$/.test(s)?parseFloat(s):NaN}
+function mountCirc(el){
+  el.innerHTML=`<div class="two"><div class="sheet"><svg class="circ" viewBox="-155 -150 310 300" role="img" aria-label="Einheitskreis mit Winkel und Bogen"></svg></div><div>
+  <label class="rng" for="c-a"><span>Winkel ${V('α')}</span><output id="c-ao"></output></label><input type="range" id="c-a" min="0" max="360" step="1" value="60">
+  <div class="cro"></div>
+  <h3 style="margin-top:18px">Umrechner</h3>
+  <div class="conv"><label for="c-d">Gradmass</label><input type="text" id="c-d" inputmode="decimal" autocomplete="off" value="240"><label for="c-r">Bogenmass</label><input type="text" id="c-r" autocomplete="off" value="4π/3"></div>
+  <p class="small" style="margin-top:8px">Bogenmass auch als «3pi/4», «3π/4» oder Dezimalzahl.</p></div></div>`;
+  const sv=$('svg',el),ia=$('#c-a',el),R0=100,cd=$('#c-d',el),cr=$('#c-r',el);
+  const draw=()=>{const d=+ia.value,a=rad(d),P=[R0*Math.cos(a),-R0*Math.sin(a)],big=d>180?1:0;$('#c-ao',el).textContent=d+'°';
+    const one=[R0*Math.cos(1),-R0*Math.sin(1)],lb=[(R0+26)*Math.cos(a/2),-(R0+26)*Math.sin(a/2)];
+    let o=`<line class="ax" x1="-140" y1="0" x2="140" y2="0"/><line class="ax" x1="0" y1="-140" x2="0" y2="140"/><circle class="uc" r="${R0}"/>`;
+    if(d>=360)o+=`<circle class="bow" r="${R0}"/>`;else if(d>0)o+=`<path class="bow" d="M${R0} 0A${R0} ${R0} 0 ${big} 0 ${n1(P[0])} ${n1(P[1])}"/>`;
+    if(d>0&&d<360)o+=`<path class="cw" d="M0 0L24 0A24 24 0 ${big} 0 ${n1(24*Math.cos(a))} ${n1(-24*Math.sin(a))}Z"/>`;
+    o+=`<line class="rad" x1="0" y1="0" x2="${R0}" y2="0"/><line class="rad" x1="0" y1="0" x2="${n1(P[0])}" y2="${n1(P[1])}"/><circle class="r1" cx="${n1(one[0])}" cy="${n1(one[1])}" r="3.5"/><text class="r1t" x="${n1(one[0]*1.2)}" y="${n1(one[1]*1.2)}" text-anchor="middle" dominant-baseline="central">1 rad</text><circle class="pt" cx="${n1(P[0])}" cy="${n1(P[1])}" r="5.5"/><text x="${R0/2}" y="16" text-anchor="middle">1</text>`;
+    if(d>0)o+=`<text class="bt" x="${n1(lb[0])}" y="${n1(lb[1])}" text-anchor="middle" dominant-baseline="central">${f(a,3)}</text>`;
+    sv.innerHTML=o;
+    $('.cro',el).innerHTML=`<p class="eq">arc ${d}° = ${frac(d+'°','180°')} · π = ${piHTML(d)} ≈ <b>${f(a,3)}</b></p><p class="small">Der blaue Bogen ist ${f(a,3)} Radien lang${d===360?' – der ganze Umfang 2π':''}.</p>`};
+  ia.addEventListener('input',draw);
+  cd.addEventListener('input',()=>{const d=num(cd.value);if(!Number.isFinite(d)){cr.value='';return}cr.value=piTxt(d);if(d>=0&&d<=360&&Number.isInteger(d)){ia.value=d;draw()}});
+  cr.addEventListener('input',()=>{const r=parseRad(cr.value);if(!Number.isFinite(r)){cd.value='';return}const d=deg(r);cd.value=f(d,4);const rd=Math.round(d);if(Math.abs(d-rd)<1e-6&&rd>=0&&rd<=360){ia.value=rd;draw()}});
+  draw();
+}
+function flips(){
+  const T13=[30,45,90,180,240],T14=[15,60,135,225,270],L='abcde';
+  $('#t13').innerHTML=T13.map((d,i)=>`<button type="button" class="flip" aria-expanded="false"><span class="fl">${L[i]})</span><span>${d}°</span><span class="fa">= ${piHTML(d)}</span></button>`).join('');
+  $('#t14').innerHTML=T14.map((d,i)=>`<button type="button" class="flip" aria-expanded="false"><span class="fl">${L[i]})</span><span>${piHTML(d)}</span><span class="fa">= ${d}°</span></button>`).join('');
+  $$('#t13 .flip,#t14 .flip').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true')));
+}
+function k10init(){
+  $('#f-hoehe').innerHTML=tri({P:{A:[0,0],C:[2.2,0],B:[2.2,1.1]},W:300,H:180,right:'C',names:{A:'A',C:'F',B:'S'},sides:{B:{t:'Horizontale',cls:'sm'}},arcs:[{v:'A',t:'α',cls:'acc'}],label:'Höhenwinkel'});
+  $('#f-tiefe').innerHTML=tri({P:{A:[0,1.1],C:[0,0],B:[2.2,0]},W:300,H:180,right:'C',names:{A:'S',C:'F',B:'B'},bounds:[[2.5,1.1]],
+    extra:(m,Q)=>{const E=m([2.5,1.1]);return ln(Q.A,E,'dash')+arcMark(Q.A,E,Q.B,{t:'β',cls:'acc'})+`<text class="sm" x="${n1(E[0])}" y="${n1(E[1]-10)}" text-anchor="end">Horizontale</text>`},label:'Tiefenwinkel'});
+  $('#f-seh').innerHTML=tri({P:{A:[0,0],B:[2.3,.7],C:[.8,1.7]},W:300,H:180,names:{A:'S',B:'B',C:'A'},arcs:[{v:'A',t:'φ',cls:'acc'}],label:'Sehwinkel'});
+  const h=26*Math.tan(rad(42)),u=unit([-26,h]),sun=[u[0]*7,h+u[1]*7];
+  $('#f-tree').innerHTML=tri({P:{C:[0,0],B:[0,h],A:[26,0]},W:400,H:300,right:'C',bounds:[[sun[0]-3,sun[1]+3],[-6,0],[29,0]],
+    sides:{A:{t:`${TV('h')} = ?`,role:'gk',hl:true},B:{t:`${TV('s')} = 26 m`,role:'ak'},C:{t:'Sonnenstrahl',role:'hyp',cls:'sm'}},
+    arcs:[{v:'A',t:'42°',cls:'acc'}],
+    under:(m,Q,s)=>{const g1=m([-6,0]),g2=m([29,0]),Sp=m(sun),r=2.2*s;
+      const T=(a,b,w)=>`<polygon class="tree" points="${pts([m([-w,a]),m([w,a]),m([0,b])])}"/>`;
+      let rays='';for(let i=0;i<8;i++){const a=i*Math.PI/4,c=Math.cos(a),d=Math.sin(a);rays+=`<line class="ray" x1="${n1(Sp[0]+c*r*1.4)}" y1="${n1(Sp[1]+d*r*1.4)}" x2="${n1(Sp[0]+c*r*1.85)}" y2="${n1(Sp[1]+d*r*1.85)}"/>`}
+      return ln(g1,g2,'ground')+ln(Sp,Q.B,'dash')+`<rect class="trunk" x="${n1(m([-.8,0])[0])}" y="${n1(m([0,3])[1])}" width="${n1(1.6*s)}" height="${n1(3*s)}"/>`+T(2,h*.56,5)+T(h*.36,h*.82,4)+T(h*.62,h,2.8)+rays+`<circle class="sun" cx="${n1(Sp[0])}" cy="${n1(Sp[1])}" r="${n1(r)}"/>`},
+    label:'Tanne mit 26 Meter Schatten, Sonnenstrahlen unter 42 Grad'});
+}
+
+/* ===== Lösungswege ===== */
+function step(gv,th,Rl,kk,kv,wk,nm,gn,u=''){
+  const rk=Rl[kk],rw=Rl[wk],fn=fnFor(rk,rw),[nr,dr]=pairOf(fn);
+  const nOf=r=>V(r===rk?nm[kk]:nm[wk]),fv=Math[fn](rad(th)),top=rw===nr,val=top?kv*fv:kv/fv;
+  const W=V(nm[wk]),K=V(nm[kk]),G=V(gn),U=u?' '+u:'';
+  return{val,fn,html:`<ol class="steps"><li>Von ${G} aus ist ${W} die ${tag(rw)} und ${K} die ${tag(rk)}.</li><li>${RS[nr]} und ${RS[dr]} ⇒ ${FN[fn]}: ${fn}(${G}) = ${frac(nOf(nr),nOf(dr))}</li><li>Nach ${W} auflösen: ${W} = ${top?`${K} · ${fn}(${G})`:frac(K,`${fn}(${G})`)}</li><li>${W} = ${top?`${f(kv)}${U} · ${fn}(${f(th)}°)`:frac(f(kv)+U,`${fn}(${f(th)}°)`)} ≈ <b>${f(val)}${U}</b></li></ol>`};
+}
+function stepInv(gn,s1,s2){
+  const fn=fnFor(s1.r,s2.r),[nr,dr]=pairOf(fn),N=s1.r===nr?s1:s2,D=s1.r===dr?s1:s2,q=N.v/D.v,val=deg(Math['a'+fn](q)),G=V(gn);
+  return{val,fn,html:`<ol class="steps"><li>Von ${G} aus ist ${V(N.n)} die ${tag(N.r)} und ${V(D.n)} die ${tag(D.r)} ⇒ ${FN[fn]}.</li><li>${fn}(${G}) = ${frac(V(N.n),V(D.n))} = ${frac(f(N.v),f(D.v))} ≈ ${f(q,4)}</li><li>${G} = ${fn}⁻¹(${f(q,4)}) ≈ <b>${f(val)}°</b></li></ol>`};
+}
+
+/* ===== Aufgaben ===== */
+const TOP=[{k:'begriffe',n:'Seiten benennen'},{k:'exakt',n:'Exakte Werte'},{k:'seiten',n:'Seiten berechnen'},{k:'winkel',n:'Winkel berechnen'},{k:'zusammen',n:'Zusammenhänge'},{k:'steigung',n:'Steigung'},{k:'bogen',n:'Bogenmass'},{k:'text',n:'Textaufgaben'}];
+const TN=Object.fromEntries(TOP.map(t=>[t.k,t.n]));
+const mcQ=(topic,q,opts,ans,ex)=>{const o=shuf(opts.map((t,i)=>[t,i]));return{topic,kind:'mc',q,opts:o.map(x=>x[0]),ans:o.findIndex(x=>x[1]===ans),ex}};
+const numQ=(topic,q,ans,tol,unit,ex,dec)=>({topic,kind:'num',q,ans,tol,unit,ex,dec});
+const TF=[
+ ['sin(30°) = cos(60°)',true,'cos(90° − α) = sin(α), und 60° = 90° − 30°.','zusammen'],
+ ['sin(40°) = cos(50°)',true,'40° und 50° ergänzen sich zu 90° – die GK des einen Winkels ist die AK des anderen.','zusammen'],
+ ['sin(20°) = sin(70°)',false,'Richtig wäre sin(20°) = cos(70°).','zusammen'],
+ ['tan(α) = cos(α) : sin(α)',false,'Umgekehrt: tan(α) = sin(α) : cos(α).','zusammen'],
+ ['sin²(α) + cos²(α) = 1',true,'Trigonometrischer Pythagoras: (a/c)² + (b/c)² = (a² + b²)/c² = 1.','zusammen'],
+ ['sin(α) + cos(α) = 1',false,'Erst die Quadrate ergeben zusammen 1: sin²(α) + cos²(α) = 1.','zusammen'],
+ ['sin²(α) bedeutet sin(α²).',false,'sin²(α) = (sin(α))²: erst Sinus, dann quadrieren.','zusammen'],
+ ['cos(90° − α) = sin(α)',true,'Komplementwinkel: β = 90° − α und cos(β) = a/c = sin(α).','zusammen'],
+ ['Wird α grösser (zwischen 0° und 90°), wird cos(α) kleiner.',true,'Die Ankathete wird im Verhältnis zur Hypotenuse immer kürzer.','zusammen'],
+ ['sin⁻¹(x) bedeutet 1 : sin(x).',false,'sin⁻¹ ist die Umkehrfunktion (Arcussinus), nicht der Kehrwert.','winkel'],
+ ['Kennt man zwei Seiten, kann man mit sin⁻¹, cos⁻¹ oder tan⁻¹ einen Winkel berechnen.',true,'Genau dafür sind die Umkehrfunktionen da.','winkel'],
+ ['Die Hypotenuse liegt immer gegenüber dem rechten Winkel.',true,'Und sie ist immer die längste Seite.','begriffe'],
+ ['Die Gegenkathete von α ist die Ankathete von β.',true,'Gegen- und Ankathete hängen vom Standpunkt ab.','begriffe'],
+ ['Im rechtwinkligen Dreieck kann sin(α) grösser als 1 sein.',false,'Die Gegenkathete ist immer kürzer als die Hypotenuse, also ist GK : HYP kleiner als 1.','begriffe'],
+ ['tan(α) kann grösser als 1 sein.',true,'Ab 45° ist die Gegenkathete länger als die Ankathete, zum Beispiel tan(60°) = √3.','begriffe'],
+ ['Vergrössert man ein rechtwinkliges Dreieck, ändert sich sin(α).',false,'Die Seitenverhältnisse hängen nur vom Winkel ab, nicht von der Grösse.','begriffe'],
+ ['Mit zwei bekannten Winkeln (ohne Seite) lassen sich alle Seiten berechnen.',false,'Dann ist nur die Form bekannt, nicht die Grösse.','begriffe'],
+ ['tan(90°) = 1',false,'tan(90°) ist nicht definiert: Die Ankathete wäre 0.','exakt'],
+ ['sin(45°) = cos(45°)',true,'Beide sind √2/2 – im halben Quadrat sind die Katheten gleich lang.','exakt'],
+ ['Eine Steigung von 100 % entspricht 90°.',false,'100 % heisst h = d, also tan(α) = 1 und α = 45°.','steigung'],
+ ['Steigungsprozente beziehen sich auf die Strecke entlang der Strasse.',false,'Sie beziehen sich auf die horizontale Distanz: m = h : d.','steigung'],
+ ['Das Bogenmass von 180° ist π.',true,'arc 180° = 180°/180° · π = π.','bogen'],
+ ['1 rad ist ungefähr 57.3°.',true,'1 · 180°/π ≈ 57.3°.','bogen'],
+ ['90° hat das Bogenmass π/2.',true,'arc 90° = 90°/180° · π = π/2.','bogen'],
+ ['Der Tiefenwinkel wird zur Senkrechten gemessen.',false,'Wie der Höhenwinkel wird er zur Horizontalen gemessen.','text'],
+ ['Höhenwinkel von unten und Tiefenwinkel von oben zwischen denselben zwei Punkten sind gleich gross.',true,'Wechselwinkel an zwei parallelen Horizontalen.','text'],
+];
+const tfQ=t=>({topic:t[3],kind:'mc',q:`Wahr oder falsch?<span class="stmt">${t[0]}</span>`,opts:['Wahr','Falsch'],ans:t[1]?0:1,ex:t[2]});
+const tfT=t=>tfQ(pick(TF.filter(x=>x[3]===t)));
+const CON=[
+ ['lang','begriffe','Welche Seite ist im rechtwinkligen Dreieck immer die längste?',['Die Hypotenuse','Die Gegenkathete','Die Ankathete','Das hängt vom Winkel ab'],0,'Die Hypotenuse liegt dem grössten Winkel – dem rechten – gegenüber.'],
+ ['ohne1','begriffe','Du kennst eine Seite und einen spitzen Winkel. Was kannst du ohne Trigonometrie berechnen?',['Den dritten Winkel','Die Hypotenuse','Alle Seiten','Gar nichts'],0,'Mit der Winkelsumme: β = 90° − α.'],
+ ['ohne2','begriffe','Du kennst zwei Seiten. Was kannst du ohne Trigonometrie berechnen?',['Die dritte Seite','Beide spitzen Winkel','Nur einen spitzen Winkel','Gar nichts'],0,'Mit Pythagoras: a² + b² = c².'],
+ ['taste','winkel','Welche Taste brauchst du, um aus sin(α) = 0.5 den Winkel α zu bestimmen?',['sin⁻¹','1/x','sin','x²'],0,'sin⁻¹(0.5) = 30°: Die Umkehrfunktion macht aus dem Verhältnis wieder einen Winkel.'],
+ ['err','winkel','sin⁻¹(1.25) liefert «Math ERROR». Warum?',['1.25 ist grösser als 1 – die GK kann nicht länger sein als die HYP','Der Rechner ist im falschen Modus','sin⁻¹ gibt es nicht','Man muss 1 : sin(1.25) rechnen'],0,'Im rechtwinkligen Dreieck liegen Sinus- und Kosinuswerte zwischen 0 und 1. Vermutlich steht die Hypotenuse nicht im Nenner.'],
+ ['rad','bogen','Dein Taschenrechner zeigt sin(30) = −0.988. Was ist los?',['Er rechnet im Modus RAD statt DEG','Er ist kaputt','sin(30°) ist negativ','Du hast sin⁻¹ gedrückt'],0,'Im Modus RAD liest er 30 als Bogenmass. Für Grad: Modus DEG.'],
+ ['proz','steigung','Was bedeutet eine Steigung von 8 %?',['Auf 100 m horizontal geht es 8 m hinauf','Auf 100 m Strasse geht es 8 m hinauf','Der Steigungswinkel ist 8°','Auf 8 m horizontal geht es 100 m hinauf'],0,'Steigung = Höhenunterschied : Horizontalunterschied = 8 : 100.'],
+ ['tief','text','Ein Leuchtturmwärter sieht ein Boot unter einem Tiefenwinkel. Zwischen welchen Linien liegt dieser Winkel?',['Sichtlinie und Horizontale durch den Wärter','Sichtlinie und Turm','Turm und Wasseroberfläche','Sichtlinie und Senkrechte durch das Boot'],0,'Tiefenwinkel: zwischen der Sichtlinie nach unten und der Horizontalen durch den Beobachter.'],
+ ['seh','text','Was ist ein Sehwinkel?',['Der Winkel, unter dem man eine Strecke von einem Punkt aus sieht','Der Winkel zwischen Sichtlinie und Boden','Der Winkel zwischen zwei Horizontalen','Der rechte Winkel im Dreieck'],0,'Sehwinkel φ: der Winkel bei S zwischen den Sichtlinien zu A und B.'],
+];
+const conQ=c=>mcQ(c[1],c[2],c[3],c[4],c[5]);
+const conT=t=>conQ(pick(CON.filter(c=>c[1]===t)));
+const conId=id=>conQ(CON.find(c=>c[0]===id));
+
+const SETS=[{v:'ABC',s:'abc',g:'αβγ'},{v:'DEF',s:'def',g:'δεφ'},{v:'KLM',s:'klm',g:'κλμ'},{v:'RST',s:'rst',g:'ρστ'}];
+function labTri(){
+  const S0=pick(SETS),p=shuf([0,1,2]),al=RI(28,62),a=Math.sin(rad(al))*10,b=Math.cos(rad(al))*10;
+  const P=xform({C:[0,0],A:[b,0],B:[0,a]},pick(ROT)+RI(-8,8),Math.random()<.5);
+  const nm={C:S0.v[p[0]],A:S0.v[p[1]],B:S0.v[p[2]]},sn={C:S0.s[p[0]],A:S0.s[p[1]],B:S0.s[p[2]]},gn={C:S0.g[p[0]],A:S0.g[p[1]],B:S0.g[p[2]]};
+  return{P,nm,sn,gn,seg:k=>['A','B','C'].filter(x=>x!==k).map(x=>nm[x]).join('')};
+}
+function qTap(){
+  const T=labTri(),v=pick(['A','B']),role=pick(['gk','ak','hyp']),Rl=rolesAt(v),ans=Object.keys(Rl).find(k=>Rl[k]===role);
+  const base={P:T.P,right:'C',names:T.nm,W:340,H:260,arcs:[{v:'A',t:T.gn.A,cls:v==='A'?'acc':''},{v:'B',t:T.gn.B,cls:v==='B'?'acc':''}]};
+  return{topic:'begriffe',kind:'tap',ans,ansTxt:`Seite ${T.seg(ans)}`,q:`Tippe auf die <b>${RN[role]}</b> von ${V(T.gn[v])}.`,
+    fig:tri({...base,tap:true,aria:{A:'Seite '+T.seg('A'),B:'Seite '+T.seg('B'),C:'Seite '+T.seg('C')},label:'Dreieck zum Antippen'}),
+    exFig:tri({...base,sides:{A:{t:RS[Rl.A],role:Rl.A},B:{t:RS[Rl.B],role:Rl.B},C:{t:RS[Rl.C],role:Rl.C}}}),
+    ex:role==='hyp'?`Die Hypotenuse liegt dem rechten Winkel gegenüber – hier bei ${V(T.nm.C)}. Sie ist für beide spitzen Winkel dieselbe.`:role==='gk'?`Die Gegenkathete berührt ${V(T.gn[v])} nicht, sie liegt ihm gegenüber.`:`Die Ankathete liegt an ${V(T.gn[v])} an – und ist nicht die Hypotenuse.`};
+}
+function qRatio(){
+  const T=labTri(),v=pick(['A','B']),fn=pick(['sin','cos','tan']),Rl=rolesAt(v),key=r=>Object.keys(Rl).find(k=>Rl[k]===r),[nr,dr]=pairOf(fn);
+  const ok=[key(nr),key(dr)],all=[];for(const x of 'ABC')for(const y of 'ABC')if(x!==y)all.push([x,y]);
+  const opts=shuf([ok,...shuf(all.filter(p=>p[0]!==ok[0]||p[1]!==ok[1])).slice(0,3)]);
+  const lab=col=>Object.fromEntries(['A','B','C'].map(k=>[k,{t:TV(T.sn[k])+(col?' · '+RS[Rl[k]]:''),role:col?Rl[k]:''}]));
+  const base={P:T.P,right:'C',names:T.nm,W:340,H:260,arcs:[{v:'A',t:T.gn.A,cls:v==='A'?'acc':''},{v:'B',t:T.gn.B,cls:v==='B'?'acc':''}]};
+  return{topic:'begriffe',kind:'mc',q:`Welcher Bruch ist ${fn}(${V(T.gn[v])})?`,fig:tri({...base,sides:lab(false)}),exFig:tri({...base,sides:lab(true)}),
+    opts:opts.map(p=>frac(V(T.sn[p[0]]),V(T.sn[p[1]]))),ans:opts.indexOf(ok),
+    ex:`${fn} = ${RS[nr]} : ${RS[dr]}. Von ${V(T.gn[v])} aus ist ${V(T.sn[ok[0]])} die ${RN[nr]} und ${V(T.sn[ok[1]])} die ${RN[dr]}.`};
+}
+const EXV={sin:{0:'0',30:'1/2',45:'r2/2',60:'r3/2',90:'1'},cos:{0:'1',30:'r3/2',45:'r2/2',60:'1/2',90:'0'},tan:{0:'0',30:'r3/3',45:'1',60:'r3',90:'nd'}};
+const VH={'0':'0','1':'1','1/2':frac('1','2'),'r2/2':frac('√2','2'),'r3/2':frac('√3','2'),'r3/3':frac('√3','3'),'r3':'√3','nd':'nicht definiert'};
+function qExact(){
+  const fn=pick(['sin','cos','tan']),a=pick([0,30,45,60,90,30,45,60,30,60]),c=EXV[fn][a];
+  const o=shuf([c,...shuf(Object.keys(VH).filter(x=>x!==c&&(x!=='nd'||fn==='tan'))).slice(0,3)]);
+  const tips={0:'Bei 0° schrumpft die Gegenkathete auf 0, die Ankathete wird so lang wie die Hypotenuse.',30:'Halbes gleichseitiges Dreieck, von 30° aus: GK = 1, AK = √3, HYP = 2.',45:'Halbes Quadrat: beide Katheten 1, Hypotenuse √2.',60:'Halbes gleichseitiges Dreieck, von 60° aus: GK = √3, AK = 1, HYP = 2.',90:'Bei 90° wird die Gegenkathete so lang wie die Hypotenuse, die Ankathete schrumpft auf 0.'};
+  return{topic:'exakt',kind:'mc',q:`Welchen exakten Wert hat ${fn}(${a}°)?`,opts:o.map(x=>VH[x]),ans:o.indexOf(c),ex:`${tips[a]}${fn==='tan'&&a===90?' Durch 0 teilen geht nicht – darum nicht definiert.':''} Merkhilfe: sin läuft √0/2, √1/2, √2/2, √3/2, √4/2 – cos dieselbe Reihe rückwärts.`};
+}
+function qSide(){
+  const al=RI(15,75),gv=pick(['A','B']),th=gv==='A'?al:90-al,kk=pick(['A','B','C']),L=RI(30,200)/10,sn=Math.sin(rad(al)),cs=Math.cos(rad(al));
+  let a,b,c;if(kk==='C'){c=L;a=c*sn;b=c*cs}else if(kk==='A'){a=L;c=a/sn;b=c*cs}else{b=L;c=b/cs;a=c*sn}
+  const wk=pick(['A','B','C'].filter(x=>x!==kk)),u=pick(['cm','m']),nm={A:'a',B:'b',C:'c'},gn=gv==='A'?'α':'β',Rl=rolesAt(gv);
+  const P=xform({C:[0,0],A:[b,0],B:[0,a]},pick(ROT),Math.random()<.5),st=step(gv,th,Rl,kk,L,wk,nm,gn,u);
+  const sd=col=>Object.fromEntries(['A','B','C'].map(k=>[k,{t:k===kk?`${TV(nm[k])} = ${f(L,1)} ${u}`:k===wk?`${TV(nm[k])} = ?`:TV(nm[k]),hl:k===wk,role:col?Rl[k]:''}]));
+  const base={P,right:'C',names:{A:'A',B:'B',C:'C'},W:360,H:260,arcs:[{v:gv,t:th+'°',cls:'acc'}]};
+  return{topic:'seiten',kind:'num',q:`Gegeben: ${V(nm[kk])} = ${f(L,1)} ${u} und ${V(gn)} = ${th}°. Berechne ${V(nm[wk])}.`,fig:tri({...base,sides:sd(false)}),exFig:tri({...base,sides:sd(true)}),ans:st.val,tol:Math.max(.051,st.val*.005),unit:u,ex:st.html};
+}
+function qAngle(){
+  const al=10+Math.random()*70,c0=RI(40,200)/10,val={A:+f(c0*Math.sin(rad(al)),1),B:+f(c0*Math.cos(rad(al)),1),C:c0};
+  if(!(val.A>0&&val.B>0&&val.A<val.C&&val.B<val.C))return qAngle();
+  const[k1,k2]=pick([['A','C'],['B','C'],['A','B']]),wv=pick(['A','B']),Rl=rolesAt(wv),nm={A:'a',B:'b',C:'c'},gn=wv==='A'?'α':'β';
+  const st=stepInv(gn,{r:Rl[k1],v:val[k1],n:nm[k1]},{r:Rl[k2],v:val[k2],n:nm[k2]});
+  const P=xform({C:[0,0],A:[val.B,0],B:[0,val.A]},pick(ROT),Math.random()<.5);
+  const sd=col=>Object.fromEntries(['A','B','C'].map(k=>[k,{t:k===k1||k===k2?`${TV(nm[k])} = ${f(val[k],1)}`:TV(nm[k]),role:col?Rl[k]:''}]));
+  const base={P,right:'C',names:{A:'A',B:'B',C:'C'},W:360,H:260,arcs:[{v:wv,t:gn+' = ?',cls:'acc'},{v:wv==='A'?'B':'A'}]};
+  return{topic:'winkel',kind:'num',q:`Gegeben: ${V(nm[k1])} = ${f(val[k1],1)} und ${V(nm[k2])} = ${f(val[k2],1)}, rechter Winkel bei ${V('C')}. Berechne ${V(gn)}.`,fig:tri({...base,sides:sd(false)}),exFig:tri({...base,sides:sd(true)}),ans:st.val,tol:.051,unit:'°',ex:st.html};
+}
+function qCompl(){const x=RI(5,85),fn=pick(['sin','cos']),g=fn==='sin'?'cos':'sin';
+  return numQ('zusammen',`Ergänze: ${fn}(${x}°) = ${g}(<b>?</b>)`,90-x,.01,'°',`${fn}(${x}°) = ${g}(90° − ${x}°) = ${g}(${90-x}°). Die beiden Winkel ergänzen sich zu 90°.`)}
+function qPyth(){const s=RI(10,95)/100,c=Math.sqrt(1-s*s);
+  return numQ('zusammen',`${V('α')} ist spitz und sin(${V('α')}) = ${f(s)}. Berechne cos(${V('α')}) auf 3 Nachkommastellen.`,c,.0016,'',`sin²(${V('α')}) + cos²(${V('α')}) = 1 ⇒ cos(${V('α')}) = √(1 − ${f(s)}²) = √${f(1-s*s,4)} ≈ ${f(c,3)}`,3)}
+function qTanSC(){const al=RI(10,80),S1=f(Math.sin(rad(al)),3),C1=f(Math.cos(rad(al)),3),t=+S1/+C1;
+  return numQ('zusammen',`sin(${V('α')}) = ${S1} und cos(${V('α')}) = ${C1}. Berechne tan(${V('α')}) auf 3 Nachkommastellen.`,t,.0016,'',`tan(${V('α')}) = ${frac(`sin(${V('α')})`,`cos(${V('α')})`)} = ${frac(S1,C1)} ≈ ${f(t,3)}`,3)}
+function qSlope(k=RI(0,3)){
+  if(k===0){const p=pick([4,5,6,8,10,12,15,18,20,25,30,40,50,75,100]),a=deg(Math.atan(p/100));return numQ('steigung',`Ein Strassenschild zeigt ${p} % Steigung. Wie gross ist der Steigungswinkel?`,a,.051,'°',`tan(${V('α')}) = ${f(p/100)} ⇒ ${V('α')} = tan⁻¹(${f(p/100)}) ≈ ${f(a)}°`)}
+  if(k===1){const a=RI(2,40),p=Math.tan(rad(a))*100;return numQ('steigung',`Eine Rampe hat einen Steigungswinkel von ${a}°. Wie viel Prozent Steigung sind das?`,p,.051,'%',`${V('m')} = tan(${a}°) ≈ ${f(p/100,4)} = ${f(p)} %`)}
+  if(k===2){const p=pick([3,4,5,6,7,8,9,12]),d=RI(3,24)*50,h=p*d/100;return numQ('steigung',`Eine Strasse steigt mit ${p} %. Wie viele Meter Höhenunterschied sind das auf ${d} m Horizontaldistanz?`,h,.051,'m',`${V('h')} = ${V('m')} · ${V('d')} = ${f(p/100)} · ${d} m = ${f(h)} m – dafür braucht es gar keinen Winkel.`)}
+  const h=RI(10,90),d=RI(4,20)*50,p=h/d*100;return numQ('steigung',`Auf ${d} m Horizontaldistanz steigt ein Weg um ${h} m. Wie viel Prozent Steigung hat er?`,p,.051,'%',`${V('m')} = ${frac(V('h'),V('d'))} = ${frac(h,d)} ≈ ${f(p/100,4)} = ${f(p)} %`);
+}
+const DEGS=[15,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360];
+function qRad(k=RI(0,2)){
+  if(k===0){const d=pick(DEGS),o=shuf([d,...shuf(DEGS.filter(x=>x!==d)).slice(0,3)]);return{topic:'bogen',kind:'mc',q:`Wie viel ist ${d}° im Bogenmass?`,opts:o.map(piHTML),ans:o.indexOf(d),ex:`arc ${d}° = ${frac(d+'°','180°')} · π = ${piHTML(d)}`}}
+  if(k===1){const d=pick(DEGS);return numQ('bogen',`Rechne ins Gradmass um: ${piHTML(d)}`,d,.051,'°',`${V('α')} = ${frac(piTxt(d),'π')} · 180° = ${d}°`)}
+  const x=pick([.5,1,1.5,2,2.5,3,4,5]),d=x*180/Math.PI;return numQ('bogen',`Ein Winkel hat das Bogenmass ${x}. Wie gross ist er in Grad?`,d,.051,'°',`${V('α')} = ${frac(x,'π')} · 180° ≈ ${f(d)}°`);
+}
+/* Textaufgaben: Skizze mit Winkel unten links, rechter Winkel unten rechts */
+function sketch(o){
+  const th=Math.max(20,Math.min(65,o.th)),h=10*Math.tan(rad(th)),P={A:[0,0],C:[10,0],B:[10,h]};
+  const sd=(t,r,w)=>({t:t||'',role:o.col?r:'',hl:o.want===w});
+  return tri({P,W:360,H:240,right:'C',bounds:o.dep?[[0,h]]:null,sides:{A:sd(o.v,'gk','v'),B:sd(o.h,'ak','h'),C:sd(o.s,'hyp','s')},
+    arcs:o.dep?[]:[{v:'A',t:o.at,cls:'acc'}],
+    extra:o.dep?(m,Q)=>{const E=m([0,h]);return ln(Q.B,E,'dash')+arcMark(Q.B,E,Q.A,{t:o.at,cls:'acc'})}:null,label:'Skizze zur Textaufgabe, nicht massstäblich'});
+}
+function W(o){return{topic:'text',kind:'num',q:o.q,fig:sketch({...o,col:false}),exFig:sketch({...o,col:true}),ans:o.val,tol:o.tol??Math.max(.051,Math.abs(o.val)*.005),unit:o.unit,ex:o.ex}}
+const NT=(v,h,s)=>({A:v,B:h,C:s}),RA=rolesAt('A');
+const WT=[
+ ()=>{const L=RI(35,80)/10,th=RI(60,80),st=step('A',th,RA,'C',L,'A',NT('h','d','L'),'α','m');
+  return W({q:`Eine ${f(L,1)} m lange Leiter lehnt an einer Hauswand und bildet mit dem Boden einen Winkel von ${th}°. Wie hoch reicht die Leiter an der Wand hinauf?`,th,v:`Wand ${TV('h')} = ?`,s:`Leiter ${TV('L')} = ${f(L,1)} m`,want:'v',at:`${th}°`,unit:'m',val:st.val,ex:st.html})},
+ ()=>{const L=RI(35,80)/10,th=RI(60,80),st=step('A',th,RA,'C',L,'B',NT('h','d','L'),'α','m');
+  return W({q:`Eine ${f(L,1)} m lange Leiter lehnt an einer Hauswand und bildet mit dem Boden einen Winkel von ${th}°. Wie weit steht der Fuss der Leiter von der Wand entfernt?`,th,h:`${TV('d')} = ?`,s:`Leiter ${TV('L')} = ${f(L,1)} m`,want:'h',at:`${th}°`,unit:'m',val:st.val,ex:st.html})},
+ ()=>{const s=RI(8,40),th=RI(25,65),st=step('A',th,RA,'B',s,'A',NT('h','s','L'),'α','m');
+  return W({q:`Ein Baum wirft einen ${s} m langen Schatten. Die Sonnenstrahlen fallen unter einem Winkel von ${th}° ein. Wie hoch ist der Baum?`,th,v:`Baum ${TV('h')} = ?`,h:`Schatten ${TV('s')} = ${s} m`,s:'Sonnenstrahl',want:'v',at:`${th}°`,unit:'m',val:st.val,ex:st.html})},
+ ()=>{const h=RI(6,30),s=RI(5,40),st=stepInv('α',{r:'gk',v:h,n:'h'},{r:'ak',v:s,n:'s'});
+  return W({q:`Ein ${h} m hoher Mast wirft einen ${s} m langen Schatten. Unter welchem Winkel fallen die Sonnenstrahlen ein?`,th:st.val,v:`Mast ${TV('h')} = ${h} m`,h:`Schatten ${TV('s')} = ${s} m`,s:'Sonnenstrahl',want:'a',at:'α = ?',unit:'°',val:st.val,ex:st.html})},
+ ()=>{const d=RI(8,50)*5,th=RI(8,40),st=step('A',th,RA,'B',d,'A',NT('h','d','s'),'α','m');
+  return W({q:`Du stehst ${d} m vom Fuss eines Turms entfernt und siehst die Turmspitze unter einem Höhenwinkel von ${th}°. Wie hoch ist der Turm? (Augenhöhe vernachlässigen)`,th,v:`Turm ${TV('h')} = ?`,h:`${TV('d')} = ${d} m`,s:'Sichtlinie',want:'v',at:`${th}°`,unit:'m',val:st.val,ex:st.html})},
+ ()=>{const h=RI(20,60),th=RI(3,20),st=step('A',th,RA,'A',h,'B',NT('h','d','s'),'α','m');
+  return W({q:`Von der Spitze eines ${h} m hohen Leuchtturms siehst du ein Boot unter einem Tiefenwinkel von ${th}°. Wie weit ist das Boot vom Fuss des Turms entfernt?`,th,v:`Turm ${TV('h')} = ${h} m`,h:`${TV('d')} = ?`,s:'Sichtlinie',want:'h',dep:true,at:`${th}°`,unit:'m',val:st.val,ex:`<p>Tiefenwinkel oben = Winkel unten beim Boot (Wechselwinkel), also ${V('α')} = ${th}°.</p>${st.html}`})},
+ ()=>{const L=RI(30,120),th=RI(25,65),st=step('A',th,RA,'C',L,'A',NT('h','d','L'),'α','m');
+  return W({q:`Eine Drachenschnur ist ${L} m lang, straff gespannt und bildet mit dem Boden einen Winkel von ${th}°. Wie hoch fliegt der Drachen? (Hand am Boden)`,th,v:`${TV('h')} = ?`,s:`Schnur ${TV('L')} = ${L} m`,want:'v',at:`${th}°`,unit:'m',val:st.val,ex:st.html})},
+ ()=>{const h=RI(12,60)*2,d=h/6;
+  return W({q:`Eine Rollstuhlrampe muss ${h} cm Höhe überwinden und darf höchstens 6 % Steigung haben. Wie lang muss sie horizontal mindestens sein (in m)?`,th:3.43,v:`${TV('h')} = ${h} cm`,h:`${TV('d')} = ?`,s:'Rampe',want:'h',at:'6 %',unit:'m',val:d,ex:`<p>6 % heisst ${frac(V('h'),V('d'))} = 0.06 – dafür braucht es keinen Winkel:</p><p class="eq">${V('d')} = ${frac(V('h'),'0.06')} = ${frac(h+' cm','0.06')} = ${f(h/0.06)} cm = <b>${f(d)} m</b></p>`})},
+ ()=>{const L=RI(8,25)*100,H=RI(15,Math.min(70,Math.floor(L*.06)))*10,st=stepInv('α',{r:'gk',v:H,n:'h'},{r:'hyp',v:L,n:'L'});
+  return W({q:`Eine Standseilbahn überwindet auf ${L} m Fahrstrecke ${H} m Höhenunterschied. Wie gross ist ihr mittlerer Steigungswinkel?`,th:st.val,v:`${TV('h')} = ${H} m`,s:`Fahrstrecke ${TV('L')} = ${L} m`,want:'a',at:'α = ?',unit:'°',val:st.val,ex:st.html})},
+ ()=>{const p=pick([6,8,10,12,15]),L=RI(15,60)/10,a=deg(Math.atan(p/100)),st=step('A',a,RA,'C',L*1000,'A',NT('h','d','L'),'α','m');
+  return W({q:`Eine Strasse hat ${p} % Steigung. Wie viele Höhenmeter überwindest du auf ${f(L,1)} km Strassenlänge?`,th:a,v:`${TV('h')} = ?`,s:`Strasse ${TV('L')} = ${f(L,1)} km`,want:'v',at:`${p} %`,unit:'m',val:st.val,tol:Math.max(.6,st.val*.005),ex:`<p>Zuerst der Winkel: tan(${V('α')}) = ${f(p/100)} ⇒ ${V('α')} ≈ ${f(a)}°. Die ${f(L,1)} km sind die Strecke entlang der Strasse, also die Hypotenuse: ${V('L')} = ${f(L*1000)} m.</p>${st.html}`})},
+ ()=>{const th=RI(8,20),L=RI(20,120)/10,st=step('A',th,RA,'C',L,'A',NT('h','d','L'),'α','km');
+  return W({q:`Ein Flugzeug steigt nach dem Start unter einem Winkel von ${th}°. Welche Höhe hat es nach ${f(L,1)} km Flugstrecke erreicht (in km)?`,th,v:`${TV('h')} = ?`,s:`Flugstrecke ${TV('L')} = ${f(L,1)} km`,want:'v',at:`${th}°`,unit:'km',val:st.val,ex:st.html})},
+ ()=>{const L=RI(30,60)/10,H=RI(10,Math.floor(L*7))/10,st=stepInv('α',{r:'gk',v:H,n:'h'},{r:'hyp',v:L,n:'L'});
+  return W({q:`Eine Rutschbahn ist ${f(L,1)} m lang und überwindet ${f(H,1)} m Höhe. Unter welchem Winkel ist sie geneigt?`,th:st.val,v:`${TV('h')} = ${f(H,1)} m`,s:`Rutsche ${TV('L')} = ${f(L,1)} m`,want:'a',at:'α = ?',unit:'°',val:st.val,ex:st.html})},
+];
+function qWord(){return pick(WT)()}
+const GEN={
+ begriffe:[qTap,qTap,qRatio,qRatio,()=>conT('begriffe'),()=>tfT('begriffe')],
+ exakt:[qExact,qExact,qExact,()=>tfT('exakt')],
+ seiten:[qSide],
+ winkel:[qAngle,qAngle,qAngle,()=>conT('winkel'),()=>tfT('winkel')],
+ zusammen:[()=>tfT('zusammen'),()=>tfT('zusammen'),qCompl,qPyth,qTanSC],
+ steigung:[()=>qSlope(),()=>qSlope(),()=>qSlope(),()=>conT('steigung'),()=>tfT('steigung')],
+ bogen:[()=>qRad(),()=>qRad(),()=>qRad(),()=>conT('bogen'),()=>tfT('bogen')],
+ text:[qWord,qWord,qWord,qWord,()=>conT('text'),()=>tfT('text')],
+};
+const TRIP=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25],[20,21,29]];
+const CHK={
+ k1:[()=>{const a=RI(20,70);return numQ('begriffe',`In einem rechtwinkligen Dreieck ist ${V('α')} = ${a}°. Wie gross ist ${V('β')}?`,90-a,.01,'°',`Winkelsumme: ${V('β')} = 180° − 90° − ${a}° = ${90-a}°`)},
+     ()=>{const[a,b,c]=pick(TRIP);return numQ('begriffe',`Die Katheten sind ${V('a')} = ${a} cm und ${V('b')} = ${b} cm lang. Wie lang ist die Hypotenuse ${V('c')}?`,c,.01,'cm',`Pythagoras: ${V('c')} = √(${a}² + ${b}²) = √${a*a+b*b} = ${c} cm`)},
+     ()=>mcQ('begriffe',`Du kennst nur ${V('α')} = 30° und ${V('β')} = 60°. Ist das Dreieck damit festgelegt?`,['Nein – nur die Form, nicht die Grösse','Ja, eindeutig','Ja, weil die Hypotenuse die längste Seite ist'],0,'Mit zwei Winkeln gibt es unendlich viele ähnliche Dreiecke. Es braucht mindestens eine Seite.')],
+ k2:[()=>mcQ('begriffe','Ein rechtwinkliges Dreieck wird mit dem Faktor 3 vergrössert. Was passiert mit dem Verhältnis GK : HYP?',['Es bleibt gleich','Es wird 3-mal so gross','Es wird 9-mal so gross','Es wird 3-mal kleiner'],0,'Zähler und Nenner werden beide mit 3 multipliziert – der Faktor kürzt sich weg.'),
+     ()=>{const r=pick([.32,.51,.75,1.2]),x=RI(10,60);return numQ('begriffe',`Zwei rechtwinklige Dreiecke haben denselben Winkel ${V('α')}. Im kleinen ist senkrecht : waagrecht = ${r}. Im grossen ist die waagrechte Kathete ${x} cm lang. Wie lang ist dort die senkrechte?`,r*x,.051,'cm',`Gleicher Winkel ⇒ gleiches Verhältnis: senkrecht = ${r} · ${x} cm = ${f(r*x)} cm`)},
+     ()=>tfQ(TF.find(t=>t[0].startsWith('Vergrössert')))],
+ k3:[qTap,qTap,qTap],
+ k4:[qRatio,qSide,()=>mcQ('begriffe',`Welche Formel stimmt für tan(${V('α')}), wenn der rechte Winkel bei ${V('C')} liegt?`,[frac(V('a'),V('b')),frac(V('b'),V('a')),frac(V('a'),V('c')),frac(V('b'),V('c'))],0,`tan = GK : AK. Von ${V('α')} aus ist ${V('a')} die GK und ${V('b')} die AK.`)],
+ k5:[qExact,qExact,qExact],
+ k6:[qPyth,qCompl,()=>mcQ('zusammen','Welche Formel stimmt?',[`tan(${V('α')}) = ${frac(`sin(${V('α')})`,`cos(${V('α')})`)}`,`tan(${V('α')}) = ${frac(`cos(${V('α')})`,`sin(${V('α')})`)}`,`tan(${V('α')}) = sin(${V('α')}) · cos(${V('α')})`,`tan(${V('α')}) = 1 − cos(${V('α')})`],0,'Zähler und Nenner von a : b durch c teilen: tan = sin : cos.')],
+ k7:[qAngle,()=>{const g=RI(2,9);return numQ('winkel',`Gegenkathete und Ankathete von ${V('α')} sind beide ${g} cm lang. Wie gross ist ${V('α')}?`,45,.051,'°',`tan(${V('α')}) = ${g} : ${g} = 1 ⇒ ${V('α')} = tan⁻¹(1) = 45°`)},()=>conId('err')],
+ k8:[()=>qSlope(0),()=>qSlope(1),()=>tfQ(TF.find(t=>t[0].startsWith('Eine Steigung')))],
+ k9:[()=>qRad(0),()=>qRad(1),()=>qRad(2)],
+ k10:[qWord,qWord,()=>conId('tief')],
+};
+
+/* ===== Fragen darstellen ===== */
+let qid=0;
+function ansText(q){if(q.kind==='mc')return q.opts[q.ans];if(q.kind==='num')return f(q.ans,q.dec??2)+(q.unit?(q.unit==='°'||q.unit==='%'?'':' ')+q.unit:'');return q.ansTxt||''}
+function renderQ(box,q,done){
+  const id='q'+(++qid);box.className='qbox';
+  box.innerHTML=`<p class="qt">${TN[q.topic]||''}</p><div class="qq">${q.q}</div>${q.fig?`<div class="qfig">${q.fig}</div>`:''}<div class="qa"></div><div class="qfb" aria-live="polite"></div>`;
+  const qa=$('.qa',box),fb=$('.qfb',box);let over=false;
+  const fin=ok=>{if(over)return;over=true;box.classList.add(ok?'ok':'bad');
+    if(q.exFig){const fg=$('.qfig',box);if(fg)fg.innerHTML=q.exFig}
+    fb.innerHTML=`<p class="verdict">${ok?pick(['Richtig!','Genau!','Sauber!','Stimmt!']):`Nicht ganz. Richtig ist: <b>${ansText(q)}</b>`}</p>${q.ex?`<div class="ex">${q.ex}</div>`:''}`;
+    done(ok)};
+  if(q.kind==='mc'){
+    qa.innerHTML=`<div class="opts">${q.opts.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+    $$('.opt',qa).forEach(b=>b.onclick=()=>{if(over)return;const i=+b.dataset.i;$$('.opt',qa).forEach(x=>{x.disabled=true;if(+x.dataset.i===q.ans)x.classList.add('right')});if(i!==q.ans)b.classList.add('wrong');fin(i===q.ans)});
+  }else if(q.kind==='num'){
+    qa.innerHTML=`<form class="numf" novalidate><label class="vh" for="${id}">Deine Antwort</label><input type="text" id="${id}" inputmode="decimal" autocomplete="off" placeholder="Antwort"><span class="unit">${q.unit||''}</span><button class="btn" type="submit">Prüfen</button></form><p class="small" style="margin-top:6px">${q.dec===3?'Auf 3 Nachkommastellen.':'Auf 2 Nachkommastellen genau – Komma oder Punkt geht beides.'}</p>`;
+    const fm=$('form',qa),inp=$('input',qa);
+    fm.addEventListener('submit',e=>{e.preventDefault();if(over)return;const v=num(inp.value);
+      if(!Number.isFinite(v)){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.focus();return}
+      const ok=Math.abs(v-q.ans)<=(q.tol??.051);inp.disabled=true;$('button',fm).disabled=true;inp.classList.add(ok?'good':'badv');fin(ok)});
+    if(fine())inp.focus({preventScroll:true});
+  }else{
+    qa.innerHTML='<p class="small">Tippe direkt auf die Seite im Dreieck.</p>';
+    $$('.qfig .side',box).forEach(g=>{const go=()=>{if(!over)fin(g.dataset.k===q.ans)};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  }
+}
+
+/* ===== XP und Level ===== */
+const LV=[[0,'Dreiecks-Neuling'],[100,'Katheten-Kenner'],[250,'Hypotenusen-Held'],[450,'Sinus-Spezialist'],[700,'Kosinus-Kapitän'],[1000,'Tangens-Titan'],[1400,'Trigo-Legende']];
+function lvl(x){let i=0;while(i+1<LV.length&&x>=LV[i+1][0])i++;return{i,name:LV[i][1],from:LV[i][0],to:LV[i+1]?LV[i+1][0]:null}}
+let tT=0;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),1900)}
+function levelCheck(b){const L=lvl(S.xp);if(L.i>b){toast(`Level-up: ${L.name}!`);confetti(160);return true}return false}
+function award(t,ok){
+  const s=S.st[t]||(S.st[t]={c:0,n:0}),b=lvl(S.xp).i;s.n++;
+  if(ok){s.c++;S.streak++;S.best=Math.max(S.best,S.streak);const g=10+2*Math.min(S.streak-1,10);S.xp+=g;
+    if(!levelCheck(b)){toast(`+${g} XP${S.streak>1?` · Serie ${S.streak}`:''}`);if(S.streak%5===0)confetti(90)}}
+  else S.streak=0;
+  save();hud();
+}
+function gain(n){const b=lvl(S.xp).i;S.xp+=n;if(!levelCheck(b))toast(`+${n} XP`);save();hud()}
+function hud(){
+  const L=lvl(S.xp);$('#xpPill').textContent=`${S.xp} XP`;$('#lvlName').textContent=L.name;
+  $('#lvlBar').style.width=(L.to?(S.xp-L.from)/(L.to-L.from)*100:100).toFixed(1)+'%';
+  $('#lvlTxt').textContent=L.to?`${S.xp} von ${L.to} XP bis «${LV[L.i+1][1]}»`:`${S.xp} XP – höchstes Level erreicht`;
+  $('#stStreak').textContent=S.streak;$('#stBest').textContent=S.best;
+  const tot=Object.values(S.st).reduce((a,s)=>[a[0]+s.c,a[1]+s.n],[0,0]);$('#stAcc').textContent=tot[1]?Math.round(tot[0]/tot[1]*100)+' %':'–';
+  $('#topicStats').innerHTML=TOP.map(t=>{const s=S.st[t.k]||{c:0,n:0},p=s.n?s.c/s.n*100:0;return `<div class="ts"><span>${t.n}</span><span class="tsn">${s.n?`${s.c} / ${s.n}`:'–'}</span><span class="tsb"><i style="width:${p.toFixed(0)}%"></i></span></div>`}).join('');
+}
+function confetti(n=120){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=$('#fx'),cx=cv.getContext('2d');if(!cx)return;const dpr=Math.min(2,devicePixelRatio||1),Wd=innerWidth,Ht=innerHeight;
+  cv.width=Wd*dpr;cv.height=Ht*dpr;cv.hidden=false;cx.setTransform(dpr,0,0,dpr,0,0);
+  const pr=document.createElement('i');document.body.append(pr);
+  const cols=['--gk','--ak','--hyp','--band','--ok'].map(v=>{pr.style.color=`var(${v})`;return getComputedStyle(pr).color});pr.remove();
+  const P=Array.from({length:n},()=>({x:Wd/2+(Math.random()-.5)*Wd*.3,y:Ht*.4,vx:(Math.random()-.5)*13,vy:-6-Math.random()*10,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,w:6+Math.random()*6,h:4+Math.random()*4,c:pick(cols)}));
+  const t0=performance.now();
+  const tick=t=>{cx.clearRect(0,0,Wd,Ht);for(const p of P){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+    if(t-t0<1900)requestAnimationFrame(tick);else{cx.clearRect(0,0,Wd,Ht);cv.hidden=true}};
+  requestAnimationFrame(tick);
+}
+
+/* ===== Kurz-Check pro Kapitel ===== */
+function mountCheck(box){
+  const k=box.dataset.ch,list=CHK[k];let i=0,ok=0,qs=[];
+  const next=CH[CH.indexOf(k)+1];
+  const run=()=>{qs=list.map(g=>g());i=0;ok=0;show()};
+  const show=()=>{
+    if(i>=qs.length){const pass=ok>=qs.length-1;if(pass){S.done[k]=true;save();refreshProgress()}
+      box.innerHTML=`<div class="chres"><p class="big">${ok} von ${qs.length} richtig</p><p>${ok===qs.length?'Stark! Kapitel erledigt.':pass?'Gut! Kapitel erledigt – lies die Erklärung zur verpassten Frage nochmals.':S.done[k]?'Diesmal harzte es – lies die Theorie oben nochmals und probier neue Fragen.':`Noch nicht ganz. Lies die Theorie oben nochmals und probier neue Fragen – ab ${qs.length-1} von ${qs.length} gilt das Kapitel als erledigt.`}</p><div class="row"><button type="button" class="btn ${pass?'ghost':''}" data-a="again">Neue Fragen</button><a class="btn ${pass?'':'ghost'}" href="${next?'#'+next:'#training'}">${next?'Nächstes Kapitel':'Ab ins Training'}</a></div></div>`;
+      $('[data-a=again]',box).onclick=run;return}
+    box.innerHTML=`<p class="cprog">Frage ${i+1} von ${qs.length}</p><div class="qbox"></div><div class="row"><button type="button" class="btn" data-a="next" hidden>${i+1<qs.length?'Nächste Frage':'Auswerten'}</button></div>`;
+    const nb=$('[data-a=next]',box);
+    renderQ($('.qbox',box),qs[i],good=>{if(good){ok++;gain(10)}nb.hidden=false;if(fine())nb.focus({preventScroll:true})});
+    nb.onclick=()=>{i++;show();box.scrollIntoView({block:'nearest'})};
+  };
+  run();
+}
+
+/* ===== Training ===== */
+const TR={mode:'free',q:null,E:null};
+let lastQ='';
+function genTopic(t){let q,n=0;do{q=pick(GEN[t])();n++}while(q.q===lastQ&&n<6);lastQ=q.q;return q}
+function nextFree(){const q=genTopic(pick(S.topics)),nb=$('#qNext');TR.q=q;nb.textContent='Überspringen';
+  renderQ($('#qbox'),q,ok=>{award(q.topic,ok);nb.textContent='Nächste Aufgabe';if(fine())nb.focus({preventScroll:true})})}
+const EXAM=[qTap,qRatio,qExact,qSide,qSide,qAngle,qAngle,()=>pick([qPyth,qCompl,()=>tfT('zusammen')])(),()=>pick([()=>qSlope(),()=>qRad()])(),qWord];
+function dots(){const E=TR.E;$('#exProg').innerHTML=`<span>Aufgabe ${Math.min(E.i+1,E.qs.length)} von ${E.qs.length}</span><span class="dots" aria-hidden="true">${E.qs.map((_,j)=>`<i class="${j<E.res.length?(E.res[j]?'y':'n'):j===E.i?'c':''}"></i>`).join('')}</span>`}
+function startExam(){TR.E={qs:EXAM.map(g=>g()),i:0,res:[],done:false};showExam()}
+function showExam(){const E=TR.E,q=E.qs[E.i],nb=$('#qNext');dots();nb.hidden=true;
+  renderQ($('#qbox'),q,ok=>{E.res.push(ok);award(q.topic,ok);dots();nb.hidden=false;nb.textContent=E.i+1<E.qs.length?'Nächste Aufgabe':'Auswertung';if(fine())nb.focus({preventScroll:true})})}
+function nextExam(){const E=TR.E;if(!E||E.done){startExam();return}if(E.res.length<=E.i)return;E.i++;if(E.i>=E.qs.length){examResult();return}showExam();$('#exProg').scrollIntoView({block:'nearest'})}
+function examResult(){
+  const E=TR.E;E.done=true;const p=E.res.filter(Boolean).length,n=E.qs.length,note=1+5*p/n,qb=$('#qbox');
+  $('#exProg').innerHTML='<span>Probeprüfung abgeschlossen</span>';qb.className='qbox';
+  qb.innerHTML=`<div class="exres"><p class="qt">Deine Note</p><p class="note">${f(note,1)}</p><p><b>${p} von ${n} Punkten</b></p><p class="small">Note = Punkte : Maximum · 5 + 1</p><ol class="revl">${E.qs.map((q,j)=>`<li class="${E.res[j]?'y':'n'}"><b>${E.res[j]?'✓':'✗'}</b>${TN[q.topic]}</li>`).join('')}</ol><p>${note>=5.5?'Hervorragend – du bist bereit!':note>=4?'Genügend. Übe gezielt die Themen mit ✗.':'Noch nicht genügend. Wiederhol die Kapitel zu den ✗-Themen und versuch es nochmals.'}</p></div>`;
+  const nb=$('#qNext');nb.hidden=false;nb.textContent='Neue Probeprüfung';if(note>=5.5)confetti(170);
+}
+function setMode(m){TR.mode=m;$$('#trmode button').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+  $('#topicsWrap').hidden=m!=='free';$('#exProg').hidden=m!=='exam';$('#qNext').hidden=false;if(m==='free')nextFree();else startExam()}
+let rsT=0;
+function resetStats(){const b=$('#resetSt');
+  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Wirklich alles zurücksetzen?';clearTimeout(rsT);rsT=setTimeout(()=>{delete b.dataset.arm;b.textContent='Statistik zurücksetzen'},4000);return}
+  delete b.dataset.arm;clearTimeout(rsT);b.textContent='Statistik zurücksetzen';S.xp=0;S.streak=0;S.best=0;S.st={};save();hud();toast('Statistik zurückgesetzt')}
+function tpk(){$('#tpkN').textContent=S.topics.length===TOP.length?'alle aktiv':`${S.topics.length} von ${TOP.length} aktiv`}
+function trInit(){
+  if(!Array.isArray(S.topics))S.topics=[];S.topics=S.topics.filter(t=>TN[t]);if(!S.topics.length)S.topics=TOP.map(t=>t.k);
+  $('#topics').innerHTML=TOP.map(t=>`<button type="button" class="chip" data-t="${t.k}" aria-pressed="${S.topics.includes(t.k)}">${t.n}</button>`).join('');
+  $$('#topics .chip').forEach(c=>c.onclick=()=>{const k=c.dataset.t,on=S.topics.includes(k);if(on&&S.topics.length===1){toast('Mindestens ein Thema bleibt aktiv');return}
+    S.topics=on?S.topics.filter(x=>x!==k):[...S.topics,k];c.setAttribute('aria-pressed',String(!on));tpk();save()});
+  tpk();
+  $$('#trmode button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  $('#qNext').onclick=()=>TR.mode==='free'?nextFree():nextExam();
+  $('#resetSt').onclick=resetStats;
+  setMode('free');
+}
+
+/* ===== Dreiecks-Rechner ===== */
+function solveRT(v){
+  const has=k=>Number.isFinite(v[k]),ks=['a','b','c','al','be'].filter(has);
+  if(ks.length<2)return{err:'Gib zwei Werte ein – mindestens einer davon eine Seite.',soft:true};
+  if(ks.length>2)return{err:'Zu viele Angaben: Für ein rechtwinkliges Dreieck reichen genau zwei. Lösch einen Wert.'};
+  if(ks.some(k=>v[k]<=0))return{err:'Alle Werte müssen grösser als 0 sein.'};
+  if((has('al')&&v.al>=90)||(has('be')&&v.be>=90))return{err:'Die spitzen Winkel müssen kleiner als 90° sein.'};
+  if(has('al')&&has('be'))return{err:'Nur zwei Winkel: Damit ist nur die Form bestimmt, nicht die Grösse. Gib mindestens eine Seite an.'};
+  const nm={A:'a',B:'b',C:'c'},sk=ks.filter(k=>k.length===1),st=[];let{a,b,c,al,be}=v;
+  if(sk.length===2){
+    if(has('c')&&((has('a')&&a>=c)||(has('b')&&b>=c)))return{err:'Die Hypotenuse c muss die längste Seite sein.'};
+    if(!has('c')){c=Math.hypot(a,b);st.push(['Hypotenuse mit Pythagoras',`${V('c')} = √(${V('a')}² + ${V('b')}²) = √(${f(a)}² + ${f(b)}²) ≈ <b>${f(c)}</b>`])}
+    else if(!has('a')){a=Math.sqrt(c*c-b*b);st.push(['Kathete mit Pythagoras',`${V('a')} = √(${V('c')}² − ${V('b')}²) = √(${f(c)}² − ${f(b)}²) ≈ <b>${f(a)}</b>`])}
+    else{b=Math.sqrt(c*c-a*a);st.push(['Kathete mit Pythagoras',`${V('b')} = √(${V('c')}² − ${V('a')}²) = √(${f(c)}² − ${f(a)}²) ≈ <b>${f(b)}</b>`])}
+    const Rl=rolesAt('A'),K1=sk[0].toUpperCase(),K2=sk[1].toUpperCase();
+    const inv=stepInv('α',{r:Rl[K1],v:v[sk[0]],n:sk[0]},{r:Rl[K2],v:v[sk[1]],n:sk[1]});
+    al=inv.val;st.push([`Winkel ${V('α')} mit ${inv.fn==='sin'?'Arcussinus':inv.fn==='cos'?'Arcuskosinus':'Arcustangens'}`,inv.html]);
+    be=90-al;st.push([`Winkel ${V('β')} mit der Winkelsumme`,`${V('β')} = 90° − ${f(al)}° ≈ <b>${f(be)}°</b>`]);
+  }else{
+    const gv=has('al')?'A':'B',th=gv==='A'?al:be,gn=gv==='A'?'α':'β';
+    if(gv==='A'){be=90-al;st.push([`Winkel ${V('β')} mit der Winkelsumme`,`${V('β')} = 90° − ${f(al)}° = <b>${f(be)}°</b>`])}
+    else{al=90-be;st.push([`Winkel ${V('α')} mit der Winkelsumme`,`${V('α')} = 90° − ${f(be)}° = <b>${f(al)}°</b>`])}
+    const kk=sk[0].toUpperCase(),kv=v[sk[0]],Rl=rolesAt(gv),out={A:a,B:b,C:c};
+    for(const wk of ['A','B','C'].filter(x=>x!==kk)){const s=step(gv,th,Rl,kk,kv,wk,nm,gn);out[wk]=s.val;st.push([`Seite ${V(nm[wk])}`,s.html])}
+    a=out.A;b=out.B;c=out.C;
+  }
+  return{a,b,c,al,be,st};
+}
+function solFig(r){
+  const ok=!!r,al=ok?r.al:35,c=ok?r.c:10,b=ok?r.b:c*Math.cos(rad(al)),be=ok?r.be:55;
+  const lab=(n,x)=>ok?`${TV(n)} = ${f(x)}`:TV(n);
+  return tri({P:{A:[0,0],B:[c,0],C:[b*Math.cos(rad(al)),b*Math.sin(rad(al))]},W:440,H:280,box:true,right:'C',names:{A:'A',B:'B',C:'C'},
+    sides:{A:{t:lab('a',ok&&r.a),role:'gk'},B:{t:lab('b',ok&&r.b),role:'ak'},C:{t:lab('c',ok&&r.c),role:'hyp'}},
+    arcs:[{v:'A',t:ok?f(al)+'°':'α',cls:'acc'},{v:'B',t:ok?f(be)+'°':'β'}],label:'Dreieck zum Rechner'});
+}
+function mountSolver(){
+  const ids=['a','b','c','al','be'],I=Object.fromEntries(ids.map(k=>[k,$('#s-'+k)])),LB={a:'a',b:'b',c:'c',al:'α',be:'β'};
+  const EXS=[{c:'8',al:'35'},{b:'26',al:'42'},{a:'3',c:'5'},{a:'6',b:'8'},{c:'3.2',al:'5.71'},{a:'4.5',be:'62'}];let ei=0;
+  const run=()=>{
+    const v={};let bad=null;
+    ids.forEach(k=>{const s=I[k].value.trim();if(!s){v[k]=NaN;I[k].classList.remove('badv');return}const x=num(s),b=!Number.isFinite(x);v[k]=x;I[k].classList.toggle('badv',b);if(b&&!bad)bad=k});
+    S.sol=Object.fromEntries(ids.map(k=>[k,I[k].value]));save();
+    const r=bad?{err:`Bei ${LB[bad]} steht keine Zahl.`}:solveRT(v);
+    $('#s-err').textContent=r.err&&!r.soft?r.err:'';
+    $('#s-fig').innerHTML=solFig(r.st?r:null);
+    if(!r.st){$('#s-res').innerHTML=r.soft?`<p class="small">${r.err}</p>`:'';$('#s-steps').innerHTML='';return}
+    const giv=k=>Number.isFinite(v[k]);
+    $('#s-res').innerHTML=`<div class="res">${[['a','a',r.a,''],['b','b',r.b,''],['c','c',r.c,''],['al','α',r.al,'°'],['be','β',r.be,'°'],['ga','γ',90,'°']].map(([k,n,x,u])=>`<div class="${k==='ga'||giv(k)?'g':''}"><span>${V(n)}</span><b>${f(x)}${u}</b><small>${k==='ga'?'rechter Winkel':giv(k)?'gegeben':'berechnet'}</small></div>`).join('')}</div>`;
+    $('#s-steps').innerHTML=r.st.map(([t,h])=>`<section><h3>${t}</h3>${h.startsWith('<ol')?h:`<p class="eq">${h}</p>`}</section>`).join('')
+      +`<section><h3>Probe</h3><p class="eq">${V('a')}² + ${V('b')}² ≈ ${f(r.a*r.a+r.b*r.b)} und ${V('c')}² ≈ ${f(r.c*r.c)} ✓</p><p class="eq">${V('α')} + ${V('β')} = ${f(r.al+r.be)}° ✓</p><p class="small">Extra: Fläche = ${frac(V('a')+' · '+V('b'),'2')} ≈ ${f(r.a*r.b/2)}, Umfang ≈ ${f(r.a+r.b+r.c)}</p></section>`;
+  };
+  ids.forEach(k=>I[k].addEventListener('input',()=>{$('#s-note').hidden=true;run()}));
+  $('#s-form').addEventListener('submit',e=>e.preventDefault());
+  $('#s-clear').onclick=()=>{ids.forEach(k=>I[k].value='');$('#s-note').hidden=true;run();I.a.focus()};
+  $('#s-ex').onclick=()=>{ei=(ei+1)%EXS.length;ids.forEach(k=>I[k].value=EXS[ei][k]||'');$('#s-note').hidden=true;run()};
+  const sv=S.sol&&typeof S.sol==='object'&&ids.some(k=>S.sol[k]);
+  ids.forEach(k=>I[k].value=sv?String(S.sol[k]||''):(EXS[0][k]||''));
+  $('#s-note').hidden=!!sv;run();
+}
+
+/* ===== Navigation ===== */
+const CH=['k1','k2','k3','k4','k5','k6','k7','k8','k9','k10'],TITLE={},inited={};
+const INIT={
+ k1:()=>{const al=35,c=10,b=c*Math.cos(rad(al));$('#f-k1').innerHTML=tri({P:{A:[0,0],B:[c,0],C:[b*Math.cos(rad(al)),b*Math.sin(rad(al))]},W:400,H:250,right:'C',names:{A:'A',B:'B',C:'C'},sides:{A:{t:TV('a')},B:{t:TV('b')},C:{t:`${TV('c')} (Hypotenuse)`,role:'hyp'}},arcs:[{v:'A',t:'α'},{v:'B',t:'β'}],label:'Dreieck ABC mit rechtem Winkel bei C'})},
+ k2:()=>{mountNest($('#w-nest'));cloze()},
+ k3:()=>mountRoles($('#w-roles')),
+ k4:()=>mountLab($('#w-lab4'),'lab4',true),
+ k5:k5init,
+ k6:()=>mountRel($('#w-rel')),
+ k7:()=>mountInv($('#w-inv')),
+ k8:()=>mountSlope($('#w-slope')),
+ k9:()=>{mountCirc($('#w-circ'));flips()},
+ k10:k10init,
+};
+function refreshProgress(){
+  const n=CH.filter(k=>S.done[k]).length;$('#progBar').style.width=n*10+'%';$('#progTxt').textContent=`${n} von 10 Kapiteln erledigt`;
+  $$('.toc .st').forEach(s=>{const d=!!S.done[s.dataset.st];s.textContent=d?'✓':'';s.classList.toggle('d',d);s.setAttribute('aria-label',d?'erledigt':'offen')});
+  const nx=CH.find(k=>!S.done[k]),cb=$('#contBtn');
+  if(nx){cb.href='#'+nx;cb.textContent=n?`Weiter: ${TITLE[nx]}`:'Loslegen'}else{cb.href='#training';cb.textContent='Alles erledigt – ab ins Training'}
+}
+function openCh(k){
+  const n=+k.slice(1);$$('#v-kapitel .ch').forEach(a=>a.hidden=a.id!=='art'+n);
+  if(!inited[k]){inited[k]=1;try{INIT[k]()}catch(e){console.error(e)}const cb=$(`#art${n} .check`);if(cb)mountCheck(cb)}
+  const pv=$('#prevCh'),nx=$('#nextCh');
+  pv.href=n>1?'#k'+(n-1):'#lernen';pv.textContent=n>1?'← '+TITLE['k'+(n-1)]:'← Inhalt';
+  nx.href=n<10?'#k'+(n+1):'#training';nx.textContent=n<10?TITLE['k'+(n+1)]+' →':'Ab ins Training →';
+}
+function route(){
+  const h=(location.hash||'').slice(1)||'lernen',isCh=/^k([1-9]|10)$/.test(h),view=isCh?'kapitel':(['lernen','rechner','training','spick'].includes(h)?h:'lernen');
+  $$('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
+  $$('.tabs a').forEach(a=>{const on=a.dataset.go===(isCh?'lernen':view);a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(isCh)openCh(h);
+  window.scrollTo(0,0);
+}
+function init(){
+  if(!S.done||typeof S.done!=='object')S.done={};if(!S.st||typeof S.st!=='object')S.st={};
+  ['xp','streak','best'].forEach(k=>{if(!Number.isFinite(S[k]))S[k]=0});
+  $$('.toc a').forEach(a=>{TITLE[a.getAttribute('href').slice(1)]=$('b',a).textContent});
+  mountLab($('#heroLab'),'lab',false);
+  mountSolver();trInit();refreshProgress();hud();route();
+  addEventListener('hashchange',route);
+}
+const start=d=>{if(d&&typeof d==='object'&&'xp' in d)Object.assign(S,d);else load();init()};
+try{window.claude?.hot?.snapshot?.(()=>JSON.parse(JSON.stringify(S)))}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+window.__trigo={GEN,CHK,EXAM,WT,solveRT,step,stepInv,piHTML,piTxt,parseRad,num,rolesAt};
+
+}
+</script>
+</body>
+</html>
